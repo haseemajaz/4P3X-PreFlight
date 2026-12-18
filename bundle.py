@@ -14,6 +14,7 @@ PREFIX = ROOT.parent / f"RepoCleaner-v{VERSION}"
 MODULES = [
     "archive.mjs",
     "workbench.mjs",
+    "release.mjs",
     "read.mjs",
     "direct.mjs",
     "core.mjs",
@@ -75,6 +76,23 @@ def build_pwa():
             archive.writestr(entry, source.read_bytes())
 
 
+def build_cli():
+    """Create an offline Node entry point with no runtime package installation."""
+    entry = (ROOT / "review.mjs").read_text().split("\n", 1)[1]
+    entry = re.sub(
+        r"""^import\s*\{[^}]*\}\s*from\s*['"]\./web/[\w.-]+['"];?""", "", entry, flags=re.M
+    )
+    if "./web/" in entry:
+        raise ValueError("Unexpected CLI dependency")
+    header = "#!/usr/bin/env node\n// Generated with bundle.py from review.mjs and web modules.\n"
+    notice = "/*\n" + (ROOT / "LICENSE").read_text() + "*/\n"
+    modules = "\n".join(map(inline_module, ["archive.mjs", "workbench.mjs", "release.mjs"]))
+    (ROOT / "repocleaner.mjs").write_text(
+        header + notice + modules + "\n" + entry.replace("node review.mjs", "node repocleaner.mjs")
+    )
+
+
 if __name__ == "__main__":
+    build_cli()
     build_offline()
     build_pwa()

@@ -1,17 +1,63 @@
-# RepoCleaner v4
+# RepoCleaner CLI · v4.1.0
+
+**Check a release ZIP before you ship it.** Run one file with Node.js 24. No installation, provider account, network request or extraction required. Free and MIT-licensed.
+
+[Download the standalone CLI](https://raw.githubusercontent.com/kyzelkreates/RepoCleaner-v4/main/repocleaner.mjs) · [Inspect its source](./review.mjs) · [Test report](./VERIFICATION.md) · [Contribute](./CONTRIBUTING.md)
+
+## First check
+
+Save **repocleaner.mjs** next to a ZIP. To try a known example, download the [RepoCleaner PWA ZIP](./RepoCleaner-v4.1.0-PWA.zip) using GitHub's download button.
+
+```sh
+node repocleaner.mjs RepoCleaner-v4.1.0-PWA.zip --strict --text
+```
+
+Expect **PASS** on the included ZIP. For your own archive, replace the filename. Remove `--text` to get machine-readable JSON. The output omits file names, contents, dependency names, hashes and local paths. Aggregate sizes can still identify a build.
+
+## Compare two builds
+
+Put the new candidate first and the earlier baseline second. This example flags growth above 50 KB, a total expanded size above 2,500 KB or changes in declared dependencies.
+
+```sh
+node repocleaner.mjs candidate.zip baseline.zip --budget-kb 2500 --max-growth-kb 50 --freeze-deps --text
+```
+
+| Option | Behaviour |
+| --- | --- |
+| --help or --version | Print usage or version separately. |
+| --text | Human-readable output. JSON is the default. |
+| --budget-kb N | Limit expanded file contents to 1–12,000 decimal KB. Defaults to RC_BUDGET_KB or 5,000. |
+| --max-growth-kb N | Allow 0–12,000 KB of growth. Requires a baseline. |
+| --freeze-deps | Flag changes to root package.json dependency declarations or unreadable declarations. Requires a baseline. Lockfile changes alone do not trigger this check. |
+| --unwrap | Inspect the contents of one eligible outer project folder in each ZIP. |
+| --strict | Also flag static upload restrictions, manifest hints and project repair hints. Intended for built static PWAs. |
+
+## Use in continuous integration
+
+Run the checker from a trusted version of this project. Use a runner with Node 24. No provider tokens are needed.
+
+```sh
+node repocleaner.mjs dist/site.zip --strict --budget-kb 3000 > review.json
+```
+
+Let the job propagate the exit status. **0** means the selected checks passed. **1** means review is needed. **2** means an invalid input, malformed ZIP or usage error prevented the review. For 0 and 1 read JSON from stdout. Errors go to stderr. Never treat a missing report as a pass.
+
+**Limits** — ZIP32, stored or deflated entries, 600 entries, 13 MB compressed and 12 MB expanded. Pattern checks can miss credentials. A pass does not prove that a site works, a package is safe or a release should be deployed. Inspect the artefact and test in a browser.
+
+## Prefer a browser?
+
+[Offline HTML](./RepoCleaner-v4.1.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.1.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md)
+
+Open **Try two sample ZIPs**. The browser takes the baseline first, then the candidate, and builds a command with placeholder filenames in CLI order. It uses the same review rules as the standalone checker. Only the browser app offers optional provider connections.
 
 **4P3X AI™ · Created by Kyzel Kreates™**
-
-**Find the latest ready build, inspect a broken project and plan a safe clean-up.** Free, MIT-licensed and local-first. No subscription, model key, telemetry or npm runtime dependencies.
-
-[Try the offline HTML](./RepoCleaner-v4.0.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.0.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md) · [Contribute](./CONTRIBUTING.md)
 
 Download the HTML using GitHub's download button, then open the saved file in a browser. Start in Simulation. No account is required. Provider usage or hosting may carry separate charges.
 
 ## Try the main workflow in two minutes
 
 1. Open **Project map** and search for harbour. Compare the ready production record with a failed preview. Choose a target and check the consequences of a proposed change.
-2. Open **Rescue my project → Try sample versions**. The first archive references a missing script. Compare the second, switch working copy and download a repair plan.
+2. Open **Rescue & compare → Try sample versions**. The first archive references a missing script. Compare the second, switch working copy and download a repair plan.
 3. Replace the samples with two small ZIP files or a project folder. Compare content and paths without executing imported code. The preview is text only.
 4. Save an encrypted working copy. Restore it to a separate ZIP and compare before relying on it.
 5. Open **Portfolio & evidence** and select individual records. Inspect the downloaded files before sharing. Simulations and imports are labelled.
@@ -26,7 +72,7 @@ python bundle.py
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open http://127.0.0.1:8000 in a browser. Install from the browser menu where supported, reload once online and try offline. For a hosted installation use only the contents of web/ at a dedicated trusted HTTPS origin. Do not expose your working directory or logs. The build writes an HTML file and a PWA ZIP in the parent directory. The standalone HTML is for quick trials. Browser storage and cross-origin requests can be restricted on file URLs.
+Open http://127.0.0.1:8000 in a browser. Install from the browser menu where supported, reload once online and try offline. For a hosted installation use only the contents of web/ at a dedicated trusted HTTPS origin. Do not expose your working directory or logs. The build generates repocleaner.mjs in the repository root and writes an HTML file and a PWA ZIP in the parent directory. The standalone HTML is for quick trials. Browser storage and cross-origin requests can be restricted on file URLs.
 
 ## Capabilities and limits
 
@@ -62,7 +108,7 @@ No server component is required for Manage. Host the contents of the PWA zip on 
 
 Choose Operator. Open Vault, unlock, then tap Manage next to a saved profile. Use stays read-only. Select a single item and choose an available action. Review the provider, resource name, account, target and ID. Verify backups before deleting anything. Enter your passphrase and the single-use challenge within 90 seconds. Execute live makes a real request. Refresh to verify. If a request is unconfirmed, check the provider before doing anything else. Lock now when finished.
 
-- Only verified GitHub snapshots allow eligible public repository deletion. GitHub and GitLab also offer archive and reopen.
+- Eligible public GitHub repository deletion requires confirmed admin permission and a verified source snapshot. GitHub and GitLab also offer archive and reopen.
 - Netlify Deploy starts a build of the existing site. Netlify supports preview deletion and restoring ready builds. Restore may publish to production.
 - Vercel and Cloudflare Pages support redeploy and preview deletion. Render initiates a service deploy. Railway has an experimental redeploy route.
 - The ZIP wizard can publish static files to Netlify and Vercel. No new project provisioning, private repo deletion, whole-site deletion, whole-project deletion or production deployment deletion in direct mode.
@@ -79,3 +125,9 @@ Use unique labels and narrowly scoped bearer tokens. Vercel scope is an optional
 
 Writes are disabled unless both actions and allowIds arrays are set per account. Use string IDs. For a disposable test repository only, an example addition is "actions":["Archive"],"allowIds":["123"]. Restart to change permissions. Review web/policy.mjs for exact actions. Never expose the companion via a proxy or tunnel. Local processes can impersonate browser requests. There is no multi-user authentication. Stop with Ctrl+C. Keep audit.ndjson, exports and credentials private.
 
+
+## Release review in 4.1
+
+Open **Rescue & compare** and choose a baseline ZIP followed by a candidate ZIP. Verify their displayed order in the analysis summary. Select the candidate in Working copy. The size, manifest, privacy and duplicate checks follow the selected archive. The change section always compares the first archive with the second. Use the sample pair for an offline walkthrough.
+
+When a ZIP wraps a project in a single directory, tick the outer folder option before analysis. This changes the in-memory working copy, including subsequent backups and handovers. Keep your original. Use --unwrap for the equivalent CLI check.

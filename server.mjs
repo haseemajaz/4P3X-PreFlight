@@ -14,6 +14,7 @@ if (
 const origin = 'http://127.0.0.1:4173',
   assets = [
     'workbench.mjs',
+    'release.mjs',
     'archive.mjs',
     'direct.mjs',
     'read.mjs',

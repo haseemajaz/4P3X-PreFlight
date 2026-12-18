@@ -20,7 +20,7 @@ Explain the change, add tests and list the checks you ran. Include offline and n
 
 ## Source layout and formatting
 
-Use the source in web/ for changes. The top-level HTML and ZIP are generated downloads. Rebuild both with python bundle.py and copy the newly generated files from the parent directory when preparing a release. Bump the service worker cache name when changing cached assets.
+Use the source in web/ for changes. The top-level HTML, ZIP and repocleaner.mjs are generated downloads. Edit review.mjs and web modules, then run python bundle.py before testing. Rebuild both with python bundle.py and copy the newly generated files from the parent directory when preparing a release. Bump the service worker cache name when changing cached assets.
 
 - app.mjs coordinates inventory, the credential vault, approval flows and workbench views.
 - policy.mjs contains provider capabilities and Guardian checks.
@@ -31,6 +31,8 @@ Use the source in web/ for changes. The top-level HTML and ZIP are generated dow
 Format JavaScript, HTML, CSS and JSON using Prettier 3.5.3. Use Black 25.1.0 for Python. Formatting tools are development-only. Run these checks from the root after installing them.
 
 ```sh
-prettier --check web tests/*.mjs server.mjs providers.mjs package.json
+prettier --check review.mjs web tests/*.mjs server.mjs providers.mjs package.json
 black --check bundle.py tests
 ```
+
+Release review rules are in web/release.mjs. The CLI in review.mjs calls the same rules. Add cases to tests/release.test.mjs and check both browser modes with tests/v4.py through check.sh. Include review.mjs in your Prettier checks.

@@ -1,0 +1,5347 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10151b" />
+    <title>RepoCleaner • 4.1.0</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kcLUDQPvqW4dOl/zJyVoVTNfAPiCSvaPsRkGRDjNHrw='; style-src 'sha256-zmTDjVqUztWkjFYY/gZ+1y92imEhwyQLQ8i8/s7AnPE='; img-src blob:; connect-src https:; base-uri 'none'; form-action 'none'"><style>/* RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #10151b;
+  color: #eff4fc;
+  font: 15px/1.5 system-ui;
+  color-scheme: dark;
+}
+header,
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 16px;
+}
+header,
+.line,
+nav,
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header,
+.line {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid #34414f;
+  font-size: 20px;
+}
+header b:before {
+  content: '◈';
+  color: #95f1be;
+  margin-right: 9px;
+  font-size: 26px;
+}
+small,
+footer,
+p {
+  color: #afc0d3;
+}
+header span,
+.tag {
+  font-size: 13px;
+  color: #9cf4cc;
+  background: #153b33;
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+h1,
+h2,
+p {
+  margin: 6px 0;
+}
+h1 {
+  font-size: 27px;
+}
+button,
+input,
+select,
+summary {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #455163;
+  border-radius: 9px;
+  padding: 10px;
+  background: #1b2632;
+  color: inherit;
+  min-height: 44px;
+  max-width: 100%;
+}
+button,
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:hover,
+button.active {
+  border-color: #91ebbc;
+  color: #98eabc;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid orange;
+}
+#plan,
+#execute {
+  background: #97efbe;
+  color: #091a16;
+}
+#notice {
+  color: #e8c995;
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.stats div,
+article,
+dialog {
+  border: 1px solid #324152;
+  background: #19232e;
+  border-radius: 13px;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+.stats b {
+  display: block;
+  font-size: 25px;
+}
+.stats div {
+  font-size: 13px;
+  color: #c3d3e4;
+}
+.stats div:nth-child(2) {
+  color: #fbc16c;
+}
+nav {
+  margin: 18px 0;
+}
+nav button {
+  flex: 1;
+  padding: 7px;
+}
+#search,
+#account {
+  flex: 1;
+  min-width: 125px;
+}
+#days {
+  width: 76px;
+}
+.line {
+  margin: 8px 0;
+}
+article {
+  margin: 9px 0;
+}
+article label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+article input {
+  height: 21px;
+  min-height: 21px;
+  width: 21px;
+  flex: none;
+  accent-color: #92efba;
+}
+article strong {
+  flex: 1;
+  min-width: 0;
+}
+article p {
+  font-size: 14px;
+}
+.warn {
+  color: #ffd598;
+  background: #503a1e;
+}
+#dock {
+  position: sticky;
+  bottom: 0;
+  background: #10151bf7;
+  border-top: 1px solid #435566;
+  padding: 6px 0;
+}
+#count {
+  font-size: 13px;
+}
+#none {
+  border: 0;
+}
+details {
+  margin: 14px 0;
+}
+details button,
+details input {
+  margin: 4px 0;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+}
+dialog {
+  width: min(440px, 94vw);
+  color: inherit;
+  max-height: 88vh;
+}
+dialog::backdrop {
+  background: #05090ddb;
+}
+#answer {
+  width: 100%;
+}
+#challenge {
+  display: block;
+  margin: 12px 0;
+}
+#list {
+  margin-bottom: 14px;
+}
+#list small {
+  display: block;
+  margin-top: 6px;
+}
+#list button {
+  margin: 4px 6px 0 0;
+}
+#review {
+  white-space: pre-line;
+}
+#file {
+  width: 100%;
+}
+#settings p {
+  margin: 13px 0;
+}
+@media (max-width: 540px) {
+  #dock .line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #dock button,
+  #dock select {
+    width: 100%;
+  }
+  article {
+    scroll-margin-bottom: 145px;
+  }
+}
+#vault label {
+  display: block;
+  margin: 9px 0;
+  font-size: 14px;
+}
+#vault input,
+#vault select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  font-size: 16px;
+}
+#vault h3 {
+  margin-bottom: 4px;
+}
+#vault p {
+  font-size: 14px;
+}
+#vmsg {
+  color: #ffd598;
+}
+#vopen,
+#vsave {
+  width: auto;
+  background: #97efbe;
+  color: #091a16;
+}
+#vsaved section {
+  border: 1px solid #425365;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 8px 0;
+}
+#vsaved button {
+  padding: 7px;
+}
+#vault {
+  overscroll-behavior: contain;
+}
+#vbutton {
+  color: #97efbe;
+}
+#proof {
+  width: 100%;
+  margin: 5px 0;
+}
+#reauth:not([hidden]) {
+  display: block;
+  margin-top: 14px;
+}
+#vsaved .line {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#vsaved button:nth-child(3) {
+  color: #ffd598;
+}
+#challenge {
+  user-select: text;
+}
+body {
+  background: #0d141c;
+}
+header {
+  font-size: 18px;
+}
+main {
+  padding-top: 8px;
+}
+#quick,
+#guardian {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+#quick button {
+  flex: 1;
+  padding: 6px;
+}
+#open3,
+#scanVault,
+#run3 {
+  background: #a1f3cf;
+  color: #092d27;
+}
+#guardian {
+  font-size: 13px;
+  color: #a0b7cc;
+}
+#guardian select,
+#panic {
+  padding: 6px 9px;
+  min-height: 40px;
+}
+#panic {
+  color: #ffbfb2;
+  border-color: #895551;
+}
+#hub details,
+#commands {
+  background: #16202c;
+  border-radius: 13px;
+  padding: 10px;
+  border: 1px solid #304454;
+}
+#hub summary {
+  border: 0;
+  color: #b4f4db;
+}
+#hub label,
+#restoreLabel {
+  display: block;
+  margin: 10px 0;
+  color: #ccdaea;
+}
+#hub input,
+#hub select,
+textarea,
+#query3 {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font: inherit;
+  background: #0d141c;
+  color: inherit;
+  border-radius: 8px;
+  border: 1px solid #495967;
+  padding: 10px;
+}
+#query3 {
+  flex: 1;
+  min-width: 120px;
+}
+#hub button {
+  margin: 4px 2px;
+}
+pre,
+#result3 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #a6efd1;
+  font: 14px/1.55 system-ui;
+}
+#groups section,
+#sites3 section {
+  padding: 12px;
+  border-radius: 12px;
+  background: #101822;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+#hub img {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  border-radius: 10px;
+  margin-top: 9px;
+}
+#stats {
+  margin-top: 12px;
+}
+#hub h2 {
+  font-size: 20px;
+}
+#hub h3 {
+  font-size: 16px;
+}
+article button {
+  font-size: 13px;
+  min-height: 38px;
+  padding: 6px 10px;
+}
+#hub [hidden],
+#vault [hidden],
+[hidden] {
+  display: none !important;
+}
+#hub,
+#summary3 {
+  overflow-wrap: anywhere;
+}
+#dock {
+  z-index: 1;
+}
+#guardian label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#quick button {
+  font-size: 13px;
+}
+#vaultOut,
+#scanVault {
+  margin: 4px;
+}
+#result3 {
+  position: sticky;
+  bottom: 4px;
+  background: #16202c;
+}
+#result3:not(:empty) {
+  padding: 12px;
+  border: 1px solid #578577;
+  border-radius: 10px;
+}
+body {
+  background: linear-gradient(155deg, #101e27, #0c1119 550px);
+  min-height: 100vh;
+}
+#launch4,
+#bench4 {
+  padding: 17px;
+  border: 1px solid #355263;
+  border-radius: 18px;
+  margin: 12px 0;
+  background: #12212e;
+  overflow-wrap: anywhere;
+}
+#launch4 {
+  background:
+    radial-gradient(ellipse at 96% 0, #275354, transparent 62%),
+    linear-gradient(110deg, #142835, #131f31);
+}
+#launch4 small,
+#day4 {
+  font: 600 11px system-ui;
+  letter-spacing: 1.3px;
+  color: #9ff6d3;
+}
+#launch4 h2 {
+  font-size: clamp(20px, 3.4vw, 28px);
+  letter-spacing: -0.6px;
+}
+#launch4 p {
+  color: #d5e1ed;
+  margin: 5px 0 16px;
+}
+#tabs4,
+.grid4 {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#tabs4 button {
+  font-size: 13px;
+  background: #101f2dc9;
+  padding: 8px;
+}
+#tabs4 button:first-child,
+#rescue4,
+#save4 {
+  background: #96f0c6;
+  color: #0c2c29;
+  border-color: #96f0c6;
+}
+#tabs4 button:last-child {
+  grid-column: 1/-1;
+}
+#bench4 label {
+  display: block;
+  margin: 8px 0;
+  color: #cfdeed;
+}
+#bench4 input:not([type='checkbox']),
+#bench4 select {
+  display: block;
+  width: 100%;
+  background: #0b151e;
+  margin: 5px 0;
+}
+#bench4 button {
+  margin: 4px 3px 4px 0;
+}
+#bench4 input[type='checkbox'] {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: #96f0c6;
+}
+#drop4 {
+  padding: 14px;
+  border: 2px dashed #57857e;
+  border-radius: 12px;
+}
+#maplist4 details,
+#choices4,
+.graph4 {
+  padding: 12px;
+  background: #0c1722;
+  border-radius: 12px;
+}
+#maplist4 summary {
+  color: #a5f6d7;
+  border: none;
+}
+.graph4 {
+  border-left: 2px solid #548580;
+  margin: 6px 0 6px 10px;
+}
+.graph4 strong {
+  color: #9fd7ff;
+}
+#choices4 {
+  max-height: 370px;
+  overflow: auto;
+}
+#status4:not(:empty) {
+  position: sticky;
+  bottom: 8px;
+  background: #24384c;
+  color: #fff2bd;
+  padding: 10px;
+  border-radius: 12px;
+}
+#bench4 h3 {
+  margin: 20px 0 6px;
+}
+@media (min-width: 760px) {
+  #tabs4 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #tabs4 button:last-child {
+    grid-column: auto;
+  }
+  .grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#releasePanel {
+  border: 1px solid #3a625f;
+  background: linear-gradient(130deg, #153036, #101d2a);
+  padding: 14px;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+#releasePanel h3 {
+  margin: 0;
+}
+#releasePanel summary {
+  background: #10212c;
+  color: #cbf9e4;
+}
+#releasePanel pre {
+  max-height: 290px;
+  overflow: auto;
+}
+#issueReport {
+  color: #9ff4d5;
+}
+#cliHero,
+#cliRules {
+  background: #101e29;
+  border: 1px solid #365c59;
+  border-radius: 14px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+#cliHero small {
+  color: #a3e9cf;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+#cliHero pre,
+#cliCommand {
+  background: #071318;
+  padding: 12px;
+  border-radius: 8px;
+  font: 13px/1.6 monospace;
+  user-select: all;
+}
+#cliHero a {
+  color: #abf1d6;
+  padding: 8px;
+  font-weight: 600;
+}
+#tryChecker,
+#copyCommand {
+  background: #93eec3;
+  color: #0d231f;
+}
+</style></head>
+  <body>
+    <header>
+      <b>RepoCleaner <small>4.1.0</small></b
+      ><button id="install" hidden>Install app</button><button id="vbutton">Vault</button
+      ><span id="mode">Simulation</span>
+    </header>
+    <main>
+      <div id="guardian">
+        <label
+          >Guardian
+          <select id="level">
+            <option>Observer</option>
+            <option>Assistant</option>
+            <option>Operator</option>
+            <option>Restricted</option>
+          </select></label
+        ><button id="panic">Lock all</button>
+      </div>
+      <div class="line">
+        <h1>Release checker</h1>
+        <button id="refresh">↻ Refresh</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <section id="cliHero">
+        <small>REPOCLEANER CLI · NODE 24</small>
+        <pre>node repocleaner.mjs candidate.zip --text</pre>
+        <div class="line">
+          <button id="tryChecker">Try two sample ZIPs</button
+          ><a
+            href="https://github.com/kyzelkreates/RepoCleaner-v4/blob/main/repocleaner.mjs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Get the CLI ↗</a
+          >
+        </div>
+      </section>
+      <div id="launch4">
+        <div class="line"><small>DEVELOPER COMMAND CENTRE</small><span id="day4"></span></div>
+        <h2 id="today4">Daily briefing</h2>
+        <p id="brief4"></p>
+        <div id="tabs4">
+          <button data-tool="map4">Project map</button
+          ><button data-tool="lab4">Rescue &amp; compare</button
+          ><button data-tool="finance4">Costs</button
+          ><button data-tool="proof4">Portfolio &amp; evidence</button
+          ><button data-tool="desk4">Workspaces</button>
+        </div>
+      </div>
+      <section id="bench4" hidden>
+        <div class="line">
+          <h2 id="tooltitle4"></h2>
+          <button id="exit4">Back to inventory</button>
+        </div>
+        <div id="map4" hidden>
+          <label
+            >Find my latest version<input
+              id="find4"
+              type="search"
+              placeholder="Name, domain, commit, file or account"
+          /></label>
+          <p id="hits4"></p>
+          <div id="maplist4"></div>
+          <p>
+            Health starts at 100. Deductions reflect known metadata gaps and maintenance signals.
+            This is not a security rating.
+          </p>
+          <label
+            >Simulate a change<select id="simulate4">
+              <option>Archive</option>
+              <option>Delete</option>
+              <option>Restore</option>
+              <option>Deploy</option>
+              <option>Redeploy</option>
+            </select></label
+          >
+          <select id="target4" aria-label="Simulation target"></select
+          ><button id="impact4">Check consequences</button>
+          <pre id="effect4"></pre>
+          <button id="permit4">Inspect permissions</button
+          ><button id="scope4">Check GitHub scopes online</button>
+          <pre id="perm4"></pre>
+        </div>
+        <div id="lab4" hidden>
+          <p>
+            Drop one or two ZIPs here or choose files. Inspect local folders or use your device’s
+            file picker for cloud storage. Imported code never runs.
+          </p>
+          <label id="drop4"
+            >Project ZIPs<input type="file" id="files4" multiple accept=".zip"
+          /></label>
+          <label
+            >Or choose a folder<input id="folder4" type="file" webkitdirectory multiple
+          /></label>
+          <label
+            ><input id="unwrap" type="checkbox" /> Remove a single outer project folder on
+            analysis</label
+          ><button id="rescue4">Analyse files</button
+          ><button id="sample4">Try sample versions</button>
+          <pre id="analysis4"></pre>
+          <div id="assets4" hidden>
+            <label>Working copy<select id="copy4"></select></label>
+            <details open>
+              <summary>Text preview &amp; repair plan</summary>
+              <pre id="repair4"></pre>
+            </details>
+            <section id="releasePanel">
+              <div class="line">
+                <h3>Release review</h3>
+                <span class="tag" id="releaseBadge"></span>
+              </div>
+              <p id="rootHint"></p>
+              <label
+                >Expanded size limit (decimal KB)<input
+                  id="budget"
+                  type="number"
+                  min="1"
+                  max="12000"
+                  value="5000"
+              /></label>
+              <pre id="weight"></pre>
+              <section id="cliRules">
+                <h3>Command-line check</h3>
+                <p>
+                  With two ZIPs the first is the baseline and the second is the candidate,
+                  regardless of working copy. Use the same order when analysing files here.
+                </p>
+                <label><input type="checkbox" id="strictCheck" /> Strict static PWA checks</label>
+                <div id="compareSettings">
+                  <label><input type="checkbox" id="freezeCheck" /> Flag dependency changes</label>
+                  <label
+                    >Allowed growth in KB (optional)<input
+                      type="number"
+                      id="growthCheck"
+                      min="0"
+                      max="12000"
+                  /></label>
+                </div>
+                <pre id="cliVerdict" role="status"></pre>
+                <pre id="cliCommand"></pre>
+                <button id="copyCommand">Copy command</button>
+                <p>
+                  Replace the placeholder ZIP names with your own local paths. Folder checks require
+                  a ZIP with the same layout. Remove --text for JSON.
+                </p>
+              </section>
+              <details>
+                <summary>Largest files &amp; repeated bytes</summary>
+                <pre id="largest"></pre>
+              </details>
+              <details>
+                <summary>Install checks &amp; private files</summary>
+                <pre id="preflight"></pre>
+              </details>
+              <details id="comparePanel">
+                <summary>Changes from first to second ZIP</summary>
+                <pre id="releaseChanges"></pre>
+                <label>Compare a changed file locally<select id="changePath"></select></label>
+                <button id="showChange">Show first difference</button>
+                <pre id="snippet"></pre>
+              </details>
+              <button id="issueReport">Download counts only</button>
+              <p>
+                Excludes filenames, source, hashes and account data. Counts and byte totals can
+                still identify a build.
+              </p>
+            </section>
+            <button id="plan4">Save repair plan</button><button id="docs4">Generate README</button>
+            <h3>Recovery centre</h3>
+            <label
+              >Backup passphrase · 12+ characters<input
+                id="password4"
+                type="password"
+                autocomplete="new-password"
+            /></label>
+            <button id="seal4">Encrypt working copy</button>
+            <h3>Static migration</h3>
+            <p>
+              1. Inspect a built site. 2. Choose the destination. 3. Review a fresh upload in
+              Project tools. Service settings and domains must be moved separately.
+            </p>
+            <select id="dest4" aria-label="Destination">
+              <option>Netlify</option>
+              <option>Vercel</option>
+              <option>Other static host</option>
+            </select>
+            <button id="stage4">Prepare migration</button>
+            <pre id="move4"></pre>
+            <h3>Client handover</h3>
+            <p>
+              Review every file before sharing. Includes all files from the chosen archive,
+              instructions and a checksum manifest. Secret checks are incomplete.
+            </p>
+            <label
+              ><input type="checkbox" id="consent4" /> I reviewed these files and can share
+              them</label
+            >
+            <button id="handover4">Download handover ZIP</button>
+          </div>
+          <details>
+            <summary>Restore encrypted ZIP</summary>
+            <input id="recovery4" type="file" accept=".rc4" /><label
+              >Passphrase<input id="recoverpass4" type="password" /></label
+            ><button id="recover4">Verify and recover ZIP</button>
+          </details>
+        </div>
+        <div id="finance4" hidden>
+          <p>
+            Use invoice figures for one month. Compare plans using the same units and workload.
+            Estimates exclude taxes and unentered charges.
+          </p>
+          <div class="grid4">
+            <label>Service or plan<input id="service4" maxlength="55" /></label>
+            <label>Unit<input id="unit4" value="build minutes" maxlength="40" /></label>
+            <label>Used<input type="number" min="0" id="used4" /></label>
+            <label>Included<input type="number" min="0" id="included4" /></label>
+            <label>Base £<input type="number" id="base4" min="0" value="0" /></label>
+            <label>Additional £ per unit<input type="number" id="rate4" min="0" value="0" /></label>
+            <label>Previous bill £<input type="number" min="0" id="last4" /></label>
+            <label>Latest bill £<input type="number" min="0" id="bill4" /></label>
+          </div>
+          <button id="cost4">Add current service</button
+          ><button id="compare4">Add alternative</button
+          ><button id="savings4">Monthly report</button><button id="wipe4">Reset figures</button>
+          <pre id="money4"></pre>
+        </div>
+        <div id="proof4" hidden>
+          <p>
+            Choose projects to include. Names, providers and status appear in your offline HTML
+            portfolio. Verify ownership and remove sensitive names. Evidence reflects this inventory
+            only.
+          </p>
+          <label
+            >Portfolio heading<input id="author4" maxlength="90" placeholder="My projects"
+          /></label>
+          <div id="choices4"></div>
+          <button id="portfolio4">Export portfolio</button
+          ><button id="evidence4">Save evidence pack</button
+          ><button id="journal4">Activity ledger</button>
+          <pre id="report4"></pre>
+        </div>
+        <div id="desk4" hidden>
+          <h3>Encrypted offline workspaces</h3>
+          <p>
+            Save one file per client or project. Includes inventory, origin label and costs.
+            Excludes API keys, source files and activity logs. Opening a workspace clears this
+            session and locks the vault. Restored data is read-only.
+          </p>
+          <label>Name<input id="space4" maxlength="60" value="Personal" /></label>
+          <label>Workspace password<input id="pass4" type="password" autocomplete="off" /></label>
+          <button id="save4">Save encrypted workspace</button>
+          <label>Open workspace<input type="file" id="load4" accept=".rc4" /></label
+          ><button id="open4">Switch workspace</button>
+          <h3>Import provider export</h3>
+          <p>
+            Read-only JSON, up to 5,000 items. Choose an array of named items, a RepoCleaner
+            inventory or a supported list wrapper. Never import credentials. This replaces the
+            session.
+          </p>
+          <select id="provider4" aria-label="Export provider">
+            <option value="">RepoCleaner</option>
+            <option>Codeberg</option>
+            <option>Gitea</option>
+            <option>GitHub Pages</option>
+            <option>Firebase Hosting</option>
+            <option>DigitalOcean</option>
+            <option>AWS Amplify</option>
+            <option>Azure Static Web Apps</option>
+            <option>Google Drive</option>
+            <option>Dropbox</option>
+            <option>OneDrive</option>
+          </select>
+          <input type="file" id="json4" accept=".json" /><button id="import4">
+            Open read-only
+          </button>
+        </div>
+        <p id="status4" role="status"></p>
+      </section>
+      <div id="quick">
+        <button id="scan3">Scan all</button><button id="open3">Project tools</button
+        ><button id="ask3">Commands</button>
+      </div>
+      <section hidden id="commands">
+        <p>
+          Try “show failed deployments”, “find harbour”, “unused for 6 months”, “show unlinked”,
+          “show duplicates” or “prepare cleanup”. Commands only filter or plan.
+        </p>
+        <div class="line">
+          <input
+            id="query3"
+            aria-label="Command"
+            placeholder="Find a project…"
+            maxlength="150"
+          /><button id="run3">Run</button>
+        </div>
+      </section>
+      <div class="stats" id="stats"></div>
+      <section id="hub" hidden>
+        <div class="line">
+          <h2>Project intelligence</h2>
+          <button id="back">Inventory</button>
+        </div>
+        <div id="summary3"></div>
+        <details open>
+          <summary>Projects & versions</summary>
+          <p>Grouped by repository links and parent IDs. Unmatched names are review hints only.</p>
+          <div id="groups"></div>
+        </details>
+        <details>
+          <summary>Cleanup & recovery</summary>
+          <p>
+            Review links, age, deployment history and protections. A missing link can also mean
+            limited visibility.
+          </p>
+          <button id="suggest">Prepare cleanup plan</button>
+          <button id="prior">Find rollback points</button>
+          <pre id="decisions"></pre>
+          <h3>Source backup</h3>
+          <p>
+            Select one GitHub repository in a managed account. Save its current branch files, then
+            reload the ZIP below to verify it before deletion. Excludes history, issues, settings,
+            submodules and LFS content. Store securely.
+          </p>
+          <button id="source3">Save source ZIP</button
+          ><button id="snapshot3">Save inventory with checksum</button>
+          <label>Verify metadata snapshot<input type="file" id="verify3" accept=".json" /></label>
+          <pre id="backupResult"></pre>
+        </details>
+        <details>
+          <summary>ZIP deployment & migration</summary>
+          <p>
+            Check a local ZIP or compare two. The scanner reads files locally without running them.
+            For migration, use a built static site ZIP with index.html at its root. Choose a managed
+            Netlify site or Vercel project in Inventory, then review the destination. May publish
+            publicly.
+          </p>
+          <label
+            >Site or source archives<input type="file" id="zip3" multiple accept=".zip"
+          /></label>
+          <button id="inspect3">Check files & compare</button>
+          <button id="ship3">Review upload</button>
+          <pre id="archiveResult"></pre>
+        </details>
+        <details>
+          <summary>Website health & domains</summary>
+          <p>
+            Use public sites you own. Checks send a HEAD request without credentials. Browser
+            restrictions can hide results. DNS lookup sends the hostname to Google Public DNS.
+          </p>
+          <label>Public HTTPS address<input id="url3" placeholder="https://example.org" /></label>
+          <label>Certificate expiry (manual)<input id="expiry3" type="date" /></label>
+          <button id="track3">Track domain</button> <button id="health3">Check now</button>
+          <button id="dns3">Look up DNS</button>
+          <label
+            >Attach a PNG or JPEG preview<input
+              type="file"
+              id="picture3"
+              accept="image/png,image/jpeg"
+          /></label>
+          <button id="capture3">Capture shared tab</button>
+          <label
+            >Monitor while open<select id="period3">
+              <option value="0">Off</option>
+              <option value="5">Every 5 minutes</option>
+              <option value="15">Every 15 minutes</option>
+              <option value="60">Hourly</option>
+            </select></label
+          >
+          <button id="notify3">Enable notifications</button>
+          <button id="forget3">Clear monitors</button>
+          <pre id="siteResult"></pre>
+          <div id="sites3"></div>
+        </details>
+        <details>
+          <summary>Build log & secret checks</summary>
+          <p>
+            Paste a build log or text for local pattern checks. No text is exported. Findings are
+            hints and may miss sensitive data.
+          </p>
+          <textarea
+            id="log3"
+            rows="5"
+            spellcheck="false"
+            maxlength="500000"
+            placeholder="Paste a redacted log"
+          ></textarea>
+          <button id="diagnose3">Analyse locally</button>
+          <pre id="diagnosis"></pre>
+        </details>
+        <details>
+          <summary>Usage & costs</summary>
+          <p>Enter figures from provider invoices. Estimates use your inputs. Session only.</p>
+          <label>Account or service<input id="service3" maxlength="60" /></label>
+          <label>Used units<input id="units3" type="number" min="0" /></label>
+          <label>Included units<input id="quota3" type="number" min="0" /></label>
+          <label>Monthly base (£)<input id="base3" type="number" min="0" value="0" /></label>
+          <label>Overage per unit (£)<input id="rate3" type="number" min="0" value="0" /></label>
+          <button id="cost3">Add estimate</button> <button id="clearCost">Reset</button>
+          <pre id="costResult"></pre>
+        </details>
+        <details>
+          <summary>Evidence & audit</summary>
+          <p>
+            Summary reports omit names, keys, URLs and source. Session history may include private
+            resource names. Save before locking.
+          </p>
+          <button id="report3">Download evidence</button>
+          <button id="history3">Download activity</button>
+        </details>
+        <p id="result3" role="status"></p>
+      </section>
+      <div id="classic">
+        <nav>
+          <button id="all">Inventory</button><button id="links">Connections</button
+          ><button id="audit">Activity</button>
+        </nav>
+        <section id="tools">
+          <div class="line">
+            <input
+              type="search"
+              id="search"
+              placeholder="Find a project or repository"
+              aria-label="Search"
+            /><select id="filter" aria-label="Filter">
+              <option>All items</option>
+              <option>Needs review</option>
+              <option>Failed</option>
+              <option>Same name</option>
+              <option>Protected</option>
+              <option>Archived</option>
+              <option>Unlinked</option>
+              <option>Idle</option>
+            </select>
+          </div>
+          <div class="line">
+            <select id="account" aria-label="Account"></select
+            ><label
+              >Idle days <input id="days" type="number" min="1" max="3650" value="90"
+            /></label>
+          </div>
+        </section>
+        <div id="list"></div>
+        <section id="dock">
+          <div class="line">
+            <span id="count"></span><button id="none">Deselect</button
+            ><select id="act" aria-label="Action">
+              <option>Archive</option>
+              <option>Restore</option>
+              <option>Delete</option>
+              <option>Deploy</option>
+              <option>Redeploy</option></select
+            ><button id="plan">Review plan</button>
+          </div>
+        </section>
+        <details id="settings">
+          <summary>Accounts, imports &amp; exports</summary>
+          <p id="help">
+            The companion is optional. Use Vault → Manage for direct actions. Exported names and IDs
+            may be private.
+          </p>
+          <button id="live">Connect local accounts</button>
+          <button id="demo">Reset simulation</button> <button id="clear">Clear session</button>
+          <p>
+            Import a JSON array or a matching inventory object. This replaces the current session.
+            Never import credentials.
+          </p>
+          <select id="kind" aria-label="JSON type">
+            <option value="combined">Combined inventory</option>
+            <option value="repos">GitHub repositories</option>
+            <option value="projects">Vercel projects</option>
+            <option value="deployments">Vercel deployments</option>
+            <option value="netlifySites">Netlify sites</option>
+            <option value="netlifyDeploys">Netlify deploys</option></select
+          ><input type="file" id="file" accept=".json,application/json" />
+          <p>
+            <button id="backup">Export inventory</button> <button id="logs">Export activity</button>
+          </p>
+          <small>Metadata only. This cannot restore deleted resources.</small>
+        </details>
+      </div>
+      <footer>
+        4P3X AI™ · Kyzel Kreates™<br />Free &amp; open source · MIT<br />4P3X Guardian AI™ ·
+        Local policy checks<br />Simulation and vault storage work offline. No queued live actions.
+      </footer>
+    </main>
+    <dialog id="vault">
+      <div class="line">
+        <h2>Local vault</h2>
+        <button id="vclose">Close</button>
+      </div>
+      <div id="vlogin">
+        <p id="vintro"></p>
+        <label
+          >Vault passphrase<input
+            id="vpass"
+            type="password"
+            autocomplete="off"
+            maxlength="256" /></label
+        ><label id="vagain"
+          >Repeat passphrase<input
+            id="vrepeat"
+            type="password"
+            autocomplete="off"
+            maxlength="256" /></label
+        ><button id="vopen"></button
+        ><label id="restoreLabel"
+          >Recover encrypted vault in an empty profile<input
+            type="file"
+            id="vaultIn"
+            accept=".json"
+        /></label>
+      </div>
+      <div id="vinside" hidden>
+        <div class="line">
+          <small>Locks after 5 minutes idle</small><button id="vlock">Lock now</button>
+        </div>
+        <p>
+          Use opens read-only inventory. Manage enables reviewed changes directly at the provider.
+        </p>
+        <button id="vaultOut">Back up encrypted vault</button
+        ><button id="scanVault">Scan all accounts</button>
+        <div id="vsaved"></div>
+        <h3>Add an account</h3>
+        <label>Provider<select id="vprovider"></select></label
+        ><label
+          >Account name<input
+            id="vlabel"
+            maxlength="60"
+            placeholder="Personal or work"
+            autocomplete="off"
+        /></label>
+        <div id="vfields"></div>
+        <label
+          >API key or bearer token<input
+            type="password"
+            id="vtoken"
+            maxlength="4096"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+        /></label>
+        <p id="vroute"></p>
+        <div class="line">
+          <button id="vtest">Test connection</button><button id="vsave">Save locally</button>
+        </div>
+      </div>
+      <p role="status" id="vmsg"></p>
+      <small
+        >Encrypted on this browser profile. Clearing site data loses the vault. No passphrase
+        recovery. Keep a separate secure copy.</small
+      >
+    </dialog>
+    <dialog id="dialog">
+      <h2 id="title"></h2>
+      <div id="review"></div>
+      <label id="reauth" hidden
+        >Confirm vault passphrase<input
+          type="password"
+          id="proof"
+          autocomplete="off"
+          maxlength="256" /></label
+      ><label id="challenge"></label
+      ><input id="answer" aria-labelledby="challenge" autocomplete="off" />
+      <div class="line">
+        <button id="cancel">Cancel</button><button id="execute" disabled>Confirm</button>
+      </div>
+    </dialog>
+  <script>(() => {
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// Constrained ZIP32 reader and canonical writer for local snapshots and static sites.
+const zipEncoder = new TextEncoder(),
+  zipDecoder = new TextDecoder('utf-8', { fatal: true });
+const crcTable = Array.from({ length: 256 }, (_, i) => {
+  for (let j = 0; j < 8; j++) i = i & 1 ? 0xedb88320 ^ (i >>> 1) : i >>> 1;
+  return i;
+});
+function crc(data) {
+  let n = -1;
+  for (const b of data) n = crcTable[(n ^ b) & 255] ^ (n >>> 8);
+  return (n ^ -1) >>> 0;
+}
+async function digest(data, alg = 'SHA-256') {
+  return [...new Uint8Array(await crypto.subtle.digest(alg, data))]
+    .map((x) => x.toString(16).padStart(2, '0'))
+    .join('');
+}
+function validateZipPath(name) {
+  if (
+    !name ||
+    name.length > 240 ||
+    /[\\:\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(name) ||
+    name.split('/').some((x) => !x || /^\.{1,2}$/.test(x) || /[. ]$/.test(x))
+  )
+    throw Error('Unsafe ZIP path.');
+}
+function pack(files) {
+  const localParts = [],
+    central = [],
+    end = new DataView(new ArrayBuffer(22));
+  let offset = 0,
+    size = 0;
+  for (const { name, data } of files) {
+    validateZipPath(name);
+    const path = zipEncoder.encode(name),
+      a = new DataView(new ArrayBuffer(30)),
+      b = new DataView(new ArrayBuffer(46));
+    a.setUint32(0, 0x04034b50, true);
+    a.setUint16(4, 20, true);
+    a.setUint16(6, 2048, true);
+    a.setUint16(12, 33, true);
+    a.setUint32(14, crc(data), true);
+    for (const k of [18, 22]) a.setUint32(k, data.length, true);
+    a.setUint16(26, path.length, true);
+    b.setUint32(0, 0x02014b50, true);
+    b.setUint16(4, 20, true);
+    new Uint8Array(b.buffer).set(new Uint8Array(a.buffer, 4), 6);
+    b.setUint32(42, offset, true);
+    localParts.push(a, path, data);
+    central.push(b, path);
+    offset += 30 + path.length + data.length;
+    size += 46 + path.length;
+  }
+  end.setUint32(0, 0x06054b50, true);
+  for (const k of [8, 10]) end.setUint16(k, files.length, true);
+  end.setUint32(12, size, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...localParts, ...central, end], { type: 'application/zip' });
+}
+async function unpack(blob) {
+  if (blob.size > 13000000 || blob.size < 22) throw Error('Expected ZIP up to 13 MB.');
+  const bytes = new Uint8Array(await blob.arrayBuffer()),
+    v = new DataView(bytes.buffer),
+    u = (k) => v.getUint16(k, true),
+    w = (k) => v.getUint32(k, true);
+  let end = bytes.length - 22;
+  const files = [],
+    seen = new Set(),
+    directories = new Set(),
+    ranges = [];
+  while (
+    end >= Math.max(0, bytes.length - 65557) &&
+    (w(end) !== 0x06054b50 || end + 22 + u(end + 20) !== bytes.length)
+  )
+    end--;
+  if (
+    end < Math.max(0, bytes.length - 65557) ||
+    w(end + 4) ||
+    u(end + 8) !== u(end + 10) ||
+    u(end + 10) > 600 ||
+    w(end + 16) + w(end + 12) !== end
+  )
+    throw Error('Invalid ZIP directory or more than 600 entries.');
+  let pos = w(end + 16),
+    total = 0;
+  for (let i = 0; i < u(end + 10); i++) {
+    if (
+      w(pos) !== 0x02014b50 ||
+      u(pos + 8) & 1 ||
+      ![0, 8].includes(u(pos + 10)) ||
+      (u(pos + 40) & 61440) === 40960
+    )
+      throw Error('Encrypted, linked or unsupported ZIP entry.');
+    const flags = u(pos + 8),
+      offset = w(pos + 42),
+      n = u(pos + 28),
+      name = zipDecoder.decode(bytes.slice(pos + 46, pos + 46 + n)),
+      size = w(pos + 24),
+      compressed = w(pos + 20),
+      method = u(pos + 10),
+      expected = w(pos + 16);
+    pos += 46 + n + u(pos + 30) + u(pos + 32);
+    if (
+      offset + 30 > w(end + 16) ||
+      u(offset + 6) !== flags ||
+      flags & ~0x80e ||
+      (!(flags & 8) &&
+        (w(offset + 14) !== expected || w(offset + 18) !== compressed || w(offset + 22) !== size))
+    )
+      throw Error('Inconsistent ZIP headers.');
+    const limit = offset + 30 + u(offset + 26) + u(offset + 28) + compressed;
+    if (limit > w(end + 16) || ranges.some(([a, b]) => offset < b && limit > a))
+      throw Error('Overlapping ZIP entries.');
+    ranges.push([offset, limit]);
+    const directory = name.endsWith('/');
+    const path = directory ? name.slice(0, -1) : name;
+    validateZipPath(path);
+    const alias = path.normalize('NFC').toLowerCase();
+    const components = alias.split('/');
+    for (let part = 1; part < components.length; part++) {
+      const ancestor = components.slice(0, part).join('/');
+      if (seen.has(ancestor)) throw Error('ZIP file conflicts with directory.');
+      directories.add(ancestor);
+    }
+    if (
+      seen.has(alias) ||
+      (!directory && directories.has(alias)) ||
+      w(offset) !== 0x04034b50 ||
+      u(offset + 8) !== method ||
+      zipDecoder.decode(bytes.slice(offset + 30, offset + 30 + u(offset + 26))) !== name
+    )
+      throw Error('Duplicate or inconsistent ZIP entry.');
+    if (directory) {
+      if (
+        size ||
+        expected ||
+        (compressed &&
+          !(method === 8 && compressed === 2 && bytes[limit - 2] === 3 && bytes[limit - 1] === 0))
+      )
+        throw Error('Invalid directory.');
+      directories.add(alias);
+      continue;
+    }
+    seen.add(alias);
+    const start = offset + 30 + u(offset + 26) + u(offset + 28);
+    total += size;
+    if (total > 12000000 || start + compressed > w(end + 16) || (!method && compressed !== size))
+      throw Error('Invalid ZIP or over 12 MB expanded.');
+    let data = bytes.slice(start, start + compressed);
+    if (method) {
+      const reader = new Blob([data])
+        .stream()
+        .pipeThrough(new DecompressionStream('deflate-raw'))
+        .getReader();
+      data = new Uint8Array(size);
+      let j = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (j + value.length > size) {
+          await reader.cancel();
+          throw Error('Expansion blocked.');
+        }
+        data.set(value, j);
+        j += value.length;
+      }
+      if (j !== size) throw Error('Incomplete ZIP.');
+    }
+    if (crc(data) !== expected) throw Error('Damaged ZIP entry.');
+    files.push({ name, data });
+  }
+  if (pos !== end || !files.length) throw Error('Invalid or empty ZIP.');
+  return files;
+}
+function sensitive(text) {
+  return /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|(?:Bearer\s+|nfp_|vcp_|gh[pousr]_|github_pat_|sk-(?:live-|proj-)?|AKIA)[A-Za-z0-9_-]{15,}|(?:password|api[_-]?key|secret|access[_-]?token|authorization)["']?\s*[:=]\s*["']?[^\s"']{8,}/i.test(
+    text,
+  );
+}
+async function analyseZip(files) {
+  const paths = [],
+    risks = [],
+    blocked = [];
+  for (const f of files) {
+    paths.push([f.name, await digest(f.data)]);
+    if (
+      /(^|\/)(\.env.*|\.npmrc|\.git(?:\/|$)|id_rsa|credentials.*)|\.(pem|key|p12)$/i.test(f.name) ||
+      sensitive(f.name) ||
+      /(^|\/)\.ssh\/|\.(?:rc4|map|ndjson|log|sqlite|bak|pfx|kdbx|zip)$/i.test(f.name) ||
+      sensitive(new TextDecoder().decode(f.data))
+    )
+      risks.push(f.name);
+    if (
+      (f.name !== 'LICENSE' &&
+        !/^[a-z0-9_-][a-z0-9_. /-]*\.(html?|css|js|mjs|json|webmanifest|txt|xml|png|jpe?g|ico|svg|webp|gif|woff2?|ttf|mp[34]|webm|wasm|ogg|avif)$/i.test(
+          f.name,
+        )) ||
+      /(^|\/)(api|functions|node_modules|netlify|\.[^/]+)(\/|$)|(^|\/)(package(-lock)?|vercel)\.json$/i.test(
+        f.name,
+      )
+    )
+      blocked.push(f.name);
+  }
+  return {
+    hash: await digest(
+      zipEncoder.encode(JSON.stringify(paths.sort((a, b) => (a[0] < b[0] ? -1 : 1)))),
+    ),
+    risks,
+    blocked,
+    paths,
+  };
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+
+const decodeText = (b) => new TextDecoder().decode(b);
+const requireValid = (ok, message) => {
+  if (!ok) throw Error(message);
+};
+function scoreHealth(r) {
+  const gaps = [];
+  if (r.state === 'Failed') gaps.push(['failed build', 45]);
+  if (r.state === 'Archived' || r.state === 'Suspended') gaps.push(['inactive', 25]);
+  if (!Date.parse(r.activity)) gaps.push(['undated', 10]);
+  else if (Date.now() - Date.parse(r.activity) > 90 * 86400000) gaps.push(['over 90 days', 15]);
+  if (r.type !== 'Repository' && !r.repo && !r.parent) gaps.push(['no known link', 15]);
+  if (r.type === 'Deployment' && !r.commit) gaps.push(['revision missing', 10]);
+  return {
+    score: Math.max(0, 100 - gaps.reduce((s, x) => s + x[1], 0)),
+    why: gaps.map((x) => x.join(' −')).join(', ') || 'no flags in available metadata',
+  };
+}
+function describeTimeline(rows) {
+  const sorted = rows
+    .slice()
+    .sort((a, b) => (Date.parse(b.activity) || 0) - (Date.parse(a.activity) || 0));
+  const ready = sorted.filter(
+    (x) => x.type === 'Deployment' && x.state === 'Ready' && Date.parse(x.activity),
+  );
+  const display = (x) =>
+    [x.provider, x.name, x.target, x.commit || x.id, x.activity].filter(Boolean).join(' · ');
+  return ['production', 'preview']
+    .map((t) => {
+      const x = ready.find((r) => r.target === t);
+      return t + ' · ' + (x ? display(x) : 'No dated ready build');
+    })
+    .concat(
+      ['Latest ready records only. Check the live alias and functionality separately.'],
+      sorted.map((x) => display(x) + ' · ' + x.state),
+    );
+}
+function resolveLocalReference(path, ref) {
+  const parts = ref.startsWith('/') ? [] : path.split('/').slice(0, -1);
+  for (const k of ref.split(/[?#]/)[0].split('/')) {
+    if (k === '..') {
+      if (!parts.length) return null;
+      parts.pop();
+    } else if (k && k !== '.') parts.push(k);
+  }
+  if (ref.split(/[?#]/)[0].endsWith('/')) parts.push('index.html');
+  return parts.join('/');
+}
+async function inspectProject(files) {
+  const report = await analyseZip(files),
+    paths = new Set(files.map((x) => x.name)),
+    issues = [],
+    deps = new Set(),
+    refs = new Set();
+  let viewport = false,
+    manifest = false,
+    worker = false,
+    version = '',
+    title = '',
+    preview = '',
+    external = 0;
+  const counts = new Map();
+  for (const [path, h] of report.paths) counts.set(h, [...(counts.get(h) || []), path]);
+  for (const f of files) {
+    const path = f.name;
+    if (!/\.(html?|[cm]?[jt]sx?|css|json|webmanifest)$/i.test(path)) continue;
+    const text = decodeText(f.data);
+    if (path === 'package.json') {
+      try {
+        const pkg = JSON.parse(text);
+        version = String(pkg.version || '').slice(0, 60);
+        for (const d of Object.keys({ ...pkg.dependencies, ...pkg.devDependencies })) deps.add(d);
+      } catch {
+        issues.push('Repair invalid package.json');
+      }
+    }
+    if (path === 'index.html') {
+      viewport = /name\s*=\s*["']?viewport/i.test(text);
+      manifest = /rel\s*=\s*["']?manifest/i.test(text);
+      title = text.match(/<title[^>]*>([^<]+)/i)?.[1]?.slice(0, 120) || '';
+      preview = text
+        .slice(0, 80000)
+        .replace(/<(script|style|head)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 480);
+    }
+    if (/serviceWorker\s*\.\s*register/.test(text)) worker = true;
+    const re =
+      /(?:\b(?:src|href)\s*=\s*|\b(?:import|from|require|register)\s*\(?\s*|url\(\s*)["']([^"'\n]{1,350})["']/gi;
+    for (const m of text.matchAll(re)) {
+      if (!/\.html?$/i.test(path) && /^(src|href)/i.test(m[0])) continue;
+      const ref = m[1];
+      if (/^(?:[a-z]+:|\/\/|#|\?)/i.test(ref)) {
+        external++;
+        continue;
+      }
+      if (!/^(?:src|href|url|register)/i.test(m[0]) && !/^[./]/.test(ref)) {
+        refs.add(
+          ref
+            .split('/')
+            .slice(0, ref.startsWith('@') ? 2 : 1)
+            .join('/'),
+        );
+        continue;
+      }
+      const resolved = resolveLocalReference(path, ref);
+      if (
+        issues.length < 160 &&
+        (!resolved ||
+          !['', '.js', '.mjs', '.ts', '.jsx', '.tsx', '/index.js', '/index.html'].some((ext) =>
+            paths.has(resolved + ext),
+          ))
+      )
+        issues.push('Check missing local reference in ' + path + ' → ' + ref.split(/[?#]/)[0]);
+    }
+  }
+  if (!paths.has('index.html')) issues.push('Build the site or move index.html to the ZIP root.');
+  if (!viewport) issues.push('Check mobile viewport in index.html.');
+  if (!manifest) issues.push('Check manifest link for installation.');
+  if (!worker) issues.push('Check service worker registration for offline use.');
+  for (const d of refs)
+    if (!deps.has(d) && issues.length < 180)
+      issues.push('Check external import or undeclared dependency · ' + d);
+  if (
+    deps.size &&
+    !['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock'].some((x) => paths.has(x))
+  )
+    issues.push('Check for a missing dependency lockfile.');
+  const duplicates = [...counts.values()].filter((x) => x.length > 1).map((x) => x.join(' = '));
+  const eligible = paths.has('index.html') && !report.risks.length && !report.blocked.length;
+  return {
+    ...report,
+    eligible,
+    issues,
+    duplicates,
+    title,
+    preview,
+    version,
+    deps: [...deps],
+    external,
+  };
+}
+function compareArchives(a, b) {
+  const before = new Map(a.paths),
+    after = new Map(b.paths),
+    hashes = new Set(before.values()),
+    lines = [];
+  let same = 0;
+  for (const [p, h] of after) {
+    if (hashes.has(h)) same++;
+    if (!before.has(p)) lines.push('+ ' + p);
+    else if (before.get(p) !== h) lines.push('~ ' + p);
+  }
+  for (const p of before.keys()) if (!after.has(p)) lines.push('− ' + p);
+  return [
+    a.hash === b.hash
+      ? 'Identical files and paths'
+      : Math.round((100 * same) / after.size) + '% of second archive files match content in first',
+    ...lines,
+  ];
+}
+async function cryptRecoveryFile(blob, password, open = false) {
+  requireValid(password.length >= 12, 'Use at least 12 characters.');
+  requireValid(blob.size <= 16000000, 'Recovery limit is 16 MB.');
+  const data = new Uint8Array(await blob.arrayBuffer());
+  const random = (n) => crypto.getRandomValues(new Uint8Array(n));
+  const salt = open ? data.slice(4, 20) : random(16),
+    iv = open ? data.slice(20, 32) : random(12);
+  if (open) requireValid(decodeText(data.slice(0, 4)) === 'RC04', 'Choose a RepoCleaner 4 backup.');
+  const raw = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
+  );
+  const k = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+    raw,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+  try {
+    if (open)
+      return new Blob([await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, data.slice(32))]);
+    return new Blob([
+      'RC04',
+      salt,
+      iv,
+      await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, data),
+    ]);
+  } catch {
+    throw Error('Incorrect passphrase or damaged backup.');
+  }
+}
+function readOfflineInventory(payload, provider) {
+  const data = Array.isArray(payload)
+    ? payload
+    : payload.inventory ||
+      payload.projects ||
+      payload.apps ||
+      payload.repositories ||
+      payload.applications ||
+      payload.releases ||
+      payload.sites ||
+      payload.value ||
+      payload.files ||
+      payload.entries ||
+      payload.items;
+  requireValid(
+    Array.isArray(data) && data.length && data.length <= 5000,
+    'Choose a JSON inventory array with 1–5,000 entries.',
+  );
+  const clean = (v) =>
+    ['number', 'string'].includes(typeof v)
+      ? String(v)
+          .replace(/[\x00-\x1f]/g, '')
+          .slice(0, 240)
+      : '';
+  return data.map((r, i) => {
+    const d = r.spec || r,
+      name = clean(
+        d.full_name || d.path_with_namespace || d.name || r.displayName || r.repository || r.slug,
+      );
+    requireValid(name, 'Each item needs a name.');
+    const id = clean(r.id || r.appId || r.uid || r.key) || String(i);
+    requireValid(
+      ![clean(r.type), clean(r.provider)].some((x) => Object.hasOwn(Object.prototype, x)),
+      'Unsupported identifier.',
+    );
+    const type =
+      clean(r.type) || (['Codeberg', 'Gitea'].includes(provider) ? 'Repository' : 'Project');
+    const date = Date.parse(
+      r.activity ||
+        r.updated_at ||
+        r.updatedAt ||
+        r.updateTime ||
+        r.lastModifiedDateTime ||
+        r.modifiedTime ||
+        r.server_modified,
+    );
+    let url = '';
+    try {
+      const u = new URL(r.url || r.defaultUri || r.live_url || r.html_url || r.webUrl);
+      if (u.protocol === 'https:') url = u.origin + u.pathname;
+    } catch {}
+    return {
+      name,
+      id,
+      type,
+      provider: provider || clean(r.provider) || 'Local',
+      state: clean(r.state || r.status || r.phase) || 'Unknown',
+      account: clean(r.account) || provider || 'Offline',
+      key: 'offline-' + i,
+      commit: clean(r.commit || r.sha),
+      repo: clean(r.repo || r.source?.repo),
+      parent: clean(r.parent),
+      target: clean(r.target),
+      url,
+      activity: Number.isFinite(date) ? new Date(date).toISOString() : '',
+      private: r.private !== false,
+      locked: true,
+      admin: r.admin === true,
+    };
+  });
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// All input is untrusted. Only counts and fixed labels enter the shareable report.
+
+
+const releaseText = new TextDecoder();
+function projectRoot(files) {
+  const prefix = files[0]?.name.split('/')[0];
+  if (
+    !prefix ||
+    !/^[a-z0-9_-][a-z0-9_. -]*$/i.test(prefix) ||
+    /^(credentials|id_rsa|api$|functions$|node_modules$|netlify$)/i.test(prefix) ||
+    !files.every((f) => f.name.startsWith(prefix + '/'))
+  )
+    return '';
+  const root = prefix + '/';
+  return files.some((f) => ['index.html', 'package.json'].includes(f.name.slice(root.length)))
+    ? root
+    : '';
+}
+function packageDetails(files) {
+  const pkg = files.find((f) => f.name === 'package.json');
+  const versions = new Map();
+  if (!pkg) return { versions, invalid: false };
+  try {
+    const data = JSON.parse(releaseText.decode(pkg.data));
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error();
+    for (const kind of [
+      'dependencies',
+      'devDependencies',
+      'optionalDependencies',
+      'peerDependencies',
+    ]) {
+      const section = data[kind];
+      if (section === undefined) continue;
+      if (!section || typeof section !== 'object' || Array.isArray(section)) throw Error();
+      for (const [key, value] of Object.entries(section)) {
+        if (typeof value !== 'string' || versions.size >= 2000) throw Error();
+        versions.set(kind + ' / ' + key, value);
+      }
+    }
+    return { versions, invalid: false };
+  } catch {
+    return { versions: new Map(), invalid: true };
+  }
+}
+function manifestChecks(files) {
+  const pages = new Map(files.map((f) => [f.name, f.data]));
+  const html = releaseText.decode(pages.get('index.html') || new Uint8Array());
+  const tag = [...html.matchAll(/<link\b[^>]{0,1500}>/gi)].find((m) =>
+    /\brel\s*=\s*["']?manifest\b/i.test(m[0]),
+  );
+  const href = tag?.[0].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
+  if (!href) return ['No quoted manifest link found in root index.html'];
+  const path = href.replace(/^(\.\/|\/)/, '').split(/[?#]/)[0];
+  if (!pages.has(path)) return ['Manifest missing or external'];
+  try {
+    const spec = JSON.parse(releaseText.decode(pages.get(path))),
+      issues = [];
+    if (!spec.name && !spec.short_name) issues.push('Missing app name');
+    if (!spec.start_url) issues.push('Missing start URL');
+    else {
+      const route = new URL(spec.start_url, new URL(path, 'https://local.invalid/'));
+      if (
+        route.origin !== 'https://local.invalid' ||
+        !pages.has(route.pathname.slice(1).replace(/(^|\/)$/, '$1index.html'))
+      )
+        issues.push('Start URL not confirmed locally');
+    }
+    for (const size of ['192x192', '512x512']) {
+      if (
+        !Array.isArray(spec.icons) ||
+        !spec.icons.some((icon) => {
+          if (typeof icon?.src !== 'string' || !String(icon.sizes).split(/\s+/).includes(size))
+            return false;
+          const url = new URL(icon.src, new URL(path, 'https://local.invalid/'));
+          return (
+            url.origin === 'https://local.invalid' && pages.get(url.pathname.slice(1))?.length > 0
+          );
+        })
+      )
+        issues.push('Check local ' + size + ' icon');
+    }
+    return issues;
+  } catch {
+    return ['Invalid manifest or URL'];
+  }
+}
+async function reviewCopy(original, unwrap = false) {
+  const root = projectRoot(original);
+  const files =
+    unwrap && root ? original.map((f) => ({ ...f, name: f.name.slice(root.length) })) : original;
+  const report = await inspectProject(files);
+  const sizes = new Map(files.map((f) => [f.name, f.data.length]));
+  const seen = new Set();
+  let duplicateBytes = 0;
+  for (const [name, hash] of report.paths) {
+    if (seen.has(hash)) duplicateBytes += sizes.get(name);
+    seen.add(hash);
+  }
+  const blocked = new Set(report.risks);
+  if (blocked.size) report.eligible = false;
+  return {
+    files,
+    report,
+    root,
+    unwrapped: !!root && unwrap,
+    blocked,
+    manifest: manifestChecks(files),
+    packages: packageDetails(files),
+    duplicateBytes,
+    bytes: files.reduce((n, f) => n + f.data.length, 0),
+    largest: [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 5),
+  };
+}
+function compareReleases(a, b) {
+  const before = new Map(a.report.paths),
+    after = new Map(b.report.paths);
+  const missing = [...before].filter(([p]) => !after.has(p));
+  const added = [...after].filter(([p]) => !before.has(p));
+  const changed = [...after]
+    .filter(([p, h]) => before.has(p) && before.get(p) !== h)
+    .map(([p]) => p);
+  const moves = [];
+  for (const [old, h] of missing) {
+    const hits = added.filter(([, hash]) => h === hash);
+    if (hits.length === 1 && missing.filter(([, hash]) => hash === h).length === 1)
+      moves.push(old + ' → ' + hits[0][0]);
+  }
+  const dependencies = [];
+  if (!a.packages.invalid && !b.packages.invalid) {
+    const left = a.packages.versions,
+      right = b.packages.versions;
+    for (const k of new Set([...left.keys(), ...right.keys()])) {
+      if (!left.has(k)) dependencies.push('+ ' + k);
+      else if (!right.has(k)) dependencies.push('− ' + k);
+      else if (left.get(k) !== right.get(k)) dependencies.push('~ ' + k);
+    }
+  }
+  return {
+    moves,
+    changed,
+    dependencies,
+    added: added.length,
+    removed: missing.length,
+    delta: b.bytes - a.bytes,
+    invalid: a.packages.invalid || b.packages.invalid,
+  };
+}
+function firstChange(a, b, path) {
+  if (a.blocked.has(path) || b.blocked.has(path)) return 'Content hidden by privacy checks.';
+  const files = [a, b].map((x) => x.files.find((f) => f.name === path));
+  if (files.some((f) => !f || f.data.length > 120000 || f.data.includes(0)))
+    return 'Binary, missing or above 120 KB. Compare locally.';
+  const lines = files.map((f) => releaseText.decode(f.data).split(/\r?\n/));
+  let i = 0;
+  while (i < lines[0].length && lines[0][i] === lines[1][i]) i++;
+  if (i === lines[0].length && i === lines[1].length)
+    return 'Only encoding or line endings differ.';
+  return [
+    'First difference · line ' + (i + 1),
+    ...lines.map((l, k) => (k ? '+ ' : '− ') + (l[i] ?? '[end of file]').slice(0, 300)),
+  ].join('\n');
+}
+function releaseSummary(copy, budgetKB, comparison) {
+  if (!Number.isInteger(budgetKB) || budgetKB < 1 || budgetKB > 12000)
+    throw Error('Choose a budget of 1–12,000 KB.');
+  return {
+    format: 'RepoCleaner 4.1',
+    files: copy.files.length,
+    expandedBytes: copy.bytes,
+    budgetKB,
+    overBudget: copy.bytes > budgetKB * 1000,
+    duplicateBytes: copy.duplicateBytes,
+    privacyFlags: copy.blocked.size,
+    manifestHints: copy.manifest.length,
+    repairHints: copy.report.issues.length,
+    invalidPackage: copy.packages.invalid,
+    staticFilter: copy.report.eligible ? 'passed' : 'blocked',
+    ...(comparison
+      ? {
+          change: {
+            added: comparison.added,
+            removed: comparison.removed,
+            modified: comparison.changed.length,
+            possibleMoves: comparison.moves.length,
+            dependencies: comparison.invalid ? null : comparison.dependencies.length,
+            byteDelta: comparison.delta,
+          },
+        }
+      : {}),
+  };
+}
+
+// Shared by the browser and CLI. Only fixed labels are returned for automation logs.
+function assessRelease(current, previous, options) {
+  const diff = previous ? compareReleases(previous, current) : null;
+  const report = releaseSummary(current, options.budget, diff);
+  const findings = [];
+  if (report.privacyFlags) findings.push('possible private material');
+  if (report.overBudget) findings.push('expanded size over budget');
+  if (report.invalidPackage) findings.push('invalid package metadata');
+  if (options.strict) {
+    if (report.staticFilter !== 'passed') findings.push('static content filter');
+    if (report.manifestHints) findings.push('manifest checks');
+    if (report.repairHints) findings.push('project repair hints');
+  }
+  if (options.growth !== null && diff.delta > options.growth * 1000)
+    findings.push('growth over budget');
+  if (options.freeze && (diff.invalid || diff.dependencies.length))
+    findings.push('dependency change or unreadable declarations');
+  return {
+    ...report,
+    version: '4.1.0',
+    verdict: findings.length ? 'REVIEW' : 'PASS',
+    findings,
+    policy: {
+      strict: !!options.strict,
+      freezeDependencies: !!options.freeze,
+      maxGrowthKB: options.growth,
+      unwrapped: current.unwrapped,
+      baselineUnwrapped: previous?.unwrapped ?? false,
+    },
+  };
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// Fixed provider endpoints only. Original GitHub owner listing and Vercel inventory ported from v1.
+const roots = {
+  GitHub: 'https://api.github.com',
+  GitLab: 'https://gitlab.com/api/v4',
+  Bitbucket: 'https://api.bitbucket.org/2.0',
+  Vercel: 'https://api.vercel.com',
+  Netlify: 'https://api.netlify.com/api/v1',
+  Cloudflare: 'https://api.cloudflare.com/client/v4',
+  Render: 'https://api.render.com/v1',
+  Railway: 'https://backboard.railway.com/graphql/v2',
+};
+const enc = (v) => {
+  if (typeof v !== 'string' || !v || v === '.' || v === '..' || /[\\/?#%\x00-\x1f]/.test(v))
+    throw Error('Invalid identifier');
+  return encodeURIComponent(v);
+};
+const pair = (s) => {
+  const parts = s.split('/');
+  if (parts.length !== 2) throw Error('Invalid repository');
+  return parts.map(enc).join('/');
+};
+async function api(c, path, method = 'GET', body) {
+  let url = new URL(roots[c.provider] + path);
+  if (c.provider === 'Vercel' && c.scope) url.searchParams.set('teamId', c.scope);
+  const res = await fetch(url, {
+    method,
+    credentials: 'omit',
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    signal: AbortSignal.timeout(15000),
+    headers: {
+      Authorization: 'Bearer ' + c.token,
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw Error('Provider HTTP ' + res.status);
+  const t = await res.text(),
+    j = t ? JSON.parse(t) : {};
+  if (j.errors?.length || j.success === false) throw Error('Provider refused request');
+  return j;
+}
+const status = (s) =>
+  ({
+    READY: 'Ready',
+    SUCCESS: 'Ready',
+    LIVE: 'Ready',
+    ERROR: 'Failed',
+    FAILED: 'Failed',
+    BUILD_FAILED: 'Failed',
+    CANCELED: 'Cancelled',
+    BUILDING: 'Building',
+    QUEUED: 'Queued',
+    PENDING: 'Pending',
+  })[String(s).toUpperCase()] || String(s || 'Unknown').slice(0, 50);
+async function inventory(c, call = api) {
+  const p = c.provider,
+    rows = [],
+    scope = () => enc(c.scope),
+    get = (path) => call(c, path);
+  function add(type, id, name, state, time, other = {}) {
+    if (c.pin && type !== 'Deployment' && String(id) !== c.pin) return;
+    if (c.pin && type === 'Deployment' && String(other.parent) !== c.pin)
+      throw Error('Unexpected project identity');
+    if (!id || !name) throw Error('Missing resource identity');
+    const key = JSON.stringify([c.label, type, String(id)]);
+    const date = new Date(time || NaN);
+    rows.push({
+      key,
+      account: c.label,
+      provider: p,
+      type,
+      id: String(id),
+      name: String(name),
+      state,
+      activity: isNaN(date) ? null : date.toISOString(),
+      ...other,
+      locked: (c.protect || []).includes(String(id)),
+    });
+  }
+  async function pages(path, field, cb, mode = 'page') {
+    let cursor = '';
+    for (let i = 1; i <= 50; i++) {
+      const param =
+        mode === 'vercel'
+          ? 'limit=100' + (cursor ? '&until=' + encodeURIComponent(cursor) : '')
+          : mode === 'render'
+            ? 'limit=100' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '')
+            : mode === 'bb'
+              ? 'pagelen=100&page=' + i
+              : 'per_page=100&page=' + i;
+      const data = await get(path + (path.includes('?') ? '&' : '?') + param),
+        list = field ? data[field] : data;
+      if (!Array.isArray(list)) throw Error('Unexpected provider response');
+      for (const item of list) cb(item);
+      if (!list.length) return;
+      if (mode === 'vercel') {
+        cursor = data.pagination?.next;
+        if (!cursor) return;
+      } else if (mode === 'bb') {
+        if (!data.next) return;
+      } else if (mode === 'render') {
+        if (list.length < 100) return;
+        cursor = list.at(-1).cursor;
+        if (!cursor) throw Error('Incomplete page');
+      } else if (mode === 'cf') {
+        if (
+          i >= (data.result_info?.total_pages ?? Infinity) ||
+          (!data.result_info && list.length < 100)
+        )
+          return;
+      } else if (list.length < 100) return;
+    }
+    throw Error('Inventory limit reached');
+  }
+  switch (p) {
+    case 'GitHub':
+      await pages('/user/repos?sort=updated&affiliation=owner', null, (x) =>
+        add('Repository', x.id, x.full_name, x.archived ? 'Archived' : 'Active', x.pushed_at, {
+          branch: x.default_branch,
+          admin: x.permissions?.admin ?? null,
+          private: x.private ?? null,
+          revision: x.updated_at,
+          lockedHint: !!x.fork || !!x.stargazers_count,
+        }),
+      );
+      break;
+    case 'GitLab':
+      await pages('/projects?owned=true', null, (x) =>
+        add(
+          'Repository',
+          x.id,
+          x.path_with_namespace,
+          x.archived ? 'Archived' : 'Active',
+          x.last_activity_at,
+          { private: x.visibility !== 'public' },
+        ),
+      );
+      break;
+    case 'Bitbucket':
+      await pages(
+        '/repositories/' + scope(),
+        'values',
+        (x) =>
+          add('Repository', x.uuid, x.full_name, 'Active', x.updated_on, {
+            private: x.is_private ?? null,
+          }),
+        'bb',
+      );
+      break;
+    case 'Vercel':
+      await pages(
+        '/v9/projects',
+        'projects',
+        (x) =>
+          add('Project', x.id, x.name, 'Project', x.updatedAt, {
+            repo: x.link?.org && x.link?.repo ? x.link.org + '/' + x.link.repo : '',
+          }),
+        'vercel',
+      );
+      if (c.pin && !rows.length) throw Error('Unknown project');
+      await pages(
+        '/v6/deployments' + (c.pin ? '?projectId=' + enc(c.pin) : ''),
+        'deployments',
+        (x) => {
+          if (x.uid && x.id && x.uid !== x.id) throw Error('Conflicting identifiers');
+          add(
+            'Deployment',
+            x.uid ?? x.id,
+            x.name,
+            status(x.state || x.readyState),
+            x.createdAt || x.created,
+            {
+              url: x.url ? 'https://' + x.url : undefined,
+              target: x.target === null ? 'preview' : x.target || 'unknown',
+              parent: x.projectId ?? (c.pin && x.name === rows[0]?.name ? c.pin : undefined),
+              commit: x.meta?.githubCommitSha || '',
+            },
+          );
+        },
+        'vercel',
+      );
+      break;
+    case 'Netlify':
+      await pages('/sites', null, (x) =>
+        add('Site', x.id, x.name, 'Site', x.updated_at, {
+          url: x.ssl_url,
+          repo: x.build_settings?.repo_path || '',
+          manual:
+            x.build_settings === null ||
+            (x.build_settings?.repo_url === null && !x.build_settings?.repo_path),
+        }),
+      );
+      for (const site of rows.slice())
+        await pages('/sites/' + enc(site.id) + '/deploys', null, (x) => {
+          if (x.site_id && x.site_id !== site.id) throw Error('Site mismatch');
+          add('Deployment', x.id, x.name || site.name, status(x.state), x.created_at, {
+            url: x.deploy_ssl_url,
+            parent: site.id,
+            lockedHint: !!x.locked || (!!x.published_at && x.context === 'deploy-preview'),
+            target: x.context === 'deploy-preview' ? 'preview' : x.context || 'unknown',
+            commit: x.commit_ref || '',
+          });
+        });
+      break;
+    case 'Cloudflare':
+      await pages(
+        '/accounts/' + scope() + '/pages/projects/' + enc(c.project) + '/deployments',
+        'result',
+        (x) =>
+          add('Deployment', x.id, c.project, status(x.latest_stage?.status), x.created_on, {
+            target: x.environment,
+            commit: x.deployment_trigger?.metadata?.commit_hash || '',
+          }),
+        'cf',
+      );
+      break;
+    case 'Render':
+      await pages(
+        '/services',
+        null,
+        (x) => {
+          const s = x.service;
+          add(
+            'Service',
+            s.id,
+            s.name,
+            s.suspended === 'suspended' ? 'Suspended' : 'Service',
+            s.updatedAt,
+            {
+              repo: (s.repo || '')
+                .replace(/^https:\/\/(github.com|gitlab.com|bitbucket.org)\//, '')
+                .replace(/\.git$/, ''),
+            },
+          );
+        },
+        'render',
+      );
+      break;
+    case 'Railway': {
+      const data = await call(c, '', 'POST', {
+        query:
+          'query ($input: DeploymentListInput!) { deployments(first:100,input:$input) { pageInfo { hasNextPage } edges { node { id status createdAt } } } }',
+        variables: {
+          input: { projectId: c.scope, environmentId: c.environment, serviceId: c.service },
+        },
+      });
+      const d = data.data.deployments;
+      if (d.pageInfo.hasNextPage) throw Error('Railway inventory exceeds 100');
+      for (const { node: x } of d.edges)
+        add('Deployment', x.id, c.service, status(x.status), x.createdAt, { target: 'production' });
+      break;
+    }
+    default:
+      throw Error('Unknown provider');
+  }
+  if (c.pin && !rows.length) throw Error('Pinned resource unavailable');
+  if (new Set(rows.map((r) => r.key)).size !== rows.length) throw Error('Duplicate identities');
+  for (const r of rows) if (r.lockedHint) r.locked = true;
+  return rows;
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+
+function command(c, r, a) {
+  const id = enc(r.id),
+    del = a === 'Delete',
+    archive = a === 'Archive';
+  switch (c.provider) {
+    case 'GitHub':
+      return [
+        '/repos/' + pair(r.name),
+        del ? 'DELETE' : 'PATCH',
+        del ? undefined : { archived: archive },
+      ];
+    case 'GitLab':
+      return [
+        '/projects/' + id + (del ? '' : archive ? '/archive' : '/unarchive'),
+        del ? 'DELETE' : 'POST',
+      ];
+    case 'Bitbucket':
+      return ['/repositories/' + enc(c.scope) + '/' + id, 'DELETE'];
+    case 'Vercel':
+      return del
+        ? [(r.type === 'Project' ? '/v9/projects/' : '/v13/deployments/') + id, 'DELETE']
+        : [
+            '/v13/deployments',
+            'POST',
+            {
+              name: r.name,
+              ...(r.parent ? { project: r.parent } : {}),
+              deploymentId: r.id,
+              ...(r.target === 'production' ? { target: 'production' } : {}),
+            },
+          ];
+    case 'Netlify':
+      return r.type === 'Deployment' && del
+        ? ['/deploys/' + id, 'DELETE']
+        : r.type === 'Deployment'
+          ? ['/sites/' + enc(r.parent) + '/deploys/' + id + '/restore', 'POST']
+          : ['/sites/' + id + (del ? '' : '/builds'), del ? 'DELETE' : 'POST'];
+    case 'Cloudflare':
+      return [
+        '/accounts/' +
+          enc(c.scope) +
+          '/pages/projects/' +
+          enc(c.project) +
+          '/deployments/' +
+          id +
+          (del ? '' : '/retry'),
+        del ? 'DELETE' : 'POST',
+      ];
+    case 'Render':
+      return ['/services/' + id + '/deploys', 'POST', { clearCache: 'do_not_clear' }];
+    case 'Railway':
+      return [
+        '',
+        'POST',
+        {
+          query: 'mutation ($id: String!) { deploymentRedeploy(id:$id) { id } }',
+          variables: { id: r.id },
+        },
+      ];
+    default:
+      throw Error('Unsupported');
+  }
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// Derived from RepoCleaner v1 inventory concepts. No network, tokens or write operations.
+const DAY = 86400000;
+const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const str = (x) => (typeof x === 'string' ? x.slice(0, 300) : '');
+const finite = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+const date = (x) =>
+  typeof x === 'number' && Number.isFinite(x)
+    ? x
+    : typeof x === 'string' && x.trim()
+      ? Date.parse(x)
+      : NaN;
+const iso = (x) =>
+  Number.isFinite(x) && Math.abs(x) <= 8640000000000000 ? new Date(x).toISOString() : null;
+function identifier(x) {
+  return typeof x === 'number' && Number.isSafeInteger(x) ? String(x) : str(x);
+}
+function list(x, key) {
+  if (Array.isArray(x)) return x;
+  if (isRecord(x) && Array.isArray(x[key])) return x[key];
+  throw Error('Expected a ' + key + ' array or API response object.');
+}
+function normalise(input, kind) {
+  if (!['repos', 'projects', 'deployments', 'netlifySites', 'netlifyDeploys'].includes(kind))
+    throw Error('Unknown inventory type.');
+  const entries = list(input, kind);
+  if (entries.length > 10000) throw Error('Maximum 10,000 records per import.');
+  const rows = [],
+    seen = new Set();
+  let skipped = 0;
+  for (const x of entries) {
+    if (!isRecord(x)) {
+      skipped++;
+      continue;
+    }
+    const id = identifier(kind === 'deployments' ? (x.uid ?? x.id) : x.id),
+      name = str(
+        kind === 'repos'
+          ? (x.full_name ?? x.name)
+          : kind === 'netlifyDeploys'
+            ? (x.name ?? x.site_name ?? x.id)
+            : x.name,
+      );
+    if (!id || !name || seen.has(id)) {
+      skipped++;
+      continue;
+    }
+    seen.add(id);
+    if (kind === 'repos')
+      rows.push({
+        id,
+        name,
+        kind,
+        archived: typeof x.archived === 'boolean' ? x.archived : null,
+        private: typeof x.private === 'boolean' ? x.private : null,
+        stars: finite(x.stargazers_count),
+        size: finite(x.size),
+        activity: iso(date(x.pushed_at)),
+        fork: typeof x.fork === 'boolean' ? x.fork : null,
+      });
+    if (kind === 'projects')
+      rows.push({ id, name, kind, activity: iso(date(x.updatedAt)), framework: str(x.framework) });
+    if (kind === 'netlifySites')
+      rows.push({ id, name, kind, activity: iso(date(x.updated_at)), framework: str(x.framework) });
+    if (kind === 'netlifyDeploys')
+      rows.push({
+        id,
+        name,
+        kind,
+        activity: iso(date(x.created_at)),
+        status: str(x.state).toUpperCase(),
+        target: str(x.context).toLowerCase(),
+        projectId: identifier(x.site_id),
+      });
+    if (kind === 'deployments')
+      rows.push({
+        id,
+        name,
+        kind,
+        activity: iso(date(x.createdAt)),
+        status: str(x.readyState ?? x.state).toUpperCase(),
+        target: str(x.target).toLowerCase(),
+        projectId: identifier(x.projectId),
+      });
+  }
+  return { rows, skipped };
+}
+function classify(row, { now = Date.now(), days = 90 } = {}) {
+  if (!Number.isFinite(now) || !Number.isInteger(days) || days < 1 || days > 3650)
+    throw Error('Invalid inactivity threshold.');
+  const t = date(row.activity);
+  const old = Number.isFinite(t) && t <= now && now - t >= days * DAY;
+  if (row.kind === 'repos') {
+    if (row.archived === true) return { level: 'protected', reason: 'Already archived; preserve.' };
+    if (
+      row.archived !== false ||
+      row.private !== false ||
+      row.fork !== false ||
+      row.stars === null ||
+      row.stars < 0
+    )
+      return {
+        level: 'protected',
+        reason: 'Private, forked or ownership/visibility metadata incomplete; preserve.',
+      };
+    if (row.stars > 0) return { level: 'protected', reason: 'Public stars present; preserve.' };
+    if (!Number.isFinite(t) || t > now)
+      return { level: 'unknown', reason: 'Missing or invalid push date.' };
+    if (old)
+      return {
+        level: 'review',
+        reason: 'No recorded push within threshold; inspect dependencies and backups.',
+      };
+    return { level: 'keep', reason: 'Recent push; no review suggested.' };
+  }
+  if (row.kind === 'netlifyDeploys') {
+    if (row.target === 'production')
+      return { level: 'protected', reason: 'Production deployment; preserve regardless of state.' };
+    if (row.target !== 'deploy-preview')
+      return {
+        level: 'unknown',
+        reason: 'Deploy Preview context not explicitly established; preserve.',
+      };
+    if (!Number.isFinite(t) || t > now)
+      return { level: 'unknown', reason: 'Missing or invalid creation date.' };
+    if (old && ['ERROR', 'FAILED', 'CANCELED', 'CANCELLED'].includes(row.status))
+      return {
+        level: 'review',
+        reason: 'Old failed/cancelled Deploy Preview; inspect rollback and references.',
+      };
+    return { level: 'keep', reason: 'No failed-old-Deploy Preview match.' };
+  }
+  if (row.kind === 'deployments') {
+    if (row.target === 'production')
+      return { level: 'protected', reason: 'Production deployment; preserve regardless of state.' };
+    if (row.target !== 'preview')
+      return { level: 'unknown', reason: 'Preview status not explicitly established; preserve.' };
+    if (!Number.isFinite(t) || t > now)
+      return { level: 'unknown', reason: 'Missing or invalid creation date.' };
+    if (old && ['ERROR', 'CANCELED'].includes(row.status))
+      return {
+        level: 'review',
+        reason: 'Old failed/cancelled preview; inspect rollback and references.',
+      };
+    return { level: 'keep', reason: 'No failed-old-preview match.' };
+  }
+  return {
+    level: 'protected',
+    reason: 'Project lifecycle not inferred from timestamps; preserve.',
+  };
+}
+function report(inventories, options = {}) {
+  const now = options.now ?? Date.now(),
+    days = options.days ?? 90;
+  return {
+    schema: 1,
+    generatedAt: iso(now),
+    days,
+    mode: 'read-only-review',
+    source: options.source ?? 'imported metadata; completeness not verified',
+    rows: inventories.flatMap(({ rows }) =>
+      rows.map((row) => ({ ...row, ...classify(row, { now, days }) })),
+    ),
+    skipped: inventories.reduce((a, x) => a + x.skipped, 0),
+  };
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+const support = {
+  GitHub: { Repository: ['Archive', 'Restore', 'Delete'] },
+  GitLab: { Repository: ['Archive', 'Restore', 'Delete'] },
+  Bitbucket: { Repository: ['Delete'] },
+  Vercel: { Project: ['Delete'], Deployment: ['Redeploy', 'Delete'] },
+  Netlify: { Site: ['Deploy', 'Delete'], Deployment: ['Restore', 'Delete'] },
+  Cloudflare: { Deployment: ['Redeploy', 'Delete'] },
+  Render: { Service: ['Deploy'] },
+  Railway: { Deployment: ['Redeploy'] },
+};
+function guard(r, a) {
+  if (!support[r.provider]?.[r.type]?.includes(a)) return 'Unsupported action';
+  if (r.locked) return 'Owner protection';
+  if (r.state === 'Archived' && a !== 'Restore') return 'Archived resource';
+  if (a === 'Restore' && r.type === 'Repository' && r.state !== 'Archived') return 'Already active';
+  if (r.type === 'Deployment' && !['production', 'preview'].includes(r.target))
+    return 'Unverified environment';
+  if (a === 'Delete' && r.type === 'Deployment' && r.target !== 'preview')
+    return 'Production protected';
+  if (a === 'Delete' && r.type === 'Repository' && r.private !== false)
+    return 'Private or unknown visibility';
+  if (['Building', 'Queued', 'Pending'].includes(r.state)) return 'Operation in progress';
+  if (a === 'Restore' && r.type === 'Deployment' && r.state !== 'Ready')
+    return 'Restore requires a ready build';
+  return '';
+}
+function impact(r, a) {
+  if (a === 'Delete')
+    return (
+      'Potentially permanent loss of ' +
+      r.type.toLowerCase() +
+      ' and associated data. Check backups and linked services.'
+    );
+  if (a === 'Archive') return 'Makes the repository read-only. Check downstream builds.';
+  if (a === 'Restore')
+    return r.type === 'Deployment'
+      ? 'Publishes this build to the live site.'
+      : 'Reopens the repository for changes.';
+  return 'Can change the live site, run build scripts and incur usage charges.';
+}
+function batch(rows, ids, a) {
+  if (!Array.isArray(ids) || !ids.length || ids.length > 20 || new Set(ids).size !== ids.length)
+    throw Error('Choose 1–20 distinct resources.');
+  return ids.map((id) => {
+    const r = rows.find((x) => x.key === id);
+    if (!r) throw Error('Missing target. Refresh.');
+    const stop = guard(r, a);
+    if (stop) throw Error(stop);
+    if (
+      a === 'Delete' &&
+      ['Project', 'Site'].includes(r.type) &&
+      rows.some(
+        (x) =>
+          x.account === r.account &&
+          x.type === 'Deployment' &&
+          (!x.parent || String(x.parent) === r.id),
+      )
+    )
+      throw Error('Linked or unresolved deployments. Parent deletion blocked.');
+    return r;
+  });
+}
+
+// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+
+
+
+
+
+
+
+
+if (window.top !== window.self) throw Error('Open RepoCleaner in its own tab.');
+const $ = (id) => document.getElementById(id);
+let manage = false,
+  studio = false,
+  staged = null,
+  verified = null,
+  monitor = null,
+  alerts = false;
+const knownLinks = new Set(),
+  shields = new Set(),
+  sites = new Map(),
+  expenses = [];
+let mode = 'Simulation',
+  rows = [],
+  selected = new Set(),
+  events = [],
+  view = 'all',
+  plan = null,
+  busy = false,
+  accounts = [],
+  limit = 60;
+const providers = Object.keys(support),
+  local = location.origin === 'http://127.0.0.1:4173';
+function node(tag, txt, cls) {
+  const n = document.createElement(tag);
+  n.textContent = txt;
+  if (cls) n.className = cls;
+  return n;
+}
+function note(message) {
+  $('notice').textContent = message;
+  events.unshift({ time: new Date().toISOString(), mode, message });
+}
+
+// Inventory and simulation
+function demo() {
+  const items = [
+    ['GitHub', 'Repository', 'studio/harbour', 'Active'],
+    ['GitHub', 'Repository', 'studio/old-map', 'Active'],
+    ['GitLab', 'Repository', 'team/atlas', 'Archived'],
+    ['Bitbucket', 'Repository', 'lab/tools', 'Active'],
+    ['Vercel', 'Project', 'harbour', 'Project', '', 'studio/harbour'],
+    ['Vercel', 'Deployment', 'harbour', 'Failed', 'preview', 'studio/harbour'],
+    ['Vercel', 'Deployment', 'harbour', 'Ready', 'production', 'studio/harbour'],
+    ['Netlify', 'Site', 'harbour', 'Site', '', 'studio/harbour'],
+    ['Netlify', 'Deployment', 'harbour', 'Ready', 'production', 'studio/harbour'],
+    ['Cloudflare', 'Deployment', 'atlas', 'Failed', 'preview', 'team/atlas'],
+    ['Render', 'Service', 'tools', 'Service', '', 'lab/tools'],
+    ['Railway', 'Deployment', 'worker', 'Ready', 'production'],
+    ['GitHub', 'Repository', 'studio/private', 'Active'],
+    ['GitHub', 'Repository', 'studio/library', 'Active'],
+  ];
+  return items.map(([provider, type, name, state, target, repo], i) => ({
+    key: 'demo-' + i,
+    id: 'demo-' + i,
+    provider,
+    account: provider + (i === 13 ? ' • Work' : ' • Studio'),
+    name,
+    type,
+    state,
+    target,
+    repo,
+    private: i === 12,
+    locked: i === 12,
+    activity: new Date(Date.now() - (i % 2 ? 170 : 10) * 86400000).toISOString(),
+  }));
+}
+function reset(next, data, msg) {
+  closeTool();
+  clearWorkspaceViews();
+  studio = false;
+  staged = null;
+  verified = null;
+  $('hub').hidden = true;
+  $('classic').hidden = false;
+  $('result3').textContent = '';
+  $('groups').replaceChildren();
+  $('decisions').textContent = '';
+  if (next !== 'Vault') manage = false;
+  mode = next;
+  rows = data;
+  selected.clear();
+  plan = null;
+  limit = 60;
+  $('search').value = '';
+  $('filter').selectedIndex = 0;
+  $('days').value = 90;
+  $('account').replaceChildren(
+    new Option('All accounts', ''),
+    ...[...new Set(rows.map((r) => r.account))].map((a) => new Option(a, a)),
+  );
+  $('mode').textContent = mode;
+  $('settings').open = false;
+  note(msg);
+  show('all');
+}
+function show(k) {
+  view = k;
+  for (const t of ['all', 'links', 'audit']) $(t).classList.toggle('active', t === k);
+  $('tools').hidden = k !== 'all';
+  $('dock').hidden = k !== 'all';
+  render();
+}
+function count() {
+  $('dock').hidden = view !== 'all' || !selected.size;
+  $('count').textContent = selected.size + ' selected';
+  $('plan').disabled =
+    !selected.size ||
+    busy ||
+    mode === 'Scan' ||
+    mode === 'Imported' ||
+    (mode === 'Vault' && !manage);
+  $('none').disabled = !selected.size;
+}
+function render() {
+  renderBriefing();
+  const list = $('list');
+  list.replaceChildren();
+  count();
+  const names = new Map(),
+    repos = new Map();
+  for (const r of rows) {
+    const base = r.name.split('/').pop().toLowerCase();
+    if (r.type !== 'Deployment') names.set(base, (names.get(base) || 0) + 1);
+    if (r.repo) repos.set(r.repo, [...(repos.get(r.repo) || []), r.name + ' · ' + r.account]);
+  }
+  let days = Number($('days').value);
+  if (!Number.isInteger(days) || days < 1 || days > 3650) {
+    list.textContent = 'Choose 1–3650 days.';
+    $('plan').disabled = true;
+    return;
+  }
+  const flags = (r) => {
+    let f = [];
+    if (!linkFor(r) && r.type !== 'Repository') f.push('Unlinked');
+    if (Date.parse(r.activity) < Date.now() - days * 86400000) f.push('Idle');
+    if (r.state === 'Failed') f.push('Failed');
+    if (r.state === 'Archived') f.push('Archived');
+    if (frozen(r) || r.private || r.target === 'production' || r.policy === 'protected')
+      f.push('Protected');
+    if (r.type !== 'Deployment' && names.get(r.name.split('/').pop().toLowerCase()) > 1)
+      f.push('Same name');
+    if (
+      r.state === 'Failed' ||
+      r.policy === 'review' ||
+      (r.type === 'Repository' &&
+        r.state === 'Active' &&
+        !f.includes('Protected') &&
+        Date.parse(r.activity) < Date.now() - days * 86400000)
+    )
+      f.push('Needs review');
+    return f;
+  };
+  const sets = rows.map((r) => [r, flags(r)]);
+  $('stats').replaceChildren(
+    ...[
+      ['Items', rows.length],
+      ['Review', sets.filter((x) => x[1].includes('Needs review')).length],
+      ['Failed', sets.filter((x) => x[1].includes('Failed')).length],
+    ].map(([s, n]) => {
+      const el = node('div', s);
+      el.prepend(node('b', n));
+      return el;
+    }),
+  );
+  if (view === 'audit') {
+    for (const e of events)
+      list.append(node('article', e.time + ' · ' + e.mode + ' · ' + e.message));
+    return;
+  }
+  if (view === 'links') {
+    list.append(
+      node(
+        'p',
+        'Declared repository links and available actions. Same names alone do not establish a connection.',
+      ),
+    );
+    for (const p of providers) {
+      const a = node('article', '');
+      a.append(node('strong', p + ' · ' + rows.filter((r) => r.provider === p).length));
+      for (const [type, acts] of Object.entries(support[p]))
+        a.append(node('p', type + ' — ' + acts.join(', ')));
+      for (const c of accounts.filter((c) => c.provider === p))
+        a.append(node('small', c.label + ' · ' + (c.actions.join(', ') || 'Read only')));
+      list.append(a);
+    }
+    $('settings').open = true;
+    return;
+  }
+  const found = sets.filter(
+    ([r, f]) =>
+      (!$('account').value || r.account === $('account').value) &&
+      ($('filter').value === 'All items' || f.includes($('filter').value)) &&
+      [r.name, r.provider, r.repo, r.id, r.commit, r.url, r.account, r.target, r.state]
+        .join(' ')
+        .toLowerCase()
+        .includes($('search').value.toLowerCase()),
+  );
+  for (const [r, f] of found.slice(0, limit)) {
+    const a = node('article', ''),
+      lab = node('label', ''),
+      cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = selected.has(r.key);
+    cb.disabled = mode === 'Scan' || mode === 'Imported' || (mode === 'Vault' && !manage) || busy;
+    cb.onchange = () => {
+      if (cb.checked) selected.add(r.key);
+      else selected.delete(r.key);
+      count();
+    };
+    lab.append(
+      cb,
+      node('strong', r.name),
+      node('span', r.state, 'tag ' + (r.state === 'Failed' ? 'warn' : '')),
+    );
+    a.append(
+      lab,
+      node(
+        'small',
+        [r.account, r.type, r.target, r.activity?.slice(0, 10)].filter(Boolean).join(' · '),
+      ),
+    );
+    const linked =
+      r.type === 'Repository'
+        ? [...new Set(repos.get(r.name) || [])].join(', ')
+        : r.repo || rows.find((x) => x.account === r.account && x.id === r.parent)?.repo;
+    if (linked) a.append(node('p', 'Linked · ' + linked));
+    if (r.commit) a.append(node('small', 'Commit ' + r.commit.slice(0, 12)));
+    if (f.length) a.append(node('p', f.join(' · ')));
+    if (r.reason) a.append(node('p', r.reason));
+    a.append(
+      node(
+        'small',
+        mode === 'Imported' || mode === 'Scan' || (mode === 'Vault' && !manage)
+          ? 'Read-only'
+          : (support[r.provider]?.[r.type] || [])
+              .filter((action) => !(mode === 'Vault' ? directPolicy(r, action) : guard(r, action)))
+              .join(' · ') || 'Protected or unsupported',
+      ),
+    );
+    const fav = node('button', starred(r) ? '★ Protected' : '☆ Protect');
+    fav.onclick = () =>
+      task(async () => {
+        const on = starred(r),
+          profile =
+            key &&
+            ['Vault', 'Scan'].includes(mode) &&
+            profiles.find((p) => p.label === r.account && p.provider === r.provider);
+        if (on && profile && !profile.stars?.includes(r.key))
+          throw Error('Protected in another profile. Review protection there.');
+        if (on && !confirm('Remove this favourite protection? Other safety checks stay active.'))
+          return;
+        if (profile) {
+          const stars = new Set(profile.stars || []);
+          if (on) stars.delete(r.key);
+          else stars.add(r.key);
+          await persist(
+            profiles.map((x) => (x === profile ? { ...x, stars: [...stars] } : x)),
+            epoch,
+          );
+          note('Updated encrypted favourites.');
+        } else {
+          if (on) shields.delete(r.key);
+          else shields.add(r.key);
+          note('Session protection updated.');
+        }
+        selected.delete(r.key);
+      });
+    a.append(fav);
+    if (r.url) {
+      const track = node('button', 'Track URL');
+      track.onclick = () => {
+        $('url3').value = r.url;
+        openHub();
+        $('url3').closest('details').open = true;
+        $('url3').focus();
+      };
+      a.append(track);
+    }
+    list.append(a);
+  }
+  if (found.length > limit) {
+    const more = node('button', 'Show more');
+    more.onclick = () => {
+      limit += 60;
+      render();
+    };
+    list.append(more);
+  }
+  if (!found.length) list.textContent = 'No matching resources.';
+}
+async function call(op, args = {}) {
+  if (!local) throw Error('Start the local companion and open its address to connect accounts.');
+  const response = await fetch('/control', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-RC': '2' },
+    body: JSON.stringify({ op, ...args }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw Error(data.error || 'Companion busy or unavailable.');
+  return data;
+}
+async function task(fn) {
+  if (busy) return;
+  busy = true;
+  const jobEpoch = epoch;
+  const controls = [...document.querySelectorAll('main button:not(#panic),main select,main input')];
+  controls.forEach((x) => (x.disabled = true));
+  try {
+    await fn();
+  } catch (e) {
+    if (jobEpoch !== epoch) return;
+    note(e.safe || e.message);
+    window.scrollTo(0, 0);
+  } finally {
+    busy = false;
+    controls.forEach((x) => (x.disabled = false));
+    render();
+  }
+}
+async function refresh() {
+  const before = epoch,
+    data = await call('refresh');
+  valid(before);
+  accounts = data.accounts;
+  if (!accounts.length) throw Error('No profiles configured. See the companion guide.');
+  reset(
+    'Live',
+    data.rows,
+    'Refreshed ' + accounts.length + ' account(s). Check scope before acting.',
+  );
+}
+$('live').onclick = () => task(refresh);
+if (!local) {
+  $('live').hidden = true;
+  $('help').textContent = 'Open Vault and choose Manage for reviewed actions using a saved key.';
+}
+$('refresh').onclick = () =>
+  task(async () => {
+    if (mode === 'Scan') return scanAccounts(epoch);
+    if (mode === 'Vault') return refreshVault();
+    if (mode === 'Live') {
+      selected.clear();
+      rows = [];
+      await refresh();
+    } else
+      note(
+        mode === 'Simulation'
+          ? 'Simulation refreshed locally. No provider contacted.'
+          : 'Local inventory rechecked. Reimport to update.',
+      );
+  });
+$('demo').onclick = () => {
+  accounts = [];
+  reset('Simulation', demo(), 'Sample data • Changes stay in this session.');
+};
+$('clear').onclick = () => {
+  lockVault();
+  events = [];
+  accounts = [];
+  $('file').value = '';
+  reset('Empty', [], 'Session cleared. Downloaded files and server logs remain separate.');
+};
+$('none').onclick = () => {
+  selected.clear();
+  render();
+};
+for (const k of ['all', 'links', 'audit']) $(k).onclick = () => show(k);
+for (const k of ['search', 'filter', 'days', 'account'])
+  $(k).oninput = () => {
+    selected.clear();
+    limit = 60;
+    render();
+  };
+$('plan').onclick = () =>
+  task(async () => {
+    if (mode === 'Imported' || mode === 'Scan') return;
+    const ids = [...selected],
+      action = $('act').value,
+      targets = batch(rows, ids, action);
+    guardLevel(targets, action);
+    plan =
+      mode === 'Vault'
+        ? directPlan(targets, action)
+        : mode === 'Live'
+          ? await call('plan', { ids, action })
+          : {
+              action,
+              targets,
+              phrase: 'TEST ' + action.toUpperCase() + ' ' + ids.length,
+              expires: Date.now() + 90000,
+            };
+    $('reauth').hidden = mode !== 'Vault';
+    $('proof').value = '';
+    $('title').textContent =
+      mode === 'Vault' ? 'LIVE · ' + targets[0].provider + ' · ' + action : mode + ' · ' + action;
+    $('review').textContent = plan.targets
+      .map((r) =>
+        [r.name, r.account, r.type, r.target, r.id, r.parent, r.repo, r.commit, impact(r, action)]
+          .filter(Boolean)
+          .join(' • '),
+      )
+      .join('\n\n');
+    $('challenge').textContent = 'Type ' + plan.phrase + ' within 90 seconds';
+    $('answer').value = '';
+    $('execute').disabled = true;
+    $('execute').textContent = mode !== 'Simulation' ? 'Execute live' : 'Run simulation';
+    $('dialog').showModal();
+  });
+$('cancel').onclick = () => $('dialog').close();
+$('dialog').onclose = () => {
+  plan = null;
+  $('proof').value = '';
+  $('answer').value = '';
+  $('review').textContent = '';
+};
+$('proof').oninput = $('answer').oninput = () => {
+  $('execute').disabled =
+    !plan || $('answer').value !== plan.phrase || (mode === 'Vault' && !$('proof').value);
+};
+$('execute').onclick = () =>
+  task(async () => {
+    const p = plan,
+      secret = $('proof').value;
+    $('proof').value = '';
+    plan = null;
+    $('dialog').close();
+    if (!p || Date.now() > p.expires || $('answer').value !== p.phrase)
+      throw Error('Approval expired or incorrect.');
+    guardLevel(p.targets, p.action);
+    selected.clear();
+    if (mode === 'Vault') return executeDirect(p, secret);
+    if (mode === 'Live') {
+      rows = [];
+      const d = await call('execute', { id: p.id, phrase: p.phrase });
+      for (const x of d.results) note(x.key + ' ' + x.result);
+      note('Check activity. ' + d.unattempted + ' unattempted. Refresh before another action.');
+      show('audit');
+      return;
+    }
+    if (mode !== 'Simulation') throw Error('No execution permission.');
+    for (const r of p.targets) {
+      if (p.action === 'Delete') rows = rows.filter((x) => x.key !== r.key);
+      else
+        r.state =
+          p.action === 'Archive' ? 'Archived' : r.type === 'Repository' ? 'Active' : 'Ready';
+      note('Simulated ' + p.action + ' · ' + r.name + ' · ' + r.id);
+    }
+    window.scrollTo(0, 0);
+  });
+const types = {
+  repos: ['GitHub', 'Repository'],
+  projects: ['Vercel', 'Project'],
+  deployments: ['Vercel', 'Deployment'],
+  netlifySites: ['Netlify', 'Site'],
+  netlifyDeploys: ['Netlify', 'Deployment'],
+};
+$('file').onchange = () =>
+  task(async () => {
+    const file = $('file').files[0];
+    if (!file) return;
+    $('file').value = '';
+    if (file.size > 5000000) throw Error('Maximum 5 MB.');
+    let data;
+    try {
+      data = JSON.parse(await file.text());
+    } catch {
+      throw Error('Invalid JSON');
+    }
+    const kinds =
+      $('kind').value === 'combined'
+        ? Object.keys(types).filter((k) => data?.[k])
+        : [$('kind').value];
+    if (!kinds.length) throw Error('Select a matching inventory type.');
+    let skipped = 0;
+    const items = kinds.flatMap((k) => {
+      const [provider, type] = types[k],
+        set = normalise(data, k);
+      skipped += set.skipped;
+      return set.rows.map((r) => ({
+        ...r,
+        key: k + r.id,
+        provider,
+        type,
+        account: provider + ' import',
+        state: r.archived ? 'Archived' : r.status === 'ERROR' ? 'Failed' : r.status || 'Active',
+        policy: classify(r).level,
+        reason: classify(r).reason,
+      }));
+    });
+    accounts = [];
+    reset(
+      'Imported',
+      items,
+      'Read-only snapshot · ' +
+        skipped +
+        ' invalid or duplicate records skipped. Policy notes use 90 days.',
+    );
+  });
+function save(name, obj) {
+  const a = document.createElement('a');
+  a.download = 'RepoCleaner-' + name + '.json';
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify({ mode, at: new Date(), [name]: obj }, null, 2)], {
+      type: 'application/json',
+    }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('logs').onclick = () => save('activity', events);
+$('backup').onclick = () => save('inventory', rows);
+
+// Local credential vault and session lifecycle
+const storeName = 'RepoCleaner.vault.1',
+  utf = new TextEncoder();
+let key = null,
+  profiles = [],
+  snapshot = null,
+  epoch = 0,
+  timer,
+  working = false,
+  activeProfile = null,
+  deadline = 0;
+const extras = {
+  GitHub: { pin: 'Repository ID (optional)' },
+  Netlify: { pin: 'Site ID (optional)' },
+  Bitbucket: { scope: 'Workspace slug' },
+  Vercel: { scope: 'Team ID (optional)', pin: 'Project ID (optional)' },
+  Cloudflare: { scope: 'Account ID', project: 'Pages project' },
+  Railway: { scope: 'Project ID', environment: 'Environment ID', service: 'Service ID' },
+};
+const message = (s) => {
+  $('vmsg').textContent = s;
+  if (s && $('vault').open) $('vmsg').scrollIntoView({ block: 'nearest' });
+};
+function wipe() {
+  for (const id of ['vpass', 'vrepeat', 'vtoken', 'vlabel']) $(id).value = '';
+  $('vfields').replaceChildren();
+  message('');
+}
+function touchVault() {
+  if (!key) return;
+  if (deadline && Date.now() >= deadline) return lockVault();
+  clearTimeout(timer);
+  deadline = Date.now() + 300000;
+  timer = setTimeout(lockVault, 300000);
+}
+function lockVault() {
+  purgeWorkspace();
+  receipt = null;
+  shields.clear();
+  clearHub();
+  $('level').value = 'Observer';
+  $('dialog').close();
+  $('proof').value = '';
+  plan = null;
+  manage = false;
+  epoch++;
+  key = null;
+  profiles = [];
+  activeProfile = null;
+  deadline = 0;
+  clearTimeout(timer);
+  wipe();
+  $('vsaved').replaceChildren();
+  $('vinside').hidden = true;
+  $('vbutton').textContent = 'Vault';
+  $('vault').close();
+  if (events.some((e) => e.mode === 'Vault' || e.mode === 'Scan')) {
+    events = [];
+    render();
+  }
+  if (mode === 'Vault' || mode === 'Scan') {
+    events = [];
+    reset('Empty', [], 'Vault locked. Unlock to reconnect.');
+  }
+}
+for (const e of ['pointerdown', 'keydown', 'touchstart'])
+  window.addEventListener(e, touchVault, { passive: true });
+window.addEventListener('pagehide', lockVault);
+document.addEventListener('visibilitychange', () => {
+  if (key && Date.now() >= deadline) lockVault();
+});
+window.addEventListener('storage', (e) => {
+  if (!e.key || e.key === storeName) lockVault();
+});
+function fields() {
+  const p = $('vprovider').value;
+  $('vtoken').value = '';
+  $('vfields').replaceChildren();
+  message('');
+  for (const [k, name] of Object.entries(extras[p] || {})) {
+    const l = node('label', name),
+      i = document.createElement('input');
+    i.id = 'vf' + k;
+    i.maxLength = 150;
+    i.autocomplete = 'off';
+    l.append(i);
+    $('vfields').append(l);
+  }
+  $('vroute').textContent =
+    'Test reads inventory from ' +
+    new URL(roots[p]).hostname +
+    (local ? ' via your local companion.' : ' directly.') +
+    ' Use the narrowest permissions needed. Saving works offline.';
+}
+for (const p of providers) $('vprovider').add(new Option(p, p));
+$('vprovider').onchange = fields;
+function panel() {
+  $('vbutton').textContent = key ? 'Unlocked' : 'Vault';
+  $('vinside').hidden = !key;
+  $('vlogin').hidden = !!key;
+  $('restoreLabel').hidden = !!snapshot;
+  $('vagain').hidden = !!snapshot;
+  $('vopen').textContent = snapshot ? 'Unlock vault' : 'Create vault';
+  $('vintro').textContent = snapshot
+    ? 'Unlock saved accounts on this device.'
+    : 'Use a unique passphrase of at least 12 characters.';
+  $('vsaved').replaceChildren();
+  if (!key) return;
+  for (const p of profiles) {
+    const card = node('section', ''),
+      line = node('div', '', 'line');
+    card.append(
+      node('strong', p.label + ' · ' + p.provider + (p.pin ? ' · ' + p.pin : '')),
+      node(
+        'p',
+        p.checked ? 'Last read succeeded ' + new Date(p.checked).toLocaleString() : 'Unverified',
+      ),
+    );
+    function button(name, fn) {
+      const b = node('button', name);
+      b.onclick = () => operate(fn);
+      line.append(b);
+    }
+    button('Test', async (n) => {
+      const data = await inspect(p, n);
+      await stamp(p, n);
+      message('Read succeeded · ' + data.length + ' items.');
+    });
+    button('Use', async (n) => {
+      await loadProfile(p, n);
+    });
+    button('Manage', async (n) => {
+      await loadProfile(p, n, true);
+    });
+    button('Remove', async (n) => {
+      if (!confirm('Remove ' + p.label + ' from this vault? This does not revoke the token.'))
+        return;
+      await persist(
+        profiles.filter((q) => q !== p),
+        n,
+      );
+      if (activeProfile === p.label) {
+        activeProfile = null;
+        if (mode === 'Vault') reset('Empty', [], 'Account removed.');
+      }
+      message('Removed locally.');
+    });
+    card.append(line);
+    $('vsaved').append(card);
+  }
+}
+$('vbutton').onclick = () => {
+  if (working || busy) return;
+  wipe();
+  fields();
+  try {
+    if (!crypto.subtle) throw Error();
+    snapshot = localStorage.getItem(storeName);
+    panel();
+    $('vault').showModal();
+    $('vault').scrollTop = 0;
+  } catch {
+    note('Vault unavailable. Use HTTPS or the local companion with browser storage enabled.');
+  }
+};
+$('vclose').onclick = () => $('vault').close();
+$('vault').onclose = () => {
+  wipe();
+  if (working) lockVault();
+};
+$('vlock').onclick = lockVault;
+function valid(n) {
+  if (n !== epoch || (deadline && Date.now() >= deadline)) throw Error('Locked');
+}
+function explain(e) {
+  if (/^Provider HTTP [0-9]{3}$/.test(e.message))
+    return e.message + ' · Check the token, account access and rate limits.';
+  return 'Read failed. Check connectivity, scope and browser access. Direct actions need browser access to the provider.';
+}
+async function operate(fn) {
+  if (working || busy) return;
+  working = true;
+  const n = epoch;
+  message('Working…');
+  const controls = [...$('vault').querySelectorAll('input,select,button:not(#vlock):not(#vclose)')];
+  controls.forEach((x) => (x.disabled = true));
+  try {
+    await fn(n);
+  } catch (e) {
+    if (n === epoch) message(e.safe || explain(e));
+  } finally {
+    working = false;
+    controls.forEach((x) => (x.disabled = false));
+  }
+}
+function rejectVault(s) {
+  throw Object.assign(Error(), { safe: s });
+}
+const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
+async function persist(next, n, k = key, salt = JSON.parse(snapshot).salt) {
+  try {
+    const iv = randomBytes(12),
+      cipher = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        k,
+        utf.encode(JSON.stringify(next)),
+      );
+    valid(n);
+    if (localStorage.getItem(storeName) !== snapshot) throw Error();
+    const data = JSON.stringify({ salt, iv: [...iv], cipher: [...new Uint8Array(cipher)] });
+    localStorage.setItem(storeName, data);
+    snapshot = data;
+    key = k;
+    profiles = next;
+    touchVault();
+    panel();
+  } catch {
+    rejectVault('Could not save. Check storage and reopen the vault.');
+  }
+}
+$('vopen').onclick = () =>
+  operate(async (n) => {
+    const pass = $('vpass').value,
+      repeat = $('vrepeat').value;
+    $('vpass').value = '';
+    $('vrepeat').value = '';
+    if (!snapshot && (pass.trim().length < 12 || pass !== repeat))
+      rejectVault('Enter matching passphrases of at least 12 characters.');
+    try {
+      const box = snapshot ? JSON.parse(snapshot) : { salt: [...randomBytes(16)] };
+      const raw = await crypto.subtle.importKey('raw', utf.encode(pass), 'PBKDF2', false, [
+        'deriveKey',
+      ]);
+      const k = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(box.salt), iterations: 600000 },
+        raw,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt'],
+      );
+      valid(n);
+      if (!snapshot) await persist([], n, k, box.salt);
+      else {
+        const plain = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: new Uint8Array(box.iv) },
+          k,
+          new Uint8Array(box.cipher),
+        );
+        valid(n);
+        profiles = JSON.parse(new TextDecoder().decode(plain));
+        key = k;
+        touchVault();
+        panel();
+      }
+      message('');
+      $('vault').scrollTop = 0;
+    } catch (e) {
+      if (e.safe) throw e;
+      rejectVault('Wrong passphrase or damaged vault. Saved data unchanged.');
+    }
+  });
+function draft() {
+  const p = {
+    provider: $('vprovider').value,
+    label: $('vlabel').value.trim(),
+    token: $('vtoken').value.trim(),
+  };
+  if (!p.label || !p.token || /\s/.test(p.token) || p.label.includes(p.token))
+    rejectVault('Enter a separate account name and a token without spaces.');
+  for (const k of Object.keys(extras[p.provider] || {})) {
+    p[k] = $('vf' + k).value.trim();
+    if (k === 'pin' && p[k] && !/^[a-zA-Z0-9_-]+$/.test(p[k]))
+      rejectVault('Enter the resource ID only.');
+    if (!p[k] && k !== 'pin' && p.provider !== 'Vercel')
+      rejectVault('Complete the provider fields.');
+  }
+  return p;
+}
+async function inspect(p, n) {
+  valid(n);
+  const data = local ? (await call('inspect', { profile: p })).rows : await inventory(p);
+  valid(n);
+  return data.map((r) => ({
+    ...r,
+    account: p.label,
+    key: JSON.stringify([p.label, r.type, r.id]),
+  }));
+}
+async function stamp(p, n) {
+  await persist(
+    profiles.map((q) => (q === p ? { ...p, checked: Date.now() } : q)),
+    n,
+  );
+}
+let tested = null;
+$('vault').addEventListener('input', () => {
+  tested = null;
+  message('');
+});
+$('vault').addEventListener('close', () => {
+  tested = null;
+});
+$('vtest').onclick = () =>
+  operate(async (n) => {
+    const p = draft();
+    tested = null;
+    const data = await inspect(p, n);
+    tested = Date.now();
+    message('Read succeeded · ' + data.length + ' items. Save locally to reuse.');
+  });
+$('vsave').onclick = () =>
+  operate(async (n) => {
+    const p = draft();
+    if (profiles.some((q) => q.label.toLowerCase() === p.label.toLowerCase()))
+      rejectVault('Name already used. Choose another or remove the old entry first.');
+    await persist([...profiles, { ...p, checked: tested }], n);
+    wipe();
+    fields();
+    tested = null;
+    $('vault').scrollTop = 0;
+  });
+async function loadProfile(p, n, write = false) {
+  valid(n);
+  const data = write ? await inventory(p) : await inspect(p, n);
+  valid(n);
+  await stamp(p, n);
+  valid(n);
+  activeProfile = p.label;
+  manage = write;
+  accounts = [];
+  reset(
+    'Vault',
+    data,
+    (manage ? 'LIVE · Managed · ' : 'Read-only · ') +
+      p.provider +
+      ' · ' +
+      data.length +
+      ' items. ' +
+      (p.pin ? 'Restricted to ' + p.pin + '. ' : '') +
+      'Lock the vault to clear.',
+  );
+  $('vault').close();
+  window.scrollTo(0, 0);
+}
+async function refreshVault() {
+  const n = epoch;
+  try {
+    await loadProfile(
+      profiles.find((p) => p.label === activeProfile),
+      n,
+      manage,
+    );
+  } catch (e) {
+    if (n === epoch) note('Previous results may be stale. ' + explain(e));
+  }
+}
+
+// Direct mode is deliberately separate from operator or simulated requests.
+function directPolicy(r, a) {
+  if (a === 'Delete' && ['Site', 'Project'].includes(r.type))
+    return 'Whole site and project deletion is disabled in direct mode.';
+  if (r.type === 'Deployment' && !['Ready', 'Failed', 'Cancelled'].includes(r.state))
+    return 'Deployment state is not final or is unknown.';
+  if (r.provider === 'Netlify' && r.type === 'Site' && r.manual && a === 'Deploy')
+    return 'Manual site. Connect a repository before triggering a build.';
+  if (r.state === 'Suspended') return 'Suspended service.';
+  return guard(r, a);
+}
+function directPlan(targets, action) {
+  if (
+    !key ||
+    !manage ||
+    !targets.length ||
+    targets.length > 5 ||
+    (targets.length > 1 && (action !== 'Archive' || targets.some((x) => x.type !== 'Repository')))
+  )
+    throw Error('Archive up to five repositories. Other direct actions require one item.');
+  for (const x of targets)
+    if (
+      x.account !== activeProfile ||
+      x.provider !== targets[0].provider ||
+      (action !== 'Upload' && directPolicy(x, action))
+    )
+      throw Error('Unsupported batch or protected resource.');
+  const r = targets[0],
+    reason = action === 'Upload' ? '' : directPolicy(r, action);
+  if (reason) throw Error(reason);
+  const c = profiles.find((x) => x.label === activeProfile);
+  if (!c || r.account !== c.label || r.provider !== c.provider)
+    throw Error('Reopen the saved account.');
+  if (action !== 'Upload') command(c, r, action);
+  const suffix = Array.from(randomBytes(4), (v) => v.toString(16).padStart(2, '0')).join('');
+  return {
+    targets,
+    action,
+    phrase: action.toUpperCase() + ' ' + targets.length + ' ' + suffix,
+    expires: Date.now() + 90000,
+    epoch,
+    account: activeProfile,
+    kind: 'direct',
+  };
+}
+function stillApproved(p) {
+  valid(p.epoch);
+  if (
+    $('level').value !== 'Operator' ||
+    p.kind !== 'direct' ||
+    !key ||
+    mode !== 'Vault' ||
+    !manage ||
+    activeProfile !== p.account ||
+    Date.now() >= p.expires ||
+    localStorage.getItem(storeName) !== snapshot
+  )
+    throw Error('Approval expired or vault changed. Review again.');
+}
+async function executeDirect(p, secret) {
+  stillApproved(p);
+  const r = p.targets[0],
+    box = JSON.parse(snapshot);
+  let c;
+  try {
+    const raw = await crypto.subtle.importKey('raw', utf.encode(secret), 'PBKDF2', false, [
+      'deriveKey',
+    ]);
+    const k = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(box.salt), iterations: 600000 },
+      raw,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt'],
+    );
+    const clear = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: new Uint8Array(box.iv) },
+      k,
+      new Uint8Array(box.cipher),
+    );
+    c = JSON.parse(new TextDecoder().decode(clear)).find(
+      (x) => x.label === p.account && x.provider === r.provider,
+    );
+    if (!c || r.account !== p.account) throw Error();
+  } catch {
+    throw Error('Vault verification failed. No action sent.');
+  }
+  stillApproved(p);
+  note('Checking current provider data…');
+  let sent = 0;
+  try {
+    for (const r of p.targets) {
+      stillApproved(p);
+      let fresh;
+      try {
+        fresh = await inventory(c);
+      } catch {
+        throw Error('Could not verify current inventory. No action sent.');
+      }
+      stillApproved(p);
+      if (!sent && p.targets.length > 1) {
+        const all = batch(
+          fresh,
+          p.targets.map((x) => x.key),
+          p.action,
+        );
+        if (JSON.stringify(all) !== JSON.stringify(p.targets))
+          throw Error('Batch changed. Refresh before retrying.');
+      }
+      const [target] =
+        p.action === 'Upload'
+          ? fresh.filter((x) => x.key === r.key)
+          : batch(fresh, [r.key], p.action);
+      if (
+        JSON.stringify(target) !== JSON.stringify(r) ||
+        (p.action !== 'Upload' && directPolicy(target, p.action))
+      )
+        throw Error('Resource changed. Refresh and review again. No action sent.');
+      guardLevel([target], p.action);
+      if (p.action === 'Delete' && target.type === 'Repository') {
+        const current = await api(
+          c,
+          '/repos/' +
+            target.name.split('/').map(encodeURIComponent).join('/') +
+            '/commits/' +
+            encodeURIComponent(target.branch),
+        );
+        if (!verified || current.sha !== verified.head)
+          throw Error('Source changed. Make a new backup.');
+      }
+      const args = p.action === 'Upload' ? null : command(c, target, p.action);
+      stillApproved(p);
+      rows = [];
+      render();
+      const label = p.action + ' · ' + c.provider + ' · ' + c.label + ' · ' + r.name + ' · ' + r.id;
+      note('Sending ' + label);
+      try {
+        const result = args ? await api(c, ...args) : await uploadSite(c, target, p);
+        if (
+          ['Deploy', 'Redeploy', 'Upload'].includes(p.action) &&
+          ['Vercel', 'Netlify'].includes(c.provider)
+        ) {
+          if (
+            !result?.id ||
+            result.error ||
+            /^(ERROR|FAILED|CANCELED|CANCELLED)$/i.test(result.readyState || result.state) ||
+            (result.projectId &&
+              result.projectId !== target.id &&
+              result.projectId !== target.parent) ||
+            (result.site_id && result.site_id !== target.id)
+          )
+            throw Error();
+        }
+        if (c.provider === 'Railway' && !result.data?.deploymentRedeploy?.id) throw Error();
+        sent++;
+        if (p.epoch === epoch)
+          note('Request accepted · ' + label + '. Refresh to verify completion.');
+      } catch (e) {
+        if (p.epoch === epoch)
+          note(
+            'Unconfirmed · ' +
+              label +
+              '. Check the provider before retrying. ' +
+              (/^Provider HTTP [0-9]{3}$/.test(e.message)
+                ? e.message
+                : 'Network or browser access may be restricted.'),
+          );
+        break;
+      }
+    }
+  } catch (e) {
+    if (sent)
+      throw Error(
+        sent +
+          ' of ' +
+          p.targets.length +
+          ' requests accepted. Stopped before the next request. Refresh before retrying.',
+      );
+    throw e;
+  }
+  if (p.epoch === epoch && p.targets.length > 1)
+    note(sent + ' of ' + p.targets.length + ' requests accepted. Check activity before retrying.');
+  window.scrollTo(0, 0);
+}
+
+// Guardian policy and protected resources
+const level = () => $('level').value;
+const protectedId = (r, type, id) =>
+  profiles.some(
+    (p) =>
+      p.provider === r.provider && p.stars?.includes(JSON.stringify([p.label, type, String(id)])),
+  );
+const starred = (r) => shields.has(r.key) || protectedId(r, r.type, r.id);
+const frozen = (r) =>
+  r.locked ||
+  starred(r) ||
+  (!!r.parent &&
+    ['Site', 'Project'].some(
+      (t) =>
+        protectedId(r, t, r.parent) ||
+        shields.has(JSON.stringify([r.account, t, String(r.parent)])),
+    ));
+const rootName = (r) => r.name.split('/').pop().toLowerCase();
+function linkFor(r) {
+  return (
+    r.repo ||
+    ((r.parent || r.projectId) &&
+      rows.find((x) => x.account === r.account && x.id === (r.parent || r.projectId))?.repo) ||
+    ''
+  );
+}
+function guardLevel(targets, a) {
+  if (level() === 'Restricted' || targets.some(frozen))
+    throw Error('Guardian protection is active.');
+  if (mode === 'Simulation') return;
+  if (level() !== 'Operator') throw Error('Choose Operator for reviewed live actions.');
+  for (const r of targets) {
+    if (a === 'Delete' && r.type === 'Repository') {
+      if (r.provider !== 'GitHub' || mode !== 'Vault')
+        throw Error('Only verified GitHub source backups support repository deletion.');
+      if (r.admin !== true) throw Error('GitHub admin permission unconfirmed. Deletion blocked.');
+      if (
+        rows.some((x) => linkFor(x).toLowerCase() === r.name.toLowerCase()) ||
+        knownLinks.has(r.name.toLowerCase())
+      )
+        throw Error('Linked hosting detected.');
+      if (!verified || verified.key !== r.key || verified.revision !== r.revision)
+        throw Error(
+          'Save and reload a matching GitHub source ZIP first. Other providers need external recovery verification.',
+        );
+    }
+  }
+}
+function clearHub() {
+  clearInterval(monitor);
+  monitor = null;
+  alerts = false;
+  $('period3').value = '0';
+  for (const d of sites.values()) if (d.img) URL.revokeObjectURL(d.img);
+  knownLinks.clear();
+  sites.clear();
+  expenses.length = 0;
+  staged = null;
+  verified = null;
+  for (const k of [
+    'sites3',
+    'siteResult',
+    'costResult',
+    'diagnosis',
+    'archiveResult',
+    'backupResult',
+    'result3',
+    'decisions',
+    'summary3',
+    'groups',
+  ])
+    $(k).replaceChildren();
+  for (const k of [
+    'log3',
+    'picture3',
+    'url3',
+    'expiry3',
+    'zip3',
+    'query3',
+    'service3',
+    'vaultIn',
+    'verify3',
+    'units3',
+    'quota3',
+  ])
+    $(k).value = '';
+}
+function downloadFile(name, blob) {
+  const el = node('a', '');
+  el.download = 'RepoCleaner-' + name;
+  el.href = URL.createObjectURL(blob);
+  el.click();
+  setTimeout(() => URL.revokeObjectURL(el.href), 30000);
+}
+const jsonBlob = (obj) => new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+const requireCondition = (ok, msg) => {
+  if (!ok) throw Error(msg);
+};
+function bindStudioAction(id, fn) {
+  $(id).onclick = async () => {
+    if (busy || working) return;
+    const n = epoch;
+    busy = true;
+    $(id).disabled = true;
+    $('result3').textContent = 'Working…';
+    try {
+      const msg = await fn(n);
+      if (n === epoch) $('result3').textContent = msg || '';
+    } catch (e) {
+      if (n === epoch) {
+        const msg = e.message || 'Check input.';
+        $('result3').textContent = msg;
+        note(msg);
+        if (!studio) window.scrollTo(0, 0);
+      }
+    } finally {
+      busy = false;
+      $(id).disabled = false;
+      count();
+    }
+  };
+}
+
+// Project tools and multi-account scans
+function openHub() {
+  studio = true;
+  $('hub').hidden = false;
+  $('classic').hidden = true;
+  $('result3').textContent = '';
+  const groupMap = new Map(),
+    hashes = new Map();
+  for (const r of rows) {
+    const k =
+      r.type === 'Repository'
+        ? r.name
+        : linkFor(r) || r.account + ' / ' + (r.parent || r.projectId || r.name);
+    if (!groupMap.has(k)) groupMap.set(k, []);
+    groupMap.get(k).push(r);
+    if (r.commit) {
+      if (!hashes.has(r.commit)) hashes.set(r.commit, new Set());
+      hashes.get(r.commit).add(r.key);
+    }
+  }
+  $('summary3').textContent =
+    groupMap.size +
+    ' groups · ' +
+    rows.filter((r) => r.type !== 'Repository' && !linkFor(r)).length +
+    ' without source links · ' +
+    [...hashes.values()].filter((x) => x.size > 1).length +
+    ' shared commit IDs';
+  $('groups').replaceChildren();
+  for (const [k, g] of groupMap) {
+    const box = node('section', '');
+    box.append(node('strong', k));
+    const ordered = g
+      .slice()
+      .sort((a, b) => (Date.parse(b.activity) || 0) - (Date.parse(a.activity) || 0));
+    const live = ordered.find((r) => r.target === 'production' && r.state === 'Ready');
+    box.append(
+      node('p', [...new Set(g.map((r) => r.provider))].join(' · ') + ' · ' + g.length + ' items'),
+    );
+    if (live)
+      box.append(
+        node('small', 'Latest ready production record · ' + (live.commit || live.id).slice(0, 14)),
+      );
+    const history = node('details', '');
+    history.append(node('summary', 'Timeline & revisions'));
+    for (const r of ordered)
+      history.append(
+        node(
+          'p',
+          [r.activity?.slice(0, 10) || 'Undated', r.name, r.target, r.state, r.commit || r.id]
+            .filter(Boolean)
+            .join(' · '),
+        ),
+      );
+    box.append(history);
+    $('groups').append(box);
+  }
+}
+function showInventory() {
+  studio = false;
+  $('hub').hidden = true;
+  $('classic').hidden = false;
+  show('all');
+}
+$('open3').onclick = openHub;
+$('back').onclick = showInventory;
+$('panic').onclick = () => {
+  lockVault();
+  $('level').value = 'Restricted';
+  events = [];
+  accounts = [];
+  reset('Empty', [], 'Locked. Monitoring stopped. Already dispatched actions may finish.');
+  window.scrollTo(0, 0);
+};
+$('level').onchange = () => {
+  selected.clear();
+  plan = null;
+  render();
+  note(
+    {
+      Operator: 'Live changes require individual review.',
+      Assistant: 'Planning enabled. Live changes blocked.',
+      Observer: 'Inspection only. Simulation available.',
+      Restricted: 'Action review and execution blocked.',
+    }[level()],
+  );
+};
+async function scanAccounts(n) {
+  if (!key || !profiles.length) rejectVault('Unlock a populated vault first.');
+  const out = [],
+    failed = [];
+  for (const p of profiles) {
+    valid(n);
+    try {
+      out.push(...(await inventory(p)));
+    } catch {
+      failed.push(p.label);
+    }
+  }
+  valid(n);
+  for (const item of out) if (item.repo) knownLinks.add(item.repo.toLowerCase());
+  accounts = [];
+  reset(
+    'Scan',
+    out,
+    'Read-only scan · ' +
+      (profiles.length - failed.length) +
+      ' of ' +
+      profiles.length +
+      ' accounts' +
+      (failed.length ? ' · Failed: ' + failed.join(', ') : ''),
+  );
+  $('vault').close();
+}
+$('scanVault').onclick = () => operate(scanAccounts);
+$('scan3').onclick = () => {
+  if (!key) {
+    $('vbutton').click();
+    return;
+  }
+  task(() => scanAccounts(epoch));
+};
+$('vaultOut').onclick = () => {
+  if (key && snapshot)
+    downloadFile('encrypted-vault.json', new Blob([snapshot], { type: 'application/json' }));
+};
+$('vaultIn').onchange = () =>
+  operate(async (n) => {
+    const f = $('vaultIn').files[0];
+    requireCondition(f && f.size < 6000000, 'Invalid file');
+    const bytes = await f.text(),
+      box = JSON.parse(bytes);
+    if (
+      !Array.isArray(box.iv) ||
+      box.iv.length !== 12 ||
+      !Array.isArray(box.salt) ||
+      box.salt.length !== 16 ||
+      !Array.isArray(box.cipher)
+    )
+      rejectVault('Invalid vault file.');
+    const raw = await crypto.subtle.importKey(
+      'raw',
+      utf.encode($('vpass').value),
+      'PBKDF2',
+      false,
+      ['deriveKey'],
+    );
+    const k = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(box.salt), iterations: 600000 },
+      raw,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt'],
+    );
+    let data;
+    try {
+      data = JSON.parse(
+        new TextDecoder().decode(
+          await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: new Uint8Array(box.iv) },
+            k,
+            new Uint8Array(box.cipher),
+          ),
+        ),
+      );
+    } catch {
+      rejectVault('Enter the original vault passphrase before choosing the file.');
+    }
+    if (
+      !Array.isArray(data) ||
+      data.some(
+        (p) =>
+          !providers.includes(p.provider) ||
+          typeof p.label !== 'string' ||
+          typeof p.token !== 'string',
+      ) ||
+      snapshot !== null ||
+      localStorage.getItem(storeName) !== null
+    )
+      rejectVault('Recovery blocked. Use an empty profile.');
+    valid(n);
+    await persist(data, n, k, box.salt);
+    wipe();
+    fields();
+    message('Vault recovered.');
+  });
+function cleanup() {
+  requireCondition(
+    level() === 'Assistant' || level() === 'Operator',
+    'Select Assistant or Operator to prepare plans.',
+  );
+  const items = [];
+  for (const r of rows) {
+    if (frozen(r) || r.private || r.target === 'production' || r.policy === 'protected') continue;
+    const label = r.account + ' / ' + r.name + ' · ' + r.id;
+    if (r.state === 'Failed') items.push('Inspect build failure · ' + label);
+    if (
+      r.type === 'Repository' &&
+      r.state === 'Active' &&
+      Date.parse(r.activity) < Date.now() - Number($('days').value) * 86400000
+    )
+      items.push('Review inactivity and dependencies · ' + label);
+    if (r.type !== 'Repository' && !linkFor(r)) items.push('Verify missing source link · ' + label);
+  }
+  $('decisions').textContent = items.join('\n') || 'No candidates under these rules.';
+  note('Prepared ' + items.length + ' review items. Nothing changed.');
+}
+bindStudioAction('suggest', cleanup);
+bindStudioAction('prior', () => {
+  const ready = rows
+    .filter((r) => r.type === 'Deployment' && r.state === 'Ready')
+    .sort((a, b) => Date.parse(b.activity) - Date.parse(a.activity));
+  $('decisions').textContent =
+    ready
+      .map(
+        (r) =>
+          r.name +
+          ' · ' +
+          r.id +
+          ' · ' +
+          r.target +
+          ' · ' +
+          (r.activity || '') +
+          ' · ' +
+          (r.provider === 'Netlify'
+            ? 'Select Restore in Inventory to publish'
+            : 'Inspect original revision before redeploy'),
+      )
+      .join('\n') || 'No ready builds.';
+});
+$('ask3').onclick = () => {
+  $('commands').hidden = !$('commands').hidden;
+  if (!$('commands').hidden) $('query3').focus();
+};
+$('query3').onkeydown = (e) => {
+  if (e.key === 'Enter') $('run3').click();
+};
+bindStudioAction('run3', () => {
+  const q = $('query3').value.trim().toLowerCase();
+  if (
+    /latest|versions?|briefing|portfolio|rescue|costs?/.test(q) &&
+    !/delete|deploy\b|publish|remove/.test(q)
+  ) {
+    const tab = /portfolio/.test(q)
+      ? 'proof4'
+      : /rescue/.test(q)
+        ? 'lab4'
+        : /cost/.test(q)
+          ? 'finance4'
+          : 'map4';
+    $('find4').value = q.replace(/^.*?(?:versions?|latest|briefing)(?: of| for)?(?: my)?\s*/, '');
+    busy = false;
+    openTool(tab);
+    return;
+  }
+  if (/cleanup|clean up/.test(q)) {
+    openHub();
+    $('suggest').closest('details').open = true;
+    cleanup();
+    $('suggest').scrollIntoView();
+    return;
+  }
+  requireCondition(
+    !/delete|deploy\b|remove|publish|archive\b|restore/.test(q),
+    'Commands cannot perform changes. Use a reviewed action.',
+  );
+  showInventory();
+  $('search').value = '';
+  $('account').value = '';
+  selected.clear();
+  const duration = q.match(/(\d+)\s*(day|month|year)/);
+  if (duration)
+    $('days').value = Math.min(
+      3650,
+      Number(duration[1]) * { day: 1, month: 30, year: 365 }[duration[2]],
+    );
+  const hit = [
+    [/failed|broken builds/, 'Failed'],
+    [/unlinked|orphan|without.*source/, 'Unlinked'],
+    [/duplicate|same name/, 'Same name'],
+    [/idle|unused|inactive|months|days|years/, 'Idle'],
+    [/protected/, 'Protected'],
+    [/review/, 'Needs review'],
+  ].find(([re]) => re.test(q));
+  $('filter').value = hit ? hit[1] : 'All items';
+  if (!hit)
+    $('search').value = q
+      .replace(/^(find|show|search)( me)?( for)?( everything about)? /, '')
+      .replace(/^all$/, '');
+  render();
+  note('Local filter · ' + $('filter').value + ' · No changes made.');
+});
+$('history3').onclick = () => $('logs').click();
+bindStudioAction('report3', () => {
+  const evidence = {
+    mode,
+    generated: new Date().toISOString(),
+    items: rows.length,
+    providers: providers.map((provider) => {
+      const subset = rows.filter((r) => r.provider === provider);
+      return {
+        provider,
+        repositories: subset.filter((r) => r.type === 'Repository').length,
+        deployments: subset.filter((r) => r.type === 'Deployment').length,
+        failed: subset.filter((r) => r.state === 'Failed').length,
+      };
+    }),
+    scope: 'Current inventory only. Not an attribution or complete historical record.',
+  };
+  downloadFile('evidence.json', jsonBlob(evidence));
+});
+bindStudioAction('snapshot3', async (n) => {
+  const payload = JSON.stringify({ mode, inventory: rows }),
+    sha256 = await digest(utf.encode(payload));
+  valid(n);
+  downloadFile('inventory-checked.json', jsonBlob({ sha256, payload }));
+  $('backupResult').textContent = 'Metadata SHA-256 ' + sha256;
+});
+$('verify3').onchange = async () => {
+  const f = $('verify3').files[0],
+    n = epoch;
+  try {
+    requireCondition(f.size < 20000000, 'Size');
+    const { payload, sha256 } = JSON.parse(await f.text());
+    requireCondition((await digest(utf.encode(payload))) === sha256, 'Mismatch');
+    valid(n);
+    $('backupResult').textContent =
+      'Checksum matches · ' + JSON.parse(payload).inventory.length + ' records. Metadata only.';
+  } catch {
+    if (epoch === n) $('backupResult').textContent = 'Unreadable or changed snapshot.';
+  }
+};
+
+// Source verification and static deployment
+let receipt = null;
+function selectedManagedResource() {
+  const item = rows.find((r) => selected.has(r.key));
+  requireCondition(
+    item && selected.size === 1 && mode === 'Vault' && manage,
+    'Open Vault → Manage, then select exactly one item in Inventory.',
+  );
+  return item;
+}
+function binary64(arr) {
+  let out = '';
+  for (let i = 0; i < arr.length; i += 8192)
+    out += String.fromCharCode(...arr.subarray(i, i + 8192));
+  return btoa(out);
+}
+bindStudioAction('source3', async (n) => {
+  const r = selectedManagedResource(),
+    c = profiles.find((p) => p.label === r.account);
+  requireCondition(
+    c?.provider === 'GitHub' && r.type === 'Repository' && r.branch && r.revision,
+    'Select a GitHub repository with a default branch.',
+  );
+  const base = '/repos/' + r.name.split('/').map(encodeURIComponent).join('/');
+  const head = await api(c, base + '/commits/' + encodeURIComponent(r.branch));
+  valid(n);
+  const tree = await api(c, base + '/git/trees/' + head.commit.tree.sha + '?recursive=1');
+  valid(n);
+  const blobs = tree.tree.filter((f) => f.type !== 'tree');
+  requireCondition(
+    !tree.truncated &&
+      blobs.length &&
+      blobs.length <= 150 &&
+      blobs.every(
+        (f) =>
+          f.type === 'blob' && ['100644', '100755'].includes(f.mode) && Number.isFinite(f.size),
+      ) &&
+      blobs.reduce((s, f) => s + f.size, 0) <= 12000000,
+    'Incomplete or unsupported tree. Use a full Git backup instead.',
+  );
+  const files = [];
+  for (const f of blobs) {
+    valid(n);
+    $('backupResult').textContent = 'Reading ' + (files.length + 1) + ' / ' + blobs.length;
+    const obj = await api(c, base + '/git/blobs/' + f.sha);
+    valid(n);
+    const data = Uint8Array.from(atob(obj.content), (s) => s.charCodeAt(0));
+    requireCondition(
+      data.length === f.size &&
+        (await digest(
+          await new Blob(['blob ' + data.length + '\0', data]).arrayBuffer(),
+          'SHA-1',
+        )) === f.sha &&
+        !new TextDecoder().decode(data.slice(0, 80)).startsWith('version https://git-lfs.'),
+      'Blob mismatch or external file. Backup stopped.',
+    );
+    files.push({ name: f.path, data });
+  }
+  const zip = pack(files),
+    hash = await digest(await zip.arrayBuffer());
+  await unpack(zip);
+  valid(n);
+  receipt = { key: r.key, revision: r.revision, hash, head: head.sha };
+  verified = null;
+  downloadFile('source-' + r.id + '.zip', zip);
+  $('backupResult').textContent =
+    'Unencrypted files · ' +
+    files.length +
+    ' · ' +
+    head.sha +
+    ' · Load this ZIP in the deployment panel to verify. No Git history or executable flags.';
+});
+$('zip3').onchange = () => {
+  staged = null;
+  $('archiveResult').textContent = '';
+};
+bindStudioAction('inspect3', async (n) => {
+  staged = null;
+  verified = null;
+  $('archiveResult').textContent = '';
+  const zips = [...$('zip3').files];
+  requireCondition(zips.length && zips.length <= 2, 'Choose one or two ZIP files.');
+  const reports = [];
+  for (const f of zips) {
+    const data = await unpack(f),
+      report = await analyseZip(data),
+      rawHash = await digest(await f.arrayBuffer());
+    valid(n);
+    const matched = receipt && receipt.hash === rawHash;
+    if (matched) verified = { ...receipt };
+    reports.push(report);
+    if (
+      zips.length === 1 &&
+      data.some((x) => x.name === 'index.html') &&
+      !report.risks.length &&
+      !report.blocked.length
+    )
+      staged = { data, hash: report.hash };
+    $('archiveResult').textContent =
+      reports
+        .map(
+          (x, i) =>
+            zips[i].name +
+            ' · ' +
+            x.paths.length +
+            ' files\nSHA-256 ' +
+            x.hash +
+            '\n' +
+            x.risks.length +
+            ' possible secret files · ' +
+            x.blocked.length +
+            ' non-static paths',
+        )
+        .join('\n') + (matched ? '\nSource backup verified against this session.' : '');
+  }
+  if (reports.length === 2) {
+    const [a, b] = reports,
+      bmap = new Map(b.paths),
+      set = new Set(bmap.values());
+    $('archiveResult').textContent +=
+      '\n' +
+      (a.hash === b.hash ? 'Identical paths and contents' : 'Different archives') +
+      ' · ' +
+      a.paths.filter((x) => set.has(x[1])).length +
+      ' files with matching content · ' +
+      a.paths.filter(([k, v]) => bmap.has(k) && bmap.get(k) !== v).length +
+      ' changed in place.';
+  } else
+    $('archiveResult').textContent += staged
+      ? '\nStatic ZIP ready for destination review.'
+      : '\nUpload disabled. Check root index.html, sensitive files and supported types.';
+});
+bindStudioAction('ship3', () => {
+  const r = selectedManagedResource();
+  requireCondition(staged, 'Check one static ZIP first.');
+  requireCondition(
+    ((r.provider === 'Vercel' && r.type === 'Project') ||
+      (r.provider === 'Netlify' && r.type === 'Site')) &&
+      !frozen(r),
+    'Choose an unprotected Vercel project or Netlify site.',
+  );
+  guardLevel([r], 'Upload');
+  plan = { ...directPlan([r], 'Upload'), payload: staged };
+  $('title').textContent = 'LIVE · Upload static site';
+  $('review').textContent = [
+    r.provider,
+    r.account,
+    r.name,
+    r.id,
+    staged.data.length + ' files',
+    staged.hash,
+    r.provider === 'Netlify'
+      ? 'PRODUCTION · This ZIP can immediately replace the live Netlify site.'
+      : 'Vercel deployment',
+    'May publish publicly, replace production or incur charges. Only use reviewed, owned files.',
+  ].join('\n');
+  $('challenge').textContent = 'Type ' + plan.phrase + ' within 90 seconds';
+  $('proof').value = '';
+  $('answer').value = '';
+  $('reauth').hidden = false;
+  $('execute').textContent = 'Execute live';
+  $('execute').disabled = true;
+  $('dialog').showModal();
+});
+async function uploadSite(c, r, p) {
+  requireCondition(p.payload && staged === p.payload && !frozen(r), 'Staging changed.');
+  const files = p.payload.data;
+  staged = null;
+  if (c.provider === 'Netlify') {
+    const res = await fetch(roots.Netlify + '/sites/' + encodeURIComponent(r.id) + '/deploys', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + c.token, 'Content-Type': 'application/zip' },
+      body: pack(files),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      signal: AbortSignal.timeout(45000),
+    });
+    requireCondition(res.ok, 'Upload unconfirmed');
+    const result = await res.json();
+    requireCondition(result.id && result.site_id === r.id, 'Wrong response');
+    return result;
+  }
+  requireCondition(c.provider === 'Vercel', 'Invalid destination');
+  const result = await api(c, '/v13/deployments', 'POST', {
+    name: r.name,
+    project: r.id,
+    files: files.map((f) => ({ file: f.name, data: binary64(f.data), encoding: 'base64' })),
+  });
+  requireCondition(result.id, 'Missing deployment ID');
+  return result;
+}
+
+// Website health and monitoring
+function parsePublicAddress() {
+  let u;
+  try {
+    u = new URL($('url3').value);
+  } catch {
+    throw Error('Enter an HTTPS URL.');
+  }
+  requireCondition(
+    u.protocol === 'https:' &&
+      !u.username &&
+      !u.password &&
+      !u.port &&
+      !u.search &&
+      !u.hash &&
+      /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname) &&
+      !/(\.local|\.internal|\.localhost|\.home|\.lan)$/.test(u.hostname),
+    'Use a public HTTPS hostname without credentials or query strings.',
+  );
+  return u;
+}
+function trackSite() {
+  const u = parsePublicAddress(),
+    item = sites.get(u.href) || { url: u.href, state: 'Unchecked' };
+  requireCondition(sites.size < 25 || sites.has(u.href), 'Up to 25 addresses per session.');
+  item.expiry = $('expiry3').value || item.expiry;
+  sites.set(u.href, item);
+  showSites();
+  return item;
+}
+function showSites() {
+  $('sites3').replaceChildren();
+  for (const s of sites.values()) {
+    const box = node('section', '');
+    box.append(node('strong', s.url), node('p', s.state + ' · ' + (s.at || 'No check yet')));
+    if (s.expiry)
+      box.append(
+        node(
+          'p',
+          'Manual expiry · ' + Math.ceil((Date.parse(s.expiry) - Date.now()) / 86400000) + ' days',
+        ),
+      );
+    if (s.img) {
+      const img = document.createElement('img');
+      img.alt = 'Local preview';
+      img.src = s.img;
+      box.append(img);
+    }
+    const btn = node('button', 'Select');
+    btn.onclick = () => {
+      $('url3').value = s.url;
+      $('expiry3').value = s.expiry || '';
+    };
+    box.append(btn);
+    $('sites3').append(box);
+  }
+}
+let monitoring = false;
+async function checkSites() {
+  if (monitoring) return;
+  const n = epoch;
+  monitoring = true;
+  try {
+    for (const item of sites.values()) {
+      if (epoch !== n || !sites.has(item.url)) break;
+      let state;
+      try {
+        const r = await fetch(item.url, {
+          method: 'HEAD',
+          redirect: 'error',
+          referrerPolicy: 'no-referrer',
+          credentials: 'omit',
+          cache: 'no-store',
+          signal: AbortSignal.timeout(8000),
+        });
+        state = 'HTTP ' + r.status + (r.ok ? ' · reachable' : ' · review');
+      } catch {
+        state = 'Unverified · network, redirect or browser restriction';
+      }
+      if (epoch !== n || !sites.has(item.url)) break;
+      if (alerts && state !== item.state && !state.endsWith('reachable'))
+        try {
+          new Notification('RepoCleaner · website needs review');
+        } catch {}
+      item.state = state;
+      item.at = new Date().toLocaleTimeString();
+      showSites();
+    }
+  } finally {
+    monitoring = false;
+  }
+}
+bindStudioAction('track3', () => {
+  trackSite();
+});
+bindStudioAction('health3', async () => {
+  if ($('url3').value) trackSite();
+  requireCondition(sites.size, 'Track an address first.');
+  await checkSites();
+});
+bindStudioAction('dns3', async (n) => {
+  const u = parsePublicAddress(),
+    res = await fetch('https://dns.google/resolve?type=A&name=' + encodeURIComponent(u.hostname), {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000),
+    });
+  const data = await res.json();
+  valid(n);
+  $('siteResult').textContent =
+    u.hostname +
+    ' · DNS status ' +
+    data.Status +
+    ' · ' +
+    (data.Answer || []).map((x) => x.data).join(', ');
+});
+$('period3').onchange = () => {
+  clearInterval(monitor);
+  const minutes = Number($('period3').value);
+  if (minutes)
+    monitor = setInterval(() => {
+      if (!document.hidden && sites.size) checkSites();
+    }, minutes * 60000);
+  $('siteResult').textContent = minutes
+    ? 'Monitoring visible tab every ' + minutes + ' min.'
+    : 'Monitoring stopped.';
+};
+bindStudioAction('notify3', async () => {
+  requireCondition('Notification' in window, 'Notifications unavailable.');
+  alerts = (await Notification.requestPermission()) === 'granted';
+  return alerts ? 'Notifications enabled.' : 'Permission unavailable.';
+});
+bindStudioAction('forget3', () => {
+  for (const s of sites.values()) if (s.img) URL.revokeObjectURL(s.img);
+  sites.clear();
+  $('period3').value = '0';
+  $('period3').onchange();
+  showSites();
+});
+function preview3(s, blob) {
+  if (s.img) URL.revokeObjectURL(s.img);
+  s.img = URL.createObjectURL(blob);
+  showSites();
+}
+$('picture3').onchange = () => {
+  const f = $('picture3').files[0];
+  try {
+    if (f && f.size <= 4000000 && ['image/jpeg', 'image/png'].includes(f.type))
+      preview3(trackSite(), f);
+    else throw Error('Use a PNG or JPEG under 4 MB.');
+  } catch (e) {
+    $('siteResult').textContent = e.message;
+  }
+};
+bindStudioAction('capture3', async (n) => {
+  requireCondition(
+    navigator.mediaDevices?.getDisplayMedia,
+    'Screen sharing unavailable. Attach a screenshot instead.',
+  );
+  const s = trackSite(),
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+  try {
+    const video = document.createElement('video');
+    video.srcObject = stream;
+    video.muted = true;
+    await video.play();
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = Math.round((800 * video.videoHeight) / video.videoWidth);
+    canvas.getContext('2d').drawImage(video, 0, 0, 800, canvas.height);
+    const image = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    valid(n);
+    preview3(s, image);
+  } finally {
+    stream.getTracks().forEach((t) => t.stop());
+  }
+});
+bindStudioAction('diagnose3', () => {
+  const text = $('log3').value;
+  requireCondition(text.trim(), 'Paste text first.');
+  const advice = [
+    [
+      /cannot find module|module not found|ERR_MODULE_NOT_FOUND/i,
+      'Check imports, filename case and dependency lockfile.',
+    ],
+    [/enoent|no such file/i, 'Check project root and output paths.'],
+    [/out of memory|heap limit|killed/i, 'Check memory limits and build concurrency.'],
+    [/EACCES|forbidden|unauthorized|\b(401|403)\b/i, 'Check token scope and provider permissions.'],
+    [/timed? ?out|ETIMEDOUT/i, 'Check external dependencies and build duration.'],
+    [/ERESOLVE|peer dep/i, 'Resolve incompatible dependency versions.'],
+    [/syntaxerror|unexpected token/i, 'Check syntax and runtime compatibility.'],
+    [/429|rate limit/i, 'Wait for the provider quota to reset.'],
+  ]
+    .filter(([re]) => re.test(text))
+    .map((x) => x[1]);
+  $('diagnosis').textContent =
+    (sensitive(text)
+      ? 'Possible secret found. Review privately and rotate exposed keys.'
+      : 'No known credential pattern found.') +
+    '\n' +
+    (advice.join('\n') || 'No known build pattern matched.');
+  $('log3').value = '';
+});
+function costs() {
+  $('costResult').textContent =
+    expenses
+      .map((x) => x.name + ' · ' + x.used + ' / ' + x.quota + ' · £' + x.cost.toFixed(2))
+      .join('\n') +
+    '\nMonthly estimate £' +
+    expenses.reduce((a, x) => a + x.cost, 0).toFixed(2);
+}
+bindStudioAction('cost3', () => {
+  const name = $('service3').value.trim(),
+    nums = ['units3', 'quota3', 'base3', 'rate3'].map((x) => $(x).valueAsNumber);
+  requireCondition(
+    name && nums.every((x) => Number.isFinite(x) && x >= 0 && x <= 1e12),
+    'Enter a name and non-negative amounts.',
+  );
+  const [used, quota, base, rate] = nums;
+  expenses.push({ name, used, quota, cost: base + Math.max(0, used - quota) * rate });
+  costs();
+});
+bindStudioAction('clearCost', () => {
+  expenses.length = 0;
+  costs();
+});
+
+// Workspace navigation and daily briefing
+let workingCopies = [],
+  costPlans = [],
+  workspaceGeneration = 0;
+const showText = (id, lines) => {
+  $(id).textContent = Array.isArray(lines) ? lines.join('\n') : lines;
+};
+function renderBriefing() {
+  const failed = rows.filter((r) => r.state === 'Failed').length;
+  const idle = rows.filter(
+    (r) => r.state === 'Active' && Date.parse(r.activity) < Date.now() - 90 * 86400000,
+  ).length;
+  showText('day4', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+  showText(
+    'today4',
+    failed
+      ? failed + ' failed build' + (failed === 1 ? '' : 's') + ' to review'
+      : rows.length
+        ? 'No failed builds listed'
+        : 'Start with a project',
+  );
+  showText(
+    'brief4',
+    [
+      mode,
+      rows.length + ' items',
+      idle + ' idle repos',
+      costPlans.filter((x) => !x.alt && x.used > 0 && x.used >= x.quota * 0.8).length +
+        ' usage alerts',
+    ].join('  ·  '),
+  );
+}
+function closeTool() {
+  $('bench4').hidden = true;
+  for (const k of ['quick', 'stats', 'classic']) $(k).hidden = false;
+  $('hub').hidden = true;
+  studio = false;
+}
+function clearWorkspaceViews() {
+  for (const k of [
+    'maplist4',
+    'hits4',
+    'effect4',
+    'perm4',
+    'target4',
+    'choices4',
+    'report4',
+    'status4',
+    'find4',
+    'author4',
+  ]) {
+    $(k).replaceChildren();
+    if ($(k).tagName === 'INPUT') $(k).value = '';
+  }
+}
+function purgeWorkspace() {
+  workspaceGeneration++;
+  workingCopies = [];
+  costPlans = [];
+  closeTool();
+  clearWorkspaceViews();
+  for (const el of $('bench4').querySelectorAll('input')) {
+    if (el.type === 'checkbox') el.checked = false;
+    else el.value = el.defaultValue;
+  }
+  for (const el of $('bench4').querySelectorAll('pre')) el.textContent = '';
+  $('changePath').replaceChildren();
+  showText('rootHint', '');
+  showText('releaseBadge', '');
+  $('copy4').replaceChildren();
+  $('assets4').hidden = true;
+  renderBriefing();
+}
+function openTool(tab) {
+  if (busy || working) return;
+  $('bench4').hidden = false;
+  for (const k of ['quick', 'stats', 'classic', 'hub', 'commands']) $(k).hidden = true;
+  for (const b of $('tabs4').children) {
+    const hit = b.dataset.tool === tab;
+    $(b.dataset.tool).hidden = !hit;
+    if (hit) showText('tooltitle4', b.textContent);
+  }
+  showText('status4', '');
+  if (tab === 'map4') renderProjectMap();
+  if (tab === 'finance4') renderCosts();
+  if (tab === 'proof4') renderShareChoices();
+  $('bench4').scrollIntoView({ block: 'start' });
+}
+for (const b of $('tabs4').children) b.onclick = () => openTool(b.dataset.tool);
+$('exit4').onclick = () => {
+  closeTool();
+  showInventory();
+  window.scrollTo(0, 0);
+};
+function bindToolAction(id, fn) {
+  $(id).onclick = async () => {
+    if (busy || working) return;
+    const n = workspaceGeneration,
+      ok = () => requireCondition(n === workspaceGeneration, 'Session expired.');
+    busy = true;
+    $(id).disabled = true;
+    // Freeze archive selection while a review or export is in flight.
+    const controls = ['files4', 'folder4', 'unwrap', 'copy4'].map($);
+    for (const control of controls) control.disabled = true;
+    showText('status4', 'Working…');
+    try {
+      const msg = await fn(ok);
+      if (n === workspaceGeneration) showText('status4', msg || '');
+    } catch (e) {
+      if (n === workspaceGeneration)
+        showText('status4', e.message || 'Unable to complete the operation.');
+    } finally {
+      busy = false;
+      $(id).disabled = false;
+      for (const control of controls) control.disabled = false;
+      count();
+    }
+  };
+}
+
+// Dependency map and consequence review
+function projectGroup(r) {
+  return (
+    r.type === 'Repository'
+      ? r.name
+      : linkFor(r) || r.provider + ' / ' + r.account + ' / ' + (r.parent || r.projectId || r.id)
+  ).toLowerCase();
+}
+function renderProjectMap() {
+  const q = $('find4').value.trim().toLowerCase(),
+    box = $('maplist4'),
+    groups = new Map();
+  box.replaceChildren();
+  $('target4').replaceChildren();
+  showText('effect4', '');
+  for (const r of rows) {
+    const k = projectGroup(r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  }
+  let hits = 0;
+  for (const [k, g] of groups) {
+    if (
+      ![
+        k,
+        ...g.flatMap((r) => [
+          r.name,
+          r.id,
+          r.provider,
+          r.account,
+          r.url,
+          r.commit,
+          r.state,
+          r.target,
+        ]),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    )
+      continue;
+    hits++;
+    for (const r of g)
+      $('target4').add(new Option(r.provider + ' · ' + r.name + ' · ' + r.id, r.key));
+    if (hits > 80) continue;
+    const d = node('details', '');
+    d.open = hits === 1;
+    d.append(node('summary', k + ' · ' + g.length + ' records'));
+    d.append(node('pre', describeTimeline(g).slice(0, 3).join('\n')));
+    for (const r of g.slice(0, 80)) {
+      const el = node('div', '', 'graph4'),
+        h = scoreHealth(r);
+      el.append(
+        node('strong', r.provider + ' / ' + r.name + ' · ' + r.state),
+        node(
+          'p',
+          [r.target, r.commit || r.id, r.activity || 'undated'].filter(Boolean).join(' · '),
+        ),
+        node('small', 'Health ' + h.score + ' / 100 · ' + h.why),
+      );
+      if (r.parent || linkFor(r)) el.prepend(node('p', 'Linked from ' + (r.parent || linkFor(r))));
+      d.append(el);
+    }
+    if (g.length > 80)
+      d.append(node('small', 'Showing 80. See the full timeline in Project tools.'));
+    box.append(d);
+  }
+  for (const x of workingCopies) {
+    const matches = x.report.paths.map((p) => p[0]).filter((p) => p.toLowerCase().includes(q));
+    if (matches.length || x.name.toLowerCase().includes(q))
+      box.prepend(
+        node(
+          'pre',
+          x.name +
+            ' · local · ' +
+            (x.report.version || 'unversioned') +
+            ' · untested\n' +
+            matches.slice(0, 20).join('\n'),
+        ),
+      );
+  }
+  showText(
+    'hits4',
+    hits +
+      ' groups · ' +
+      workingCopies.length +
+      ' local archives searched. Showing up to 80 groups. Links use declared repository names or parent IDs. Confirm ambiguous matches.',
+  );
+}
+$('find4').oninput = renderProjectMap;
+$('impact4').onclick = () => {
+  const r = rows.find((x) => x.key === $('target4').value),
+    a = $('simulate4').value;
+  if (!r) return showText('effect4', 'Select a record first.');
+  let reason = '';
+  try {
+    batch(rows, [r.key], a);
+    guardLevel([r], a);
+    if (mode !== 'Simulation') reason = directPolicy(r, a);
+  } catch (e) {
+    reason = e.message;
+  }
+  const related = rows.filter((x) => x !== r && projectGroup(x) === projectGroup(r));
+  showText('effect4', [
+    reason ? 'Blocked · ' + reason : 'No local policy block detected. Permissions unverified.',
+    impact(r, a),
+    related.length +
+      ' related records · ' +
+      related.filter((x) => x.target === 'production').length +
+      ' production',
+    ...related.slice(0, 30).map((x) => x.provider + ' / ' + x.name + ' · ' + x.state),
+    'No changes sent. Relationships can be incomplete.',
+  ]);
+};
+$('permit4').onclick = () => {
+  const admins = rows.filter((r) => r.admin === true);
+  showText('perm4', [
+    'Reported repository admin access · ' + admins.length,
+    ...admins.map((r) => r.name + ' · review need for admin access'),
+    ...profiles.map(
+      (p) =>
+        p.provider +
+        ' · ' +
+        p.label +
+        ' · ' +
+        (p.pin ? 'local ID filter only' : 'no local ID filter'),
+    ),
+    'Admin flags describe reported account permissions. Token grants may differ. Check scopes with the provider before enabling writes.',
+  ]);
+};
+
+// Local rescue and recovery
+const selectedArchive = () => {
+  const x = workingCopies[Number($('copy4').value)];
+  requireCondition(x, 'Analyse a project first.');
+  return x;
+};
+function releaseComparison() {
+  return workingCopies.length === 2 ? compareReleases(...workingCopies) : null;
+}
+function renderChecker() {
+  const paired = workingCopies.length === 2;
+  $('compareSettings').hidden = !paired;
+  const budget = $('budget').valueAsNumber;
+  const strict = $('strictCheck').checked;
+  const freeze = paired && $('freezeCheck').checked;
+  const growth = paired && $('growthCheck').value !== '' ? $('growthCheck').valueAsNumber : null;
+  $('copyCommand').disabled = true;
+  showText('cliCommand', '');
+  if (
+    !Number.isInteger(budget) ||
+    budget < 1 ||
+    budget > 12000 ||
+    (growth !== null && (!Number.isInteger(growth) || growth < 0 || growth > 12000))
+  ) {
+    showText('cliVerdict', 'Check limits before running.');
+    return;
+  }
+  const candidate = workingCopies.at(-1);
+  if (!candidate) return;
+  const result = assessRelease(candidate, paired ? workingCopies[0] : null, {
+    budget,
+    strict,
+    freeze,
+    growth,
+  });
+  // Never interpolate filenames or imported strings into a shell command.
+  const args = [
+    'node repocleaner.mjs candidate.zip',
+    paired ? 'baseline.zip' : '',
+    '--budget-kb ' + budget,
+    strict ? '--strict' : '',
+    freeze ? '--freeze-deps' : '',
+    growth !== null ? '--max-growth-kb ' + growth : '',
+    $('unwrap').checked ? '--unwrap' : '',
+    '--text',
+  ];
+  showText(
+    'cliVerdict',
+    (paired ? 'Second ZIP' : 'Selected project') +
+      ' · ' +
+      result.verdict +
+      ' · ' +
+      (result.findings.join(' · ') || 'Selected checks passed'),
+  );
+  showText('cliCommand', args.filter(Boolean).join(' '));
+  $('copyCommand').disabled = false;
+}
+for (const field of ['strictCheck', 'freezeCheck', 'growthCheck']) $(field).oninput = renderChecker;
+$('copyCommand').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('cliCommand').textContent);
+    showText('status4', 'Copied command with placeholder filenames.');
+  } catch {
+    showText('status4', 'Select the command and copy it manually.');
+  }
+};
+$('tryChecker').onclick = () => {
+  openTool('lab4');
+  $('sample4').click();
+};
+function refreshBudget() {
+  renderChecker();
+  const copy = selectedArchive();
+  try {
+    const summary = releaseSummary(copy, $('budget').valueAsNumber);
+    showText(
+      'releaseBadge',
+      summary.privacyFlags
+        ? 'Privacy review'
+        : summary.overBudget
+          ? 'Over limit'
+          : 'Within size limit',
+    );
+    showText(
+      'weight',
+      summary.expandedBytes.toLocaleString('en-GB') +
+        ' bytes expanded · ' +
+        summary.files +
+        ' files · ' +
+        summary.duplicateBytes +
+        ' repeated bytes',
+    );
+  } catch (e) {
+    showText('releaseBadge', 'Check limit');
+    showText('weight', e.message);
+  }
+}
+function renderRelease() {
+  const copy = selectedArchive(),
+    diff = releaseComparison();
+  refreshBudget();
+  showText(
+    'rootHint',
+    copy.unwrapped
+      ? 'Working copy excludes one outer folder. Backups and exports use this layout.'
+      : copy.root
+        ? 'One outer folder detected. Tick the option above and analyse again to use its contents.'
+        : 'Using original folder structure.',
+  );
+  showText(
+    'largest',
+    copy.largest.map(([p, n]) => n.toLocaleString('en-GB') + ' B · ' + p),
+  );
+  showText('preflight', [
+    copy.blocked.size + ' flagged files · review before sharing',
+    ...[...copy.blocked].slice(0, 30),
+    ...(copy.manifest.length
+      ? copy.manifest
+      : ['No manifest path hints. Test installation on a real device.']),
+  ]);
+  $('comparePanel').hidden = !diff;
+  $('changePath').replaceChildren();
+  showText('snippet', '');
+  showText('releaseChanges', '');
+  if (!diff) return;
+  showText('releaseChanges', [
+    diff.delta + ' bytes net change',
+    diff.added + ' added · ' + diff.removed + ' removed · ' + diff.changed.length + ' modified',
+    diff.moves.length + ' possible moves (included in additions and removals)',
+    ...diff.moves.slice(0, 35),
+    diff.invalid
+      ? 'Invalid package metadata. Dependency comparison unavailable.'
+      : diff.dependencies.length + ' dependency changes',
+    ...diff.dependencies.slice(0, 50),
+  ]);
+  for (const path of diff.changed) $('changePath').add(new Option(path, path));
+  $('showChange').hidden = !diff.changed.length;
+  $('changePath').hidden = !diff.changed.length;
+}
+$('budget').oninput = () => {
+  if (workingCopies.length) refreshBudget();
+};
+$('changePath').onchange = () => showText('snippet', '');
+$('showChange').onclick = () => {
+  if (workingCopies.length === 2)
+    showText('snippet', firstChange(...workingCopies, $('changePath').value));
+};
+bindToolAction('issueReport', () => {
+  const summary = releaseSummary(selectedArchive(), $('budget').valueAsNumber, releaseComparison());
+  downloadFile('review-counts.json', jsonBlob(summary));
+});
+
+function showWorkingCopy() {
+  const { report: r, name } = selectedArchive();
+  renderRelease();
+  staged = null;
+  $('consent4').checked = false;
+  showText('move4', '');
+  showText('repair4', [
+    name + ' · ' + (r.version || 'version unknown'),
+    ...(selectedArchive().blocked.size
+      ? ['Preview hidden due to privacy flags.']
+      : [r.title, r.preview]),
+    '',
+    'Static upload filter · ' + (r.eligible ? 'passed' : 'blocked'),
+    r.external + ' external or special references · verify offline behaviour',
+    r.deps.length + ' package dependencies · ' + r.deps.slice(0, 35).join(', '),
+    'Possible secrets · ' + r.risks.length,
+    ...r.risks,
+    'Non-static paths · ' + r.blocked.length,
+    ...r.blocked.slice(0, 20),
+    'Identical file groups · ' + r.duplicates.length,
+    ...r.duplicates.slice(0, 15),
+    'Repair hints · ' + r.issues.length,
+    ...r.issues,
+    'Static checks only. Build, browser and accessibility tests still needed.',
+  ]);
+}
+$('copy4').onchange = showWorkingCopy;
+async function inspectArchives(list, ok) {
+  staged = null;
+  workingCopies = [];
+  $('assets4').hidden = true;
+  showText('analysis4', '');
+  $('changePath').replaceChildren();
+  showText('rootHint', '');
+  showText('releaseBadge', '');
+  $('copy4').replaceChildren();
+  requireCondition(list.length && list.length <= 2, 'Choose one or two ZIPs.');
+  const next = [],
+    unwrap = $('unwrap').checked;
+  for (const blob of list) {
+    const files = await unpack(blob),
+      copy = await reviewCopy(files, unwrap);
+    ok();
+    next.push({ name: blob.name, ...copy });
+  }
+  requireCondition(unwrap === $('unwrap').checked, 'Folder option changed. Analyse again.');
+  workingCopies = next;
+  for (const [i, x] of next.entries()) $('copy4').add(new Option(x.name, i));
+  showText('analysis4', [
+    ...next.map((x) => x.name + ' · ' + x.files.length + ' files\nSHA-256 ' + x.report.hash),
+    ...(next.length === 2 ? compareArchives(...next.map((x) => x.report)) : []),
+  ]);
+  $('assets4').hidden = false;
+  showWorkingCopy();
+}
+function invalidateReview() {
+  staged = null;
+  workingCopies = [];
+  $('assets4').hidden = true;
+  $('copy4').replaceChildren();
+  $('changePath').replaceChildren();
+  $('consent4').checked = false;
+  for (const id of [
+    'snippet',
+    'repair4',
+    'analysis4',
+    'move4',
+    'releaseChanges',
+    'preflight',
+    'largest',
+    'rootHint',
+    'weight',
+  ])
+    showText(id, '');
+}
+$('unwrap').onchange = invalidateReview;
+$('files4').onchange = () => {
+  invalidateReview();
+  $('folder4').value = '';
+};
+$('folder4').onchange = () => {
+  invalidateReview();
+  $('files4').value = '';
+};
+$('lab4').ondragover = (e) => e.preventDefault();
+$('lab4').ondrop = (e) => {
+  e.preventDefault();
+  if (busy) return;
+  $('files4').files = e.dataTransfer.files;
+  $('files4').onchange();
+  $('rescue4').click();
+};
+const makeTextFile = (name, text) => ({ name, data: utf.encode(text) });
+bindToolAction('sample4', (ok) =>
+  inspectArchives(
+    [1, 2].map(
+      (i) =>
+        new File(
+          [
+            pack([
+              makeTextFile(
+                'index.html',
+                '<title>Harbour ' + i + '</title><h1>Welcome</h1><script src="app.js"><\/script>',
+              ),
+              makeTextFile('style.css', 'body{color:navy}'),
+              ...(i === 2 ? [makeTextFile('app.js', 'console.log(2)')] : []),
+            ]),
+          ],
+          'harbour-v' + i + '.zip',
+        ),
+    ),
+    ok,
+  ),
+);
+bindToolAction('rescue4', async (ok) => {
+  const folder = [...$('folder4').files];
+  if (!folder.length) return inspectArchives([...$('files4').files], ok);
+  requireCondition(
+    folder.length <= 600 && folder.reduce((s, x) => s + x.size, 0) <= 12000000,
+    'Choose up to 600 files and 12 MB.',
+  );
+  const items = [];
+  for (const f of folder) {
+    items.push({
+      name: f.webkitRelativePath.split('/').slice(1).join('/'),
+      data: new Uint8Array(await f.arrayBuffer()),
+    });
+    ok();
+  }
+  return inspectArchives([new File([pack(items)], 'folder.zip')], ok);
+});
+const downloadText = (name, text) => downloadFile(name, new Blob([text], { type: 'text/plain' }));
+function buildReadme(x) {
+  const r = x.report;
+  return [
+    '# ' + x.name,
+    '',
+    'Generated by RepoCleaner 4 · Review before sharing.',
+    r.paths.length + ' files · ' + (r.version || 'unknown version'),
+    'Content manifest SHA-256 ' + r.hash,
+    '',
+    '## Run and verify',
+    r.eligible
+      ? 'Serve the extracted root on a trusted local static server. Check index.html, navigation and offline reload before publishing.'
+      : 'Inspect build settings, dependency scripts and output paths. No static deployment approved.',
+    '',
+    '## Dependencies',
+    r.deps.join(', ') || 'None detected in root package.json.',
+    '',
+    '## Review',
+    ...r.issues.map((x) => '- ' + x),
+    '',
+    'No hosting configuration, credentials or service migration is supplied by RepoCleaner.',
+  ].join('\n');
+}
+bindToolAction('docs4', () => {
+  requireCondition(!selectedArchive().blocked.size, 'Review private files first.');
+  downloadText('README.md', buildReadme(selectedArchive()));
+});
+bindToolAction('plan4', () => {
+  requireCondition(
+    !selectedArchive().blocked.size,
+    'Use the counts-only export for flagged projects.',
+  );
+  downloadText('repair.txt', $('repair4').textContent);
+});
+bindToolAction('handover4', () => {
+  const x = selectedArchive();
+  requireCondition(
+    $('consent4').checked &&
+      !x.blocked.size &&
+      !x.files.some((f) => /(^|\/)(\.git|\.env|node_modules)(\/|$)/i.test(f.name)),
+    'Review sharing rights and remove sensitive or excluded files.',
+  );
+  downloadFile(
+    'handover.zip',
+    pack([
+      makeTextFile('README.md', buildReadme(x)),
+      makeTextFile('manifest.json', JSON.stringify(x.report.paths)),
+      ...x.files.map((f) => ({ ...f, name: 'project/' + f.name })),
+    ]),
+  );
+  $('consent4').checked = false;
+});
+bindToolAction('seal4', async (ok) => {
+  const pass = $('password4').value;
+  $('password4').value = '';
+  const b = await cryptRecoveryFile(pack(selectedArchive().files), pass);
+  ok();
+  downloadFile('project.rc4', b);
+});
+bindToolAction('recover4', async (ok) => {
+  const f = $('recovery4').files[0],
+    pass = $('recoverpass4').value;
+  $('recoverpass4').value = '';
+  requireCondition(f, 'Choose an encrypted backup.');
+  const zip = await cryptRecoveryFile(f, pass, true);
+  await unpack(zip);
+  ok();
+  downloadFile('restored.zip', zip);
+  return 'Verified and exported. No deployment sent.';
+});
+bindToolAction('stage4', () => {
+  staged = null;
+  const x = selectedArchive(),
+    dest = $('dest4').value;
+  requireCondition(x.report.eligible, 'Static upload filter blocked this archive.');
+  if (dest === 'Other static host') {
+    downloadFile('static-site.zip', pack(x.files));
+    return 'Ready for manual provider upload.';
+  }
+  const target = rows.find(
+    (r) => selected.has(r.key) && r.provider === dest && ['Site', 'Project'].includes(r.type),
+  );
+  if (!target || mode !== 'Vault' || !manage || selected.size !== 1) {
+    showText(
+      'move4',
+      'Open Vault → Manage ' +
+        dest +
+        ' and select one destination in Inventory. Return here to prepare it.',
+    );
+    return;
+  }
+  staged = { data: x.files, hash: x.report.hash };
+  closeTool();
+  openHub();
+  $('ship3').closest('details').open = true;
+  showText(
+    'archiveResult',
+    x.name + ' · ' + x.report.hash + ' · ' + dest + ' / ' + target.name + ' · Ready for review.',
+  );
+  $('ship3').scrollIntoView();
+});
+
+// Cost comparison and waste review
+function renderCosts() {
+  const current = costPlans.filter((x) => !x.alt),
+    alts = costPlans.filter((x) => x.alt),
+    cost = (x, u = x.used) => x.base + Math.max(0, u - x.quota) * x.rate;
+  const lines = ['Monthly estimates · £' + current.reduce((s, x) => s + cost(x), 0).toFixed(2)];
+  for (const x of current) {
+    lines.push(
+      x.name +
+        ' · £' +
+        cost(x).toFixed(2) +
+        ' · ' +
+        x.used +
+        '/' +
+        x.quota +
+        ' ' +
+        x.unit +
+        (x.used > x.quota
+          ? ' · OVER LIMIT'
+          : x.used && x.used >= x.quota * 0.8
+            ? ' · NEAR LIMIT'
+            : ''),
+    );
+    if (x.last !== null && x.bill !== null)
+      lines.push('Entered bill change · £' + (x.bill - x.last).toFixed(2) + ' (unverified)');
+    for (const alt of alts.filter((a) => a.unit === x.unit))
+      lines.push(
+        alt.name +
+          ' at same usage · £' +
+          cost(alt, x.used).toFixed(2) +
+          ' · possible savings £' +
+          Math.max(0, cost(x) - cost(alt, x.used)).toFixed(2),
+      );
+  }
+  lines.push('Alternative plans · ' + alts.map((x) => x.name + ' / ' + x.unit).join(', '));
+  const seen = new Set(),
+    waste = [];
+  for (const r of rows.filter((x) => x.type === 'Deployment')) {
+    const k = [r.provider, r.account, r.parent || r.name, r.commit, r.target].join('|');
+    if (r.state === 'Failed' || (r.commit && seen.has(k)))
+      waste.push(r.name + ' · ' + (r.state === 'Failed' ? 'failed build' : 'repeated revision'));
+    seen.add(k);
+  }
+  lines.push(
+    'Review for waste · ' + waste.length + ' candidates. Repeat builds may be intentional.',
+    ...waste.slice(0, 50),
+  );
+  showText('money4', lines);
+  renderBriefing();
+}
+for (const id of ['cost4', 'compare4'])
+  bindToolAction(id, () => {
+    const name = $('service4').value.trim(),
+      unit = $('unit4').value.trim().toLowerCase();
+    const nums = ['used4', 'included4', 'base4', 'rate4', 'last4', 'bill4'].map((x, i) =>
+      i > 3 && !$(x).value ? null : $(x).valueAsNumber,
+    );
+    requireCondition(
+      name && unit && nums.every((v) => v === null || (Number.isFinite(v) && v >= 0 && v <= 1e10)),
+      'Enter service, unit, usage, allowance and rates.',
+    );
+    const [used, quota, base, rate, last, bill] = nums;
+    costPlans.push({ name, unit, used, quota, base, rate, last, bill, alt: id === 'compare4' });
+    renderCosts();
+  });
+$('wipe4').onclick = () => {
+  costPlans = [];
+  renderCosts();
+};
+$('savings4').onclick = () =>
+  downloadText(
+    'monthly-costs.txt',
+    new Date().toISOString() + ' · ' + mode + '\n' + $('money4').textContent,
+  );
+
+// Portfolio and evidence exports
+function renderShareChoices() {
+  const box = $('choices4');
+  box.replaceChildren();
+  showText('report4', '');
+  rows.forEach((r, i) => {
+    const label = node('label', ''),
+      c = node('input', '');
+    c.type = 'checkbox';
+    c.value = i;
+    label.append(
+      c,
+      node(
+        'span',
+        [r.provider, r.name, r.state, r.target, r.id, r.private ? 'Private' : '']
+          .filter(Boolean)
+          .join(' · '),
+      ),
+    );
+    box.append(label);
+  });
+}
+const escapeHtml = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+for (const id of ['portfolio4', 'evidence4'])
+  bindToolAction(id, async (ok) => {
+    const items = [...$('choices4').querySelectorAll(':checked')].map((c) => rows[c.value]);
+    requireCondition(items.length, 'Choose records to share.');
+    const title = $('author4').value.trim() || 'My projects';
+    requireCondition(
+      !sensitive(title) && items.every((r) => !sensitive(r.name)),
+      'Remove potential credentials before sharing.',
+    );
+    const data = {
+      title,
+      mode,
+      created: new Date().toISOString(),
+      statement:
+        'Selected records only. No independent verification of authorship, uptime or adoption.',
+      counts: {
+        records: items.length,
+        repositories: items.filter((x) => x.type === 'Repository').length,
+        readyDeployments: items.filter((x) => x.type === 'Deployment' && x.state === 'Ready')
+          .length,
+      },
+      items: items.map(({ provider, name, type, state, target, activity }) => ({
+        provider,
+        name,
+        type,
+        state,
+        target,
+        activity,
+      })),
+    };
+    const payload = JSON.stringify(data),
+      hash = await digest(utf.encode(payload));
+    ok();
+    if (id === 'portfolio4') {
+      const html =
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' +
+        escapeHtml(title) +
+        '</title><style>body{max-width:740px;margin:8vh auto;padding:20px;background:#101923;color:white;font:17px system-ui}section{padding:20px;border:1px solid #345;border-radius:16px;margin:12px 0}small{color:#92ecc1}h2{overflow-wrap:anywhere}</style><small>REPOCLEANER · ' +
+        escapeHtml(mode) +
+        '</small><h1>' +
+        escapeHtml(title) +
+        '</h1>' +
+        items
+          .map(
+            (r) =>
+              '<section><small>' +
+              escapeHtml(r.provider) +
+              '</small><h2>' +
+              escapeHtml(r.name) +
+              '</h2>' +
+              escapeHtml([r.type, r.state, r.target, r.activity].filter(Boolean).join(' · ')) +
+              '</section>',
+          )
+          .join('') +
+        '<p>' +
+        data.statement +
+        '</p></html>';
+      downloadFile('portfolio.html', new Blob([html], { type: 'text/html' }));
+    } else
+      downloadFile(
+        'evidence.zip',
+        pack([
+          makeTextFile('records.json', payload),
+          makeTextFile('SHA256.txt', hash + '  records.json'),
+          makeTextFile(
+            'summary.txt',
+            [title, mode, data.statement, JSON.stringify(data.counts)].join('\n'),
+          ),
+        ]),
+      );
+    showText('report4', [data.statement, hash]);
+  });
+$('journal4').onclick = () => downloadFile('activity.json', jsonBlob(events));
+
+// Encrypted workspaces and read-only imports
+bindToolAction('save4', async (ok) => {
+  const name = $('space4').value.trim(),
+    pass = $('pass4').value;
+  $('pass4').value = '';
+  requireCondition(
+    name && rows.length && rows.length <= 5000,
+    'Name a workspace with 1–5,000 records.',
+  );
+  const blob = jsonBlob({
+    schema: 4,
+    name,
+    mode,
+    inventory: rows,
+    bills: costPlans,
+    at: new Date().toISOString(),
+  });
+  requireCondition(blob.size < 15999000, 'Workspace too large.');
+  const encrypted = await cryptRecoveryFile(blob, pass);
+  ok();
+  downloadFile('workspace-' + name.replace(/[^a-z0-9_-]/gi, '_') + '.rc4', encrypted);
+});
+for (const id of ['open4', 'import4'])
+  bindToolAction(id, async (ok) => {
+    const open = id === 'open4',
+      f = $(open ? 'load4' : 'json4').files[0],
+      pass = $('pass4').value,
+      provider = $('provider4').value;
+    $('pass4').value = '';
+    requireCondition(f && f.size <= 16000000, 'Choose a file under 16 MB.');
+    const blob = open ? await cryptRecoveryFile(f, pass, true) : f;
+    let data;
+    try {
+      data = JSON.parse(await blob.text());
+    } catch {
+      throw Error('Invalid inventory.');
+    }
+    if (open)
+      requireCondition(
+        data.schema === 4 &&
+          Array.isArray(data.bills) &&
+          data.bills.length < 1000 &&
+          data.bills.every(
+            (x) =>
+              typeof x.name === 'string' &&
+              typeof x.unit === 'string' &&
+              [x.base, x.used, x.rate, x.quota].every(Number.isFinite) &&
+              [x.bill, x.last].every((n) => n === null || Number.isFinite(n)),
+          ),
+        'Invalid workspace.',
+      );
+    const items = readOfflineInventory(data, open ? '' : provider);
+    ok();
+    if (!confirm('Replace this session and lock the vault? Unsaved local work will be cleared.'))
+      return;
+    lockVault();
+    clearHub();
+    events = [];
+    accounts = [];
+    costPlans = open ? data.bills : [];
+    reset(
+      'Imported',
+      items,
+      'Read-only · ' +
+        (open
+          ? String(data.name) + ' · ' + data.mode + ' · ' + data.at
+          : provider || 'Imported records'),
+    );
+  });
+bindToolAction('scope4', async (ok) => {
+  const c = profiles.find((p) => p.label === activeProfile && p.provider === 'GitHub');
+  requireCondition(key && mode === 'Vault' && c, 'Open a saved GitHub profile first.');
+  const res = await fetch(roots.GitHub + '/user', {
+    credentials: 'omit',
+    redirect: 'error',
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(15000),
+    headers: { Authorization: 'Bearer ' + c.token },
+  });
+  ok();
+  requireCondition(res.ok, 'GitHub permission check unavailable.');
+  const list = res.headers.get('x-oauth-scopes');
+  showText(
+    'perm4',
+    list
+      ? [
+          'Reported scopes · ' + list,
+          /delete_repo|admin:|(^|, )repo(,|$)/.test(list)
+            ? 'Review broad or destructive permissions.'
+            : 'Check each grant against the intended workflow.',
+        ]
+      : 'No readable scopes returned. Review permissions at GitHub.',
+  );
+});
+$('demo').click();
+
+})();</script><!--
+MIT License
+
+Copyright (c) 2026 Kyzel Kreates
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>

@@ -1,3 +1,15 @@
+# 4.1.0 — Standalone release checker
+
+- Download one Node CLI with readable and JSON output, help, strict checks, growth budgets and dependency rules.
+- Build equivalent commands from the browser using safe placeholder names.
+- Reject ambiguous file and folder paths and require confirmed GitHub admin permission before repository deletion.
+
+- Review wrapped ZIPs, detect possible moves and preview the first changed text line.
+- Set a size budget, inspect heavy assets and measure repeated content.
+- Compare declared dependencies, check manifest targets and flag sensitive sidecars.
+- Export a counts-only report or run the same checks from the command line.
+- Clear stale archive selection and prevent selection changes mid-review.
+
 # 4.0.0 — Open-source beta
 
 - Added project timelines, visible health deductions, a consequence simulator and a daily briefing.
