@@ -1,0 +1,79 @@
+# RepoCleaner v4
+
+**Find the latest ready build, inspect a broken project and plan a safe clean-up.** Free, MIT-licensed and local-first. No subscription, model key, telemetry or npm runtime dependencies.
+
+[Try the offline HTML](./RepoCleaner-v4.0.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.0.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md) · [Contribute](./CONTRIBUTING.md)
+
+Download the HTML using GitHub's download button, then open the saved file in a browser. Start in Simulation. No account is required. Provider usage or hosting may carry separate charges.
+
+## Try the main workflow in two minutes
+
+1. Open **Project map** and search for harbour. Compare the ready production record with a failed preview. Choose a target and check the consequences of a proposed change.
+2. Open **Rescue my project → Try sample versions**. The first archive references a missing script. Compare the second, switch working copy and download a repair plan.
+3. Replace the samples with two small ZIP files or a project folder. Compare content and paths without executing imported code. The preview is text only.
+4. Save an encrypted working copy. Restore it to a separate ZIP and compare before relying on it.
+5. Open **Portfolio & evidence** and select individual records. Inspect the downloaded files before sharing. Simulations and imports are labelled.
+
+## Run from source
+
+Use Node 24 and Python 3.11+ from the repository root.
+
+```sh
+npm test
+python bundle.py
+python -m http.server 8000 --bind 127.0.0.1 --directory web
+```
+
+Open http://127.0.0.1:8000 in a browser. Install from the browser menu where supported, reload once online and try offline. For a hosted installation use only the contents of web/ at a dedicated trusted HTTPS origin. Do not expose your working directory or logs. The build writes an HTML file and a PWA ZIP in the parent directory. The standalone HTML is for quick trials. Browser storage and cross-origin requests can be restricted on file URLs.
+
+## Capabilities and limits
+
+| Area | Available now | Boundary |
+| --- | --- | --- |
+| Project map | Source and parent links, timelines, health deductions, local archive search and consequence checks | Declared links are incomplete. A ready record does not prove the current live version or working behaviour. |
+| Rescue | Missing relative links and imports, package hints, PWA markers, duplicate content, static-site filter, text preview | Pattern checks can miss issues. No code execution, automatic repair or visual browser rendering. |
+| Costs | Usage limits, alternate plans at the same workload, bill differences and repeated builds | User-entered numbers. No invoice integration or verified savings. |
+| Recovery | GitHub default branch snapshot, local encrypted ZIP, encrypted workspaces and vault export | Separate formats. No Git history or provider configuration recovery. |
+| Delivery | Static ZIP migration, handover, README, portfolio, evidence and activity exports | Share only reviewed content. Activity is editable. Exported names can be sensitive. |
+| Daily work | Briefing on open, command filters, visible-tab website monitoring and build-log hints | Rule-based commands and local policy. No autonomous or scheduled cloud operations. |
+
+### Provider coverage
+
+- GitHub, GitLab and Bitbucket have API inventory adapters. GitHub and GitLab support archive and restore. Eligible public GitHub deletion has additional checks.
+- Netlify, Vercel, Cloudflare Pages, Render and Railway have API adapters with provider-specific actions. See the operator guide below. Browser permissions and provider support vary.
+- Codeberg, Gitea, GitHub Pages, Firebase Hosting, DigitalOcean, AWS Amplify, Azure Static Web Apps, Google Drive, Dropbox and OneDrive accept **read-only metadata imports** via Workspaces. These are not direct API connectors. Supply an array of objects with name, id and optional state, activity, repo, target and commit. Some native list wrappers work. For cloud files use the device file picker or download a local ZIP.
+- Only managed Netlify and Vercel targets accept static ZIP uploads. Other static hosts receive a file for manual transfer. Always review production impact.
+
+## Safety
+
+Beta software. Use disposable projects for real actions. This project includes inspectable local Guardian rules. It has no dependency on a proprietary AI service. The MIT licence covers the distributed software. It does not grant rights to use the project brands as an endorsement.
+
+## Local vault
+Use a trusted dedicated HTTPS origin or the included local companion. Tap Vault, create a unique passphrase, select a provider and enter an account name and a bearer token scoped to the resources you intend to manage. Complete any scope fields. Test connection reads inventory. Save locally also works offline, marking the profile unverified. Use loads one account at a time. Refresh repeats the read. Remove deletes the local entry only. Revoke tokens at the provider. No import of legacy password hashes.
+
+Storage is specific to this browser and origin. A file preview, private browsing session or changed file location may lose data. Use disposable test keys first. Never use a shared hosting origin with untrusted scripts. The encrypted record in localStorage uses Web Crypto AES-256-GCM with a fresh 96-bit IV per save and PBKDF2-SHA256 with 600,000 iterations and a random 128-bit salt per vault. Passphrases are not saved. This cannot protect an unlocked device against malicious scripts or browser extensions. Lock now clears the profile references and active vault inventory. Five minutes of inactivity triggers a lock. In-flight provider requests may complete. Closing the panel alone leaves the vault unlocked.
+
+Standalone and static builds send bearer tokens directly to the selected provider on Test, Use, Manage, Refresh and approved actions. Provider browser restrictions can prevent access. The optional local companion build at 127.0.0.1 port 4173 sends the selected token to the loopback service for Test and Use reads. Manage always contacts the selected provider directly. It is not added to server configuration. Successful reads show inventory access only. Token validity and identity cannot be inferred from public endpoints alone. Test results use synthetic accounts, including a simulated 401. Manage uses the vault credential directly for reviewed writes. The operator companion below retains separate permissions.
+
+## Direct actions in the PWA
+No server component is required for Manage. Host the contents of the PWA zip on a dedicated trusted HTTPS origin. Use the same origin, browser and profile as version 2.1 to reuse the encrypted record. Do not clear site data. A separate downloaded HTML file may have a different storage area.
+
+Choose Operator. Open Vault, unlock, then tap Manage next to a saved profile. Use stays read-only. Select a single item and choose an available action. Review the provider, resource name, account, target and ID. Verify backups before deleting anything. Enter your passphrase and the single-use challenge within 90 seconds. Execute live makes a real request. Refresh to verify. If a request is unconfirmed, check the provider before doing anything else. Lock now when finished.
+
+- Only verified GitHub snapshots allow eligible public repository deletion. GitHub and GitLab also offer archive and reopen.
+- Netlify Deploy starts a build of the existing site. Netlify supports preview deletion and restoring ready builds. Restore may publish to production.
+- Vercel and Cloudflare Pages support redeploy and preview deletion. Render initiates a service deploy. Railway has an experimental redeploy route.
+- The ZIP wizard can publish static files to Netlify and Vercel. No new project provisioning, private repo deletion, whole-site deletion, whole-project deletion or production deployment deletion in direct mode.
+- Provider permissions, token type and browser cross-origin rules may block requests. A successful inventory read does not prove write permission. There is no proxy fallback for direct writes. The Netlify adapter reads deployments per site and may encounter rate limits on large accounts.
+- Guardian controls are local deterministic checks. They cannot secure a compromised origin or device, constrain use of the credential outside this app or prevent changes after revalidation. An already dispatched request cannot be recalled. Keep scope narrow. Use a disposable project before production use.
+- Browser tests used synthetic keys and intercepted provider responses. See TEST-GUIDE.md for test boundaries. No Android hardware test was performed.
+
+## Optional operator companion
+Use Node 22+ on a trusted single-user computer. In the project root run npm start and open http://127.0.0.1:4173 on that computer. No npm dependencies. For separate operator-managed accounts, inject RC_ACCOUNTS as a JSON array via your local secret manager before starting. Open Accounts, imports & exports and select Connect local accounts. Example structure with a placeholder only
+
+    [{"provider":"GitHub","label":"Sandbox","token":"REPLACE_LOCALLY","protect":["123"]}]
+
+Use unique labels and narrowly scoped bearer tokens. Vercel scope is an optional team ID, Bitbucket scope is workspace, Cloudflare needs scope (account ID) and project, Railway needs scope (project ID), service and environment. GitHub and GitLab list owned repositories. Accounts are refreshed together. Provider limits and permissions may omit resources. Railway rejects more than 100 deployments. Other lists cap at 50 pages. No background refresh.
+
+Writes are disabled unless both actions and allowIds arrays are set per account. Use string IDs. For a disposable test repository only, an example addition is "actions":["Archive"],"allowIds":["123"]. Restart to change permissions. Review web/policy.mjs for exact actions. Never expose the companion via a proxy or tunnel. Local processes can impersonate browser requests. There is no multi-user authentication. Stop with Ctrl+C. Keep audit.ndjson, exports and credentials private.
+
