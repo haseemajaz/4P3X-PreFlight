@@ -1,146 +1,503 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151b"><title>RepoCleaner • 4.0.0</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script type="module" src="./pwa.mjs"></script></head><body>
-<header><b>RepoCleaner <small>4.0.0</small></b><button id="install" hidden>Install app</button><button id="vbutton">Vault</button><span id="mode">Simulation</span></header>
-<main><div id="guardian"><label>Guardian <select id="level"><option>Observer</option><option>Assistant</option><option>Operator</option><option>Restricted</option></select></label><button id="panic">Lock all</button></div><div class="line"><h1>Workspace</h1><button id="refresh">↻ Refresh</button></div>
-<div id="notice" role="status"></div>
-<div id="launch4">
-<div class="line"><small>DEVELOPER COMMAND CENTRE</small><span id="day4"></span></div>
-<h2 id="today4">Daily briefing</h2><p id="brief4"></p>
-<div id="tabs4"><button data-tool="map4">Project map</button><button data-tool="lab4">Rescue my project</button><button data-tool="finance4">Costs</button><button data-tool="proof4">Portfolio &amp; evidence</button><button data-tool="desk4">Workspaces</button></div>
-</div>
-<section id="bench4" hidden>
-<div class="line"><h2 id="tooltitle4"></h2><button id="exit4">Back to inventory</button></div>
-<div id="map4" hidden>
-<label>Find my latest version<input id="find4" type="search" placeholder="Name, domain, commit, file or account"></label>
-<p id="hits4"></p><div id="maplist4"></div>
-<p>Health starts at 100. Deductions reflect known metadata gaps and maintenance signals. This is not a security rating.</p>
-<label>Simulate a change<select id="simulate4"><option>Archive</option><option>Delete</option><option>Restore</option><option>Deploy</option><option>Redeploy</option></select></label>
-<select id="target4" aria-label="Simulation target"></select><button id="impact4">Check consequences</button>
-<pre id="effect4"></pre><button id="permit4">Inspect permissions</button><button id="scope4">Check GitHub scopes online</button><pre id="perm4"></pre>
-</div>
-<div id="lab4" hidden>
-<p>Drop one or two ZIPs here or choose files. Inspect local folders or use your device’s file picker for cloud storage. Imported code never runs.</p>
-<label id="drop4">Project ZIPs<input type="file" id="files4" multiple accept=".zip"></label>
-<label>Or choose a folder<input id="folder4" type="file" webkitdirectory multiple></label>
-<button id="rescue4">Analyse files</button><button id="sample4">Try sample versions</button>
-<pre id="analysis4"></pre>
-<div id="assets4" hidden>
-<label>Working copy<select id="copy4"></select></label>
-<details open><summary>Text preview &amp; repair plan</summary><pre id="repair4"></pre></details>
-<button id="plan4">Save repair plan</button><button id="docs4">Generate README</button>
-<h3>Recovery centre</h3>
-<label>Backup passphrase · 12+ characters<input id="password4" type="password" autocomplete="new-password"></label>
-<button id="seal4">Encrypt working copy</button>
-<h3>Static migration</h3><p>1. Inspect a built site. 2. Choose the destination. 3. Review a fresh upload in Project tools. Service settings and domains must be moved separately.</p>
-<select id="dest4" aria-label="Destination"><option>Netlify</option><option>Vercel</option><option>Other static host</option></select>
-<button id="stage4">Prepare migration</button><pre id="move4"></pre>
-<h3>Client handover</h3><p>Review every file before sharing. Includes all files from the chosen archive, instructions and a checksum manifest. Secret checks are incomplete.</p>
-<label><input type="checkbox" id="consent4"> I reviewed these files and can share them</label>
-<button id="handover4">Download handover ZIP</button>
-</div>
-<details><summary>Restore encrypted ZIP</summary><input id="recovery4" type="file" accept=".rc4"><label>Passphrase<input id="recoverpass4" type="password"></label><button id="recover4">Verify and recover ZIP</button></details>
-</div>
-<div id="finance4" hidden>
-<p>Use invoice figures for one month. Compare plans using the same units and workload. Estimates exclude taxes and unentered charges.</p>
-<div class="grid4">
-<label>Service or plan<input id="service4" maxlength="55"></label>
-<label>Unit<input id="unit4" value="build minutes" maxlength="40"></label>
-<label>Used<input type="number" min="0" id="used4"></label>
-<label>Included<input type="number" min="0" id="included4"></label>
-<label>Base £<input type="number" id="base4" min="0" value="0"></label>
-<label>Additional £ per unit<input type="number" id="rate4" min="0" value="0"></label>
-<label>Previous bill £<input type="number" min="0" id="last4"></label>
-<label>Latest bill £<input type="number" min="0" id="bill4"></label></div>
-<button id="cost4">Add current service</button><button id="compare4">Add alternative</button><button id="savings4">Monthly report</button><button id="wipe4">Reset figures</button>
-<pre id="money4"></pre>
-</div>
-<div id="proof4" hidden>
-<p>Choose projects to include. Names, providers and status appear in your offline HTML portfolio. Verify ownership and remove sensitive names. Evidence reflects this inventory only.</p>
-<label>Portfolio heading<input id="author4" maxlength="90" placeholder="My projects"></label>
-<div id="choices4"></div><button id="portfolio4">Export portfolio</button><button id="evidence4">Save evidence pack</button><button id="journal4">Activity ledger</button>
-<pre id="report4"></pre>
-</div>
-<div id="desk4" hidden>
-<h3>Encrypted offline workspaces</h3>
-<p>Save one file per client or project. Includes inventory, origin label and costs. Excludes API keys, source files and activity logs. Opening a workspace clears this session and locks the vault. Restored data is read-only.</p>
-<label>Name<input id="space4" maxlength="60" value="Personal"></label>
-<label>Workspace password<input id="pass4" type="password" autocomplete="off"></label>
-<button id="save4">Save encrypted workspace</button>
-<label>Open workspace<input type="file" id="load4" accept=".rc4"></label><button id="open4">Switch workspace</button>
-<h3>Import provider export</h3>
-<p>Read-only JSON, up to 5,000 items. Choose an array of named items, a RepoCleaner inventory or a supported list wrapper. Never import credentials. This replaces the session.</p>
-<select id="provider4" aria-label="Export provider"><option value="">RepoCleaner</option><option>Codeberg</option><option>Gitea</option><option>GitHub Pages</option><option>Firebase Hosting</option><option>DigitalOcean</option><option>AWS Amplify</option><option>Azure Static Web Apps</option><option>Google Drive</option><option>Dropbox</option><option>OneDrive</option></select>
-<input type="file" id="json4" accept=".json"><button id="import4">Open read-only</button>
-</div>
-<p id="status4" role="status"></p></section>
-<div id="quick"><button id="scan3">Scan all</button><button id="open3">Project tools</button><button id="ask3">Commands</button></div>
-<section hidden id="commands"><p>Try “show failed deployments”, “find harbour”, “unused for 6 months”, “show unlinked”, “show duplicates” or “prepare cleanup”. Commands only filter or plan.</p><div class="line"><input id="query3" aria-label="Command" placeholder="Find a project…" maxlength="150"><button id="run3">Run</button></div></section>
-<div class="stats" id="stats"></div>
-<section id="hub" hidden>
-<div class="line"><h2>Project intelligence</h2><button id="back">Inventory</button></div>
-<div id="summary3"></div>
-<details open><summary>Projects & versions</summary><p>Grouped by repository links and parent IDs. Unmatched names are review hints only.</p><div id="groups"></div></details>
-<details><summary>Cleanup & recovery</summary>
-<p>Review links, age, deployment history and protections. A missing link can also mean limited visibility.</p>
-<button id="suggest">Prepare cleanup plan</button> <button id="prior">Find rollback points</button>
-<pre id="decisions"></pre>
-<h3>Source backup</h3>
-<p>Select one GitHub repository in a managed account. Save its current branch files, then reload the ZIP below to verify it before deletion. Excludes history, issues, settings, submodules and LFS content. Store securely.</p>
-<button id="source3">Save source ZIP</button><button id="snapshot3">Save inventory with checksum</button>
-<label>Verify metadata snapshot<input type="file" id="verify3" accept=".json"></label>
-<pre id="backupResult"></pre>
-</details>
-<details><summary>ZIP deployment & migration</summary>
-<p>Check a local ZIP or compare two. The scanner reads files locally without running them. For migration, use a built static site ZIP with index.html at its root. Choose a managed Netlify site or Vercel project in Inventory, then review the destination. May publish publicly.</p>
-<label>Site or source archives<input type="file" id="zip3" multiple accept=".zip"></label>
-<button id="inspect3">Check files & compare</button> <button id="ship3">Review upload</button>
-<pre id="archiveResult"></pre>
-</details>
-<details><summary>Website health & domains</summary>
-<p>Use public sites you own. Checks send a HEAD request without credentials. Browser restrictions can hide results. DNS lookup sends the hostname to Google Public DNS.</p>
-<label>Public HTTPS address<input id="url3" placeholder="https://example.org"></label>
-<label>Certificate expiry (manual)<input id="expiry3" type="date"></label>
-<button id="track3">Track domain</button> <button id="health3">Check now</button> <button id="dns3">Look up DNS</button>
-<label>Attach a PNG or JPEG preview<input type="file" id="picture3" accept="image/png,image/jpeg"></label>
-<button id="capture3">Capture shared tab</button>
-<label>Monitor while open<select id="period3"><option value="0">Off</option><option value="5">Every 5 minutes</option><option value="15">Every 15 minutes</option><option value="60">Hourly</option></select></label>
-<button id="notify3">Enable notifications</button> <button id="forget3">Clear monitors</button>
-<pre id="siteResult"></pre><div id="sites3"></div>
-</details>
-<details><summary>Build log & secret checks</summary>
-<p>Paste a build log or text for local pattern checks. No text is exported. Findings are hints and may miss sensitive data.</p>
-<textarea id="log3" rows="5" spellcheck="false" maxlength="500000" placeholder="Paste a redacted log"></textarea>
-<button id="diagnose3">Analyse locally</button><pre id="diagnosis"></pre>
-</details>
-<details><summary>Usage & costs</summary><p>Enter figures from provider invoices. Estimates use your inputs. Session only.</p>
-<label>Account or service<input id="service3" maxlength="60"></label>
-<label>Used units<input id="units3" type="number" min="0"></label>
-<label>Included units<input id="quota3" type="number" min="0"></label>
-<label>Monthly base (£)<input id="base3" type="number" min="0" value="0"></label>
-<label>Overage per unit (£)<input id="rate3" type="number" min="0" value="0"></label>
-<button id="cost3">Add estimate</button> <button id="clearCost">Reset</button><pre id="costResult"></pre></details>
-<details><summary>Evidence & audit</summary>
-<p>Summary reports omit names, keys, URLs and source. Session history may include private resource names. Save before locking.</p>
-<button id="report3">Download evidence</button> <button id="history3">Download activity</button>
-</details>
-<p id="result3" role="status"></p>
-</section>
-<div id="classic"><nav><button id="all">Inventory</button><button id="links">Connections</button><button id="audit">Activity</button></nav>
-<section id="tools"><div class="line"><input type="search" id="search" placeholder="Find a project or repository" aria-label="Search"><select id="filter" aria-label="Filter"><option>All items</option><option>Needs review</option><option>Failed</option><option>Same name</option><option>Protected</option><option>Archived</option><option>Unlinked</option><option>Idle</option></select></div>
-<div class="line"><select id="account" aria-label="Account"></select><label>Idle days <input id="days" type="number" min="1" max="3650" value="90"></label></div></section>
-<div id="list"></div>
-<section id="dock"><div class="line"><span id="count"></span><button id="none">Deselect</button><select id="act" aria-label="Action"><option>Archive</option><option>Restore</option><option>Delete</option><option>Deploy</option><option>Redeploy</option></select><button id="plan">Review plan</button></div></section>
-<details id="settings"><summary>Accounts, imports &amp; exports</summary><p id="help">The companion is optional. Use Vault → Manage for direct actions. Exported names and IDs may be private.</p><button id="live">Connect local accounts</button> <button id="demo">Reset simulation</button> <button id="clear">Clear session</button>
-<p>Import a JSON array or a matching inventory object. This replaces the current session. Never import credentials.</p><select id="kind" aria-label="JSON type"><option value="combined">Combined inventory</option><option value="repos">GitHub repositories</option><option value="projects">Vercel projects</option><option value="deployments">Vercel deployments</option><option value="netlifySites">Netlify sites</option><option value="netlifyDeploys">Netlify deploys</option></select><input type="file" id="file" accept=".json,application/json">
-<p><button id="backup">Export inventory</button> <button id="logs">Export activity</button></p><small>Metadata only. This cannot restore deleted resources.</small></details>
-</div><footer>Kyzel Kreates™ · Free &amp; open source · MIT<br>4P3X Guardian AI™ · Local policy checks<br>Simulation and vault storage work offline. No queued live actions.</footer></main>
-<dialog id="vault"><div class="line"><h2>Local vault</h2><button id="vclose">Close</button></div>
-<div id="vlogin"><p id="vintro"></p><label>Vault passphrase<input id="vpass" type="password" autocomplete="off" maxlength="256"></label><label id="vagain">Repeat passphrase<input id="vrepeat" type="password" autocomplete="off" maxlength="256"></label><button id="vopen"></button><label id="restoreLabel">Recover encrypted vault in an empty profile<input type="file" id="vaultIn" accept=".json"></label></div>
-<div id="vinside" hidden><div class="line"><small>Locks after 5 minutes idle</small><button id="vlock">Lock now</button></div>
-<p>Use opens read-only inventory. Manage enables reviewed changes directly at the provider.</p><button id="vaultOut">Back up encrypted vault</button><button id="scanVault">Scan all accounts</button><div id="vsaved"></div><h3>Add an account</h3>
-<label>Provider<select id="vprovider"></select></label><label>Account name<input id="vlabel" maxlength="60" placeholder="Personal or work" autocomplete="off"></label>
-<div id="vfields"></div>
-<label>API key or bearer token<input type="password" id="vtoken" maxlength="4096" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
-<p id="vroute"></p>
-<div class="line"><button id="vtest">Test connection</button><button id="vsave">Save locally</button></div></div>
-<p role="status" id="vmsg"></p><small>Encrypted on this browser profile. Clearing site data loses the vault. No passphrase recovery. Keep a separate secure copy.</small></dialog>
-<dialog id="dialog"><h2 id="title"></h2><div id="review"></div><label id="reauth" hidden>Confirm vault passphrase<input type="password" id="proof" autocomplete="off" maxlength="256"></label><label id="challenge"></label><input id="answer" aria-labelledby="challenge" autocomplete="off"><div class="line"><button id="cancel">Cancel</button><button id="execute" disabled>Confirm</button></div></dialog></body></html>
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10151b" />
+    <title>RepoCleaner • 4.0.0</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./pwa.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <b>RepoCleaner <small>4.0.0</small></b
+      ><button id="install" hidden>Install app</button><button id="vbutton">Vault</button
+      ><span id="mode">Simulation</span>
+    </header>
+    <main>
+      <div id="guardian">
+        <label
+          >Guardian
+          <select id="level">
+            <option>Observer</option>
+            <option>Assistant</option>
+            <option>Operator</option>
+            <option>Restricted</option>
+          </select></label
+        ><button id="panic">Lock all</button>
+      </div>
+      <div class="line">
+        <h1>Workspace</h1>
+        <button id="refresh">↻ Refresh</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="launch4">
+        <div class="line"><small>DEVELOPER COMMAND CENTRE</small><span id="day4"></span></div>
+        <h2 id="today4">Daily briefing</h2>
+        <p id="brief4"></p>
+        <div id="tabs4">
+          <button data-tool="map4">Project map</button
+          ><button data-tool="lab4">Rescue my project</button
+          ><button data-tool="finance4">Costs</button
+          ><button data-tool="proof4">Portfolio &amp; evidence</button
+          ><button data-tool="desk4">Workspaces</button>
+        </div>
+      </div>
+      <section id="bench4" hidden>
+        <div class="line">
+          <h2 id="tooltitle4"></h2>
+          <button id="exit4">Back to inventory</button>
+        </div>
+        <div id="map4" hidden>
+          <label
+            >Find my latest version<input
+              id="find4"
+              type="search"
+              placeholder="Name, domain, commit, file or account"
+          /></label>
+          <p id="hits4"></p>
+          <div id="maplist4"></div>
+          <p>
+            Health starts at 100. Deductions reflect known metadata gaps and maintenance signals.
+            This is not a security rating.
+          </p>
+          <label
+            >Simulate a change<select id="simulate4">
+              <option>Archive</option>
+              <option>Delete</option>
+              <option>Restore</option>
+              <option>Deploy</option>
+              <option>Redeploy</option>
+            </select></label
+          >
+          <select id="target4" aria-label="Simulation target"></select
+          ><button id="impact4">Check consequences</button>
+          <pre id="effect4"></pre>
+          <button id="permit4">Inspect permissions</button
+          ><button id="scope4">Check GitHub scopes online</button>
+          <pre id="perm4"></pre>
+        </div>
+        <div id="lab4" hidden>
+          <p>
+            Drop one or two ZIPs here or choose files. Inspect local folders or use your device’s
+            file picker for cloud storage. Imported code never runs.
+          </p>
+          <label id="drop4"
+            >Project ZIPs<input type="file" id="files4" multiple accept=".zip"
+          /></label>
+          <label
+            >Or choose a folder<input id="folder4" type="file" webkitdirectory multiple
+          /></label>
+          <button id="rescue4">Analyse files</button
+          ><button id="sample4">Try sample versions</button>
+          <pre id="analysis4"></pre>
+          <div id="assets4" hidden>
+            <label>Working copy<select id="copy4"></select></label>
+            <details open>
+              <summary>Text preview &amp; repair plan</summary>
+              <pre id="repair4"></pre>
+            </details>
+            <button id="plan4">Save repair plan</button><button id="docs4">Generate README</button>
+            <h3>Recovery centre</h3>
+            <label
+              >Backup passphrase · 12+ characters<input
+                id="password4"
+                type="password"
+                autocomplete="new-password"
+            /></label>
+            <button id="seal4">Encrypt working copy</button>
+            <h3>Static migration</h3>
+            <p>
+              1. Inspect a built site. 2. Choose the destination. 3. Review a fresh upload in
+              Project tools. Service settings and domains must be moved separately.
+            </p>
+            <select id="dest4" aria-label="Destination">
+              <option>Netlify</option>
+              <option>Vercel</option>
+              <option>Other static host</option>
+            </select>
+            <button id="stage4">Prepare migration</button>
+            <pre id="move4"></pre>
+            <h3>Client handover</h3>
+            <p>
+              Review every file before sharing. Includes all files from the chosen archive,
+              instructions and a checksum manifest. Secret checks are incomplete.
+            </p>
+            <label
+              ><input type="checkbox" id="consent4" /> I reviewed these files and can share
+              them</label
+            >
+            <button id="handover4">Download handover ZIP</button>
+          </div>
+          <details>
+            <summary>Restore encrypted ZIP</summary>
+            <input id="recovery4" type="file" accept=".rc4" /><label
+              >Passphrase<input id="recoverpass4" type="password" /></label
+            ><button id="recover4">Verify and recover ZIP</button>
+          </details>
+        </div>
+        <div id="finance4" hidden>
+          <p>
+            Use invoice figures for one month. Compare plans using the same units and workload.
+            Estimates exclude taxes and unentered charges.
+          </p>
+          <div class="grid4">
+            <label>Service or plan<input id="service4" maxlength="55" /></label>
+            <label>Unit<input id="unit4" value="build minutes" maxlength="40" /></label>
+            <label>Used<input type="number" min="0" id="used4" /></label>
+            <label>Included<input type="number" min="0" id="included4" /></label>
+            <label>Base £<input type="number" id="base4" min="0" value="0" /></label>
+            <label>Additional £ per unit<input type="number" id="rate4" min="0" value="0" /></label>
+            <label>Previous bill £<input type="number" min="0" id="last4" /></label>
+            <label>Latest bill £<input type="number" min="0" id="bill4" /></label>
+          </div>
+          <button id="cost4">Add current service</button
+          ><button id="compare4">Add alternative</button
+          ><button id="savings4">Monthly report</button><button id="wipe4">Reset figures</button>
+          <pre id="money4"></pre>
+        </div>
+        <div id="proof4" hidden>
+          <p>
+            Choose projects to include. Names, providers and status appear in your offline HTML
+            portfolio. Verify ownership and remove sensitive names. Evidence reflects this inventory
+            only.
+          </p>
+          <label
+            >Portfolio heading<input id="author4" maxlength="90" placeholder="My projects"
+          /></label>
+          <div id="choices4"></div>
+          <button id="portfolio4">Export portfolio</button
+          ><button id="evidence4">Save evidence pack</button
+          ><button id="journal4">Activity ledger</button>
+          <pre id="report4"></pre>
+        </div>
+        <div id="desk4" hidden>
+          <h3>Encrypted offline workspaces</h3>
+          <p>
+            Save one file per client or project. Includes inventory, origin label and costs.
+            Excludes API keys, source files and activity logs. Opening a workspace clears this
+            session and locks the vault. Restored data is read-only.
+          </p>
+          <label>Name<input id="space4" maxlength="60" value="Personal" /></label>
+          <label>Workspace password<input id="pass4" type="password" autocomplete="off" /></label>
+          <button id="save4">Save encrypted workspace</button>
+          <label>Open workspace<input type="file" id="load4" accept=".rc4" /></label
+          ><button id="open4">Switch workspace</button>
+          <h3>Import provider export</h3>
+          <p>
+            Read-only JSON, up to 5,000 items. Choose an array of named items, a RepoCleaner
+            inventory or a supported list wrapper. Never import credentials. This replaces the
+            session.
+          </p>
+          <select id="provider4" aria-label="Export provider">
+            <option value="">RepoCleaner</option>
+            <option>Codeberg</option>
+            <option>Gitea</option>
+            <option>GitHub Pages</option>
+            <option>Firebase Hosting</option>
+            <option>DigitalOcean</option>
+            <option>AWS Amplify</option>
+            <option>Azure Static Web Apps</option>
+            <option>Google Drive</option>
+            <option>Dropbox</option>
+            <option>OneDrive</option>
+          </select>
+          <input type="file" id="json4" accept=".json" /><button id="import4">
+            Open read-only
+          </button>
+        </div>
+        <p id="status4" role="status"></p>
+      </section>
+      <div id="quick">
+        <button id="scan3">Scan all</button><button id="open3">Project tools</button
+        ><button id="ask3">Commands</button>
+      </div>
+      <section hidden id="commands">
+        <p>
+          Try “show failed deployments”, “find harbour”, “unused for 6 months”, “show unlinked”,
+          “show duplicates” or “prepare cleanup”. Commands only filter or plan.
+        </p>
+        <div class="line">
+          <input
+            id="query3"
+            aria-label="Command"
+            placeholder="Find a project…"
+            maxlength="150"
+          /><button id="run3">Run</button>
+        </div>
+      </section>
+      <div class="stats" id="stats"></div>
+      <section id="hub" hidden>
+        <div class="line">
+          <h2>Project intelligence</h2>
+          <button id="back">Inventory</button>
+        </div>
+        <div id="summary3"></div>
+        <details open>
+          <summary>Projects & versions</summary>
+          <p>Grouped by repository links and parent IDs. Unmatched names are review hints only.</p>
+          <div id="groups"></div>
+        </details>
+        <details>
+          <summary>Cleanup & recovery</summary>
+          <p>
+            Review links, age, deployment history and protections. A missing link can also mean
+            limited visibility.
+          </p>
+          <button id="suggest">Prepare cleanup plan</button>
+          <button id="prior">Find rollback points</button>
+          <pre id="decisions"></pre>
+          <h3>Source backup</h3>
+          <p>
+            Select one GitHub repository in a managed account. Save its current branch files, then
+            reload the ZIP below to verify it before deletion. Excludes history, issues, settings,
+            submodules and LFS content. Store securely.
+          </p>
+          <button id="source3">Save source ZIP</button
+          ><button id="snapshot3">Save inventory with checksum</button>
+          <label>Verify metadata snapshot<input type="file" id="verify3" accept=".json" /></label>
+          <pre id="backupResult"></pre>
+        </details>
+        <details>
+          <summary>ZIP deployment & migration</summary>
+          <p>
+            Check a local ZIP or compare two. The scanner reads files locally without running them.
+            For migration, use a built static site ZIP with index.html at its root. Choose a managed
+            Netlify site or Vercel project in Inventory, then review the destination. May publish
+            publicly.
+          </p>
+          <label
+            >Site or source archives<input type="file" id="zip3" multiple accept=".zip"
+          /></label>
+          <button id="inspect3">Check files & compare</button>
+          <button id="ship3">Review upload</button>
+          <pre id="archiveResult"></pre>
+        </details>
+        <details>
+          <summary>Website health & domains</summary>
+          <p>
+            Use public sites you own. Checks send a HEAD request without credentials. Browser
+            restrictions can hide results. DNS lookup sends the hostname to Google Public DNS.
+          </p>
+          <label>Public HTTPS address<input id="url3" placeholder="https://example.org" /></label>
+          <label>Certificate expiry (manual)<input id="expiry3" type="date" /></label>
+          <button id="track3">Track domain</button> <button id="health3">Check now</button>
+          <button id="dns3">Look up DNS</button>
+          <label
+            >Attach a PNG or JPEG preview<input
+              type="file"
+              id="picture3"
+              accept="image/png,image/jpeg"
+          /></label>
+          <button id="capture3">Capture shared tab</button>
+          <label
+            >Monitor while open<select id="period3">
+              <option value="0">Off</option>
+              <option value="5">Every 5 minutes</option>
+              <option value="15">Every 15 minutes</option>
+              <option value="60">Hourly</option>
+            </select></label
+          >
+          <button id="notify3">Enable notifications</button>
+          <button id="forget3">Clear monitors</button>
+          <pre id="siteResult"></pre>
+          <div id="sites3"></div>
+        </details>
+        <details>
+          <summary>Build log & secret checks</summary>
+          <p>
+            Paste a build log or text for local pattern checks. No text is exported. Findings are
+            hints and may miss sensitive data.
+          </p>
+          <textarea
+            id="log3"
+            rows="5"
+            spellcheck="false"
+            maxlength="500000"
+            placeholder="Paste a redacted log"
+          ></textarea>
+          <button id="diagnose3">Analyse locally</button>
+          <pre id="diagnosis"></pre>
+        </details>
+        <details>
+          <summary>Usage & costs</summary>
+          <p>Enter figures from provider invoices. Estimates use your inputs. Session only.</p>
+          <label>Account or service<input id="service3" maxlength="60" /></label>
+          <label>Used units<input id="units3" type="number" min="0" /></label>
+          <label>Included units<input id="quota3" type="number" min="0" /></label>
+          <label>Monthly base (£)<input id="base3" type="number" min="0" value="0" /></label>
+          <label>Overage per unit (£)<input id="rate3" type="number" min="0" value="0" /></label>
+          <button id="cost3">Add estimate</button> <button id="clearCost">Reset</button>
+          <pre id="costResult"></pre>
+        </details>
+        <details>
+          <summary>Evidence & audit</summary>
+          <p>
+            Summary reports omit names, keys, URLs and source. Session history may include private
+            resource names. Save before locking.
+          </p>
+          <button id="report3">Download evidence</button>
+          <button id="history3">Download activity</button>
+        </details>
+        <p id="result3" role="status"></p>
+      </section>
+      <div id="classic">
+        <nav>
+          <button id="all">Inventory</button><button id="links">Connections</button
+          ><button id="audit">Activity</button>
+        </nav>
+        <section id="tools">
+          <div class="line">
+            <input
+              type="search"
+              id="search"
+              placeholder="Find a project or repository"
+              aria-label="Search"
+            /><select id="filter" aria-label="Filter">
+              <option>All items</option>
+              <option>Needs review</option>
+              <option>Failed</option>
+              <option>Same name</option>
+              <option>Protected</option>
+              <option>Archived</option>
+              <option>Unlinked</option>
+              <option>Idle</option>
+            </select>
+          </div>
+          <div class="line">
+            <select id="account" aria-label="Account"></select
+            ><label
+              >Idle days <input id="days" type="number" min="1" max="3650" value="90"
+            /></label>
+          </div>
+        </section>
+        <div id="list"></div>
+        <section id="dock">
+          <div class="line">
+            <span id="count"></span><button id="none">Deselect</button
+            ><select id="act" aria-label="Action">
+              <option>Archive</option>
+              <option>Restore</option>
+              <option>Delete</option>
+              <option>Deploy</option>
+              <option>Redeploy</option></select
+            ><button id="plan">Review plan</button>
+          </div>
+        </section>
+        <details id="settings">
+          <summary>Accounts, imports &amp; exports</summary>
+          <p id="help">
+            The companion is optional. Use Vault → Manage for direct actions. Exported names and IDs
+            may be private.
+          </p>
+          <button id="live">Connect local accounts</button>
+          <button id="demo">Reset simulation</button> <button id="clear">Clear session</button>
+          <p>
+            Import a JSON array or a matching inventory object. This replaces the current session.
+            Never import credentials.
+          </p>
+          <select id="kind" aria-label="JSON type">
+            <option value="combined">Combined inventory</option>
+            <option value="repos">GitHub repositories</option>
+            <option value="projects">Vercel projects</option>
+            <option value="deployments">Vercel deployments</option>
+            <option value="netlifySites">Netlify sites</option>
+            <option value="netlifyDeploys">Netlify deploys</option></select
+          ><input type="file" id="file" accept=".json,application/json" />
+          <p>
+            <button id="backup">Export inventory</button> <button id="logs">Export activity</button>
+          </p>
+          <small>Metadata only. This cannot restore deleted resources.</small>
+        </details>
+      </div>
+      <footer>
+        4P3X AI™ · Kyzel Kreates™<br />Free &amp; open source · MIT<br />4P3X Guardian AI™ ·
+        Local policy checks<br />Simulation and vault storage work offline. No queued live actions.
+      </footer>
+    </main>
+    <dialog id="vault">
+      <div class="line">
+        <h2>Local vault</h2>
+        <button id="vclose">Close</button>
+      </div>
+      <div id="vlogin">
+        <p id="vintro"></p>
+        <label
+          >Vault passphrase<input
+            id="vpass"
+            type="password"
+            autocomplete="off"
+            maxlength="256" /></label
+        ><label id="vagain"
+          >Repeat passphrase<input
+            id="vrepeat"
+            type="password"
+            autocomplete="off"
+            maxlength="256" /></label
+        ><button id="vopen"></button
+        ><label id="restoreLabel"
+          >Recover encrypted vault in an empty profile<input
+            type="file"
+            id="vaultIn"
+            accept=".json"
+        /></label>
+      </div>
+      <div id="vinside" hidden>
+        <div class="line">
+          <small>Locks after 5 minutes idle</small><button id="vlock">Lock now</button>
+        </div>
+        <p>
+          Use opens read-only inventory. Manage enables reviewed changes directly at the provider.
+        </p>
+        <button id="vaultOut">Back up encrypted vault</button
+        ><button id="scanVault">Scan all accounts</button>
+        <div id="vsaved"></div>
+        <h3>Add an account</h3>
+        <label>Provider<select id="vprovider"></select></label
+        ><label
+          >Account name<input
+            id="vlabel"
+            maxlength="60"
+            placeholder="Personal or work"
+            autocomplete="off"
+        /></label>
+        <div id="vfields"></div>
+        <label
+          >API key or bearer token<input
+            type="password"
+            id="vtoken"
+            maxlength="4096"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+        /></label>
+        <p id="vroute"></p>
+        <div class="line">
+          <button id="vtest">Test connection</button><button id="vsave">Save locally</button>
+        </div>
+      </div>
+      <p role="status" id="vmsg"></p>
+      <small
+        >Encrypted on this browser profile. Clearing site data loses the vault. No passphrase
+        recovery. Keep a separate secure copy.</small
+      >
+    </dialog>
+    <dialog id="dialog">
+      <h2 id="title"></h2>
+      <div id="review"></div>
+      <label id="reauth" hidden
+        >Confirm vault passphrase<input
+          type="password"
+          id="proof"
+          autocomplete="off"
+          maxlength="256" /></label
+      ><label id="challenge"></label
+      ><input id="answer" aria-labelledby="challenge" autocomplete="off" />
+      <div class="line">
+        <button id="cancel">Cancel</button><button id="execute" disabled>Confirm</button>
+      </div>
+    </dialog>
+  </body>
+</html>
