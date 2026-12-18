@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -38,7 +38,7 @@ for (const [sample, status] of [
     assert.equal(result.status, status);
     const report = await extension.inspectZip({ scheme: 'file', fsPath: resolve(zip) }, true);
     assert.deepEqual(report, JSON.parse(result.stdout));
-    const cli = spawnSync(process.execPath, ['repocleaner.mjs', zip, '--strict', '--markdown'], {
+    const cli = spawnSync(process.execPath, ['4p3x-preflight.mjs', zip, '--strict', '--markdown'], {
       encoding: 'utf8',
     });
     assert.equal(cli.status, status);
@@ -83,10 +83,40 @@ test('Markdown excludes arbitrary strings', () => {
 test('CLI rejects conflicting output switches', () =>
   assert.equal(
     spawnSync(process.execPath, [
-      'repocleaner.mjs',
+      '4p3x-preflight.mjs',
       'docs/sample-fixed.zip',
       '--markdown',
       '--text',
     ]).status,
     2,
   ));
+
+test('Legacy CLI and branded standalone CLI remain interchangeable', () => {
+  assert.deepEqual(readFileSync('repocleaner.mjs'), readFileSync('4p3x-preflight.mjs'));
+  const bins = JSON.parse(readFileSync('package.json')).bin;
+  assert.equal(bins.repocleaner, bins['4p3x-preflight']);
+  assert.equal(Object.hasOwn(bins, 'preflight'), false);
+});
+
+test('Branded pages, manifests and documentation use the current GitHub routes', () => {
+  for (const path of [
+    'web/index.html',
+    'web/manifest.json',
+    'docs/index.html',
+    'README.md',
+    'extension.json',
+    'action.yml',
+  ]) {
+    const page = readFileSync(path, 'utf8');
+    assert.ok(page.includes('4P3X PreFlight™'), path);
+    assert.doesNotMatch(page, /RepoCleaner-v4|REPOCLEANER/);
+  }
+});
+
+test('Existing vault namespace, PWA scope and header remain compatible', () => {
+  const entry = readFileSync('web/app.mjs', 'utf8');
+  assert.ok(entry.includes('RepoCleaner.vault.1'));
+  assert.ok(entry.includes("'X-RC': '2'"));
+  assert.equal(JSON.parse(readFileSync('web/manifest.json')).id, './');
+  assert.ok(readFileSync('web/workbench.mjs', 'utf8').includes('RC04'));
+});

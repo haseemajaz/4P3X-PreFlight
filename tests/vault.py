@@ -1,4 +1,4 @@
-# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+# 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import os, pathlib, json
 from playwright.sync_api import sync_playwright, expect
 
@@ -11,7 +11,7 @@ with sync_playwright() as pw:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(
-            pathlib.Path("../RepoCleaner-v4.2.0-Offline.html").resolve().as_uri()
+            pathlib.Path("../4P3X-PreFlight-v4.3.0-Offline.html").resolve().as_uri()
             if single
             else "http://127.0.0.1:4173/"
         )
@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         click("vopen")
         expect(l("vsaved")).to_contain_text("Demo team")
         if not single:
-            page.screenshot(path="../RepoCleaner-v4.2.0-Vault.png")
+            page.screenshot(path="../4P3X-PreFlight-v4.3.0-Vault.png")
             l("vsaved").get_by_text("Use", exact=True).click()
             expect(l("mode")).to_have_text("Vault")
             expect(page.locator("article input").first).to_be_disabled()

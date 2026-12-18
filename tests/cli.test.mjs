@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { pack, unpack } from '../web/archive.mjs';
 const file = (name, text = 'x') => ({ name, data: new TextEncoder().encode(text) });
 const folder = mkdtempSync(join(tmpdir(), 'rc-cli-'));
 process.on('exit', () => rmSync(folder, { recursive: true, force: true }));
-copyFileSync('repocleaner.mjs', join(folder, 'repocleaner.mjs'));
+copyFileSync('4p3x-preflight.mjs', join(folder, '4p3x-preflight.mjs'));
 async function save(name, files) {
   writeFileSync(join(folder, name), new Uint8Array(await pack(files).arrayBuffer()));
 }
@@ -19,7 +19,7 @@ await save('deps.zip', [file('package.json', '{"dependencies":{"private_module":
 await save('old.zip', [file('package.json', '{')]);
 await save('sensitive.zip', [file('.env', 'secret-example')]);
 function run(...args) {
-  return spawnSync(process.execPath, ['repocleaner.mjs', ...args], {
+  return spawnSync(process.execPath, ['4p3x-preflight.mjs', ...args], {
     encoding: 'utf8',
     cwd: folder,
     env: { ...process.env, RC_BUDGET_KB: '5000' },
@@ -27,7 +27,7 @@ function run(...args) {
 }
 test('standalone CLI in an empty project has help and version', () => {
   assert.match(run('--help').stdout, /--freeze-deps/);
-  assert.equal(run('-v').stdout.trim(), '4.2.0');
+  assert.equal(run('-v').stdout.trim(), '4.3.0');
 });
 for (const args of [
   ['--strict', '--strict', 'base.zip'],

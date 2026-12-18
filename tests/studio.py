@@ -1,4 +1,4 @@
-# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+# 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import threading, functools, http.server, os, pathlib, tempfile, zipfile, json, hashlib, base64
 from playwright.sync_api import sync_playwright, expect
 
@@ -68,7 +68,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
 
     ctx.route("**/*", route)
     if os.getenv("STUDIO_WEB"):
-        zipfile.ZipFile("../RepoCleaner-v4.2.0-PWA.zip").extractall(tmp + "/site")
+        zipfile.ZipFile("../4P3X-PreFlight-v4.3.0-PWA.zip").extractall(tmp + "/site")
 
         class Handler(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *args):
@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         page.goto("http://127.0.0.1:" + str(httpd.server_port))
     else:
-        page.goto(pathlib.Path("../RepoCleaner-v4.2.0-Offline.html").resolve().as_uri())
+        page.goto(pathlib.Path("../4P3X-PreFlight-v4.3.0-Offline.html").resolve().as_uri())
     l = lambda k: page.locator("#" + k)
     click = lambda k: l(k).click()
     fill = lambda k, v: l(k).fill(v)
@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
     expect(l("decisions")).to_contain_text("failure")
     click("ask3")
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path="../RepoCleaner-v4.2.0-Projects.png")
+    page.screenshot(path="../4P3X-PreFlight-v4.3.0-Projects.png")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     section("diagnose3")
     fill("log3", "Cannot find module. password = mockvalue12345")

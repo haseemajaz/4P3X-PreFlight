@@ -1,4 +1,4 @@
-# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+# 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import os, json, pathlib
 from playwright.sync_api import sync_playwright, expect
 
@@ -11,7 +11,7 @@ with sync_playwright() as p:
         errs = []
         t.on("pageerror", lambda e: errs.append(str(e)))
         t.goto(
-            pathlib.Path("../RepoCleaner-v4.2.0-Offline.html").resolve().as_uri()
+            pathlib.Path("../4P3X-PreFlight-v4.3.0-Offline.html").resolve().as_uri()
             if standalone
             else "http://127.0.0.1:4173/"
         )
@@ -24,7 +24,7 @@ with sync_playwright() as p:
             t.reload()
             expect(L("article")).to_have_count(14)
             ctx.set_offline(False)
-        t.screenshot(path="../RepoCleaner-v4.2.0-Mobile.png")
+        t.screenshot(path="../4P3X-PreFlight-v4.3.0-Mobile.png")
         L("article input").nth(6).check()
         L("#act").select_option("Delete")
         L("#plan").click()

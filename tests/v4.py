@@ -1,4 +1,4 @@
-# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+# 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import os, pathlib, zipfile, json, io
 from playwright.sync_api import sync_playwright, expect
 
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         page.goto(
             "http://127.0.0.1:4173/"
             if web
-            else pathlib.Path("../RepoCleaner-v4.2.0-Offline.html").resolve().as_uri()
+            else pathlib.Path("../4P3X-PreFlight-v4.3.0-Offline.html").resolve().as_uri()
         )
         L = lambda x: page.locator("#" + x)
         click = lambda x: L(x).click()
