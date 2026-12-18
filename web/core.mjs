@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Derived from RepoCleaner v1 inventory concepts. No network, tokens or write operations.
 const DAY = 86400000;
 const isRecord = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);

@@ -1,8 +1,8 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Cache only versioned, public app-shell assets; never cache imported inventory or reports.
 const scope = new URL(self.registration.scope);
 const prefix = 'repocleaner-shell-' + scope.pathname + '-';
-const cacheName = prefix + 'v4.2.0-cli';
+const cacheName = prefix + 'v4.3.0-cli';
 const paths = [
   './workbench.mjs',
   './release.mjs',

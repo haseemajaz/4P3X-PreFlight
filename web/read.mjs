@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Fixed provider endpoints only. Original GitHub owner listing and Vercel inventory ported from v1.
 export const roots = {
   GitHub: 'https://api.github.com',

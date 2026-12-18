@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Constrained ZIP32 reader and canonical writer for local snapshots and static sites.
 const zipEncoder = new TextEncoder(),
   zipDecoder = new TextDecoder('utf-8', { fatal: true });

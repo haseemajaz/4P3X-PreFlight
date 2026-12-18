@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import { analyseZip, pack, unpack, digest } from './archive.mjs';
 const decodeText = (b) => new TextDecoder().decode(b);
 const requireValid = (ok, message) => {
@@ -169,7 +169,11 @@ export async function cryptRecoveryFile(blob, password, open = false) {
   const random = (n) => crypto.getRandomValues(new Uint8Array(n));
   const salt = open ? data.slice(4, 20) : random(16),
     iv = open ? data.slice(20, 32) : random(12);
-  if (open) requireValid(decodeText(data.slice(0, 4)) === 'RC04', 'Choose a RepoCleaner 4 backup.');
+  if (open)
+    requireValid(
+      decodeText(data.slice(0, 4)) === 'RC04',
+      'Choose a 4P3X PreFlight™ or RepoCleaner v4 backup.',
+    );
   const raw = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(password),

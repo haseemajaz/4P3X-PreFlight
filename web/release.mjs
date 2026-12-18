@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // All input is untrusted. Only counts and fixed labels enter the shareable report.
 import { inspectProject } from './workbench.mjs';
 
@@ -165,7 +165,7 @@ export function releaseSummary(copy, budgetKB, comparison) {
   if (!Number.isInteger(budgetKB) || budgetKB < 1 || budgetKB > 12000)
     throw Error('Choose a budget of 1–12,000 KB.');
   return {
-    format: 'RepoCleaner 4.2',
+    format: '4P3X PreFlight™ 4.3',
     files: copy.files.length,
     expandedBytes: copy.bytes,
     budgetKB,
@@ -210,7 +210,7 @@ export function assessRelease(current, previous, options) {
     findings.push('dependency change or unreadable declarations');
   return {
     ...report,
-    version: '4.2.0',
+    version: '4.3.0',
     verdict: findings.length ? 'REVIEW' : 'PASS',
     findings,
     policy: {
@@ -227,7 +227,7 @@ export function assessRelease(current, previous, options) {
 export function formatDiagnostic(report) {
   const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? String(n) : 'unknown');
   return [
-    '## RepoCleaner 4.2.0 · Local review',
+    '## 4P3X PreFlight™ 4.3.0 · Local review',
     'Result: ' + (report.verdict === 'PASS' ? 'PASS' : 'REVIEW'),
     'Profile: ' + (report.policy.strict ? 'Strict PWA' : 'Standard'),
     'Files: ' + count(report.files),

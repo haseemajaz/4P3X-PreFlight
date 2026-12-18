@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 let pendingInstall;
 const button = document.getElementById('install');
 window.addEventListener('beforeinstallprompt', (event) => {
