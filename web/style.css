@@ -574,3 +574,55 @@ body {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+#releasePanel {
+  border: 1px solid #3a625f;
+  background: linear-gradient(130deg, #153036, #101d2a);
+  padding: 14px;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+#releasePanel h3 {
+  margin: 0;
+}
+#releasePanel summary {
+  background: #10212c;
+  color: #cbf9e4;
+}
+#releasePanel pre {
+  max-height: 290px;
+  overflow: auto;
+}
+#issueReport {
+  color: #9ff4d5;
+}
+#cliHero,
+#cliRules {
+  background: #101e29;
+  border: 1px solid #365c59;
+  border-radius: 14px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+#cliHero small {
+  color: #a3e9cf;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+#cliHero pre,
+#cliCommand {
+  background: #071318;
+  padding: 12px;
+  border-radius: 8px;
+  font: 13px/1.6 monospace;
+  user-select: all;
+}
+#cliHero a {
+  color: #abf1d6;
+  padding: 8px;
+  font-weight: 600;
+}
+#tryChecker,
+#copyCommand {
+  background: #93eec3;
+  color: #0d231f;
+}

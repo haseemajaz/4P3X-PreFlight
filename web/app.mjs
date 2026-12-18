@@ -1,4 +1,11 @@
 // RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+import {
+  assessRelease,
+  reviewCopy,
+  compareReleases,
+  firstChange,
+  releaseSummary,
+} from './release.mjs';
 import { support, guard, impact, batch } from './policy.mjs';
 import { normalise, classify } from './core.mjs';
 import { command } from './direct.mjs';
@@ -7,7 +14,6 @@ import { pack, unpack, digest, sensitive, analyseZip } from './archive.mjs';
 import {
   scoreHealth,
   describeTimeline,
-  inspectProject,
   compareArchives,
   cryptRecoveryFile,
   readOfflineInventory,
@@ -1103,7 +1109,7 @@ function guardLevel(targets, a) {
     if (a === 'Delete' && r.type === 'Repository') {
       if (r.provider !== 'GitHub' || mode !== 'Vault')
         throw Error('Only verified GitHub source backups support repository deletion.');
-      if (r.admin === false) throw Error('Repository administration denied.');
+      if (r.admin !== true) throw Error('GitHub admin permission unconfirmed. Deletion blocked.');
       if (
         rows.some((x) => linkFor(x).toLowerCase() === r.name.toLowerCase()) ||
         knownLinks.has(r.name.toLowerCase())
@@ -2010,6 +2016,9 @@ function purgeWorkspace() {
     else el.value = el.defaultValue;
   }
   for (const el of $('bench4').querySelectorAll('pre')) el.textContent = '';
+  $('changePath').replaceChildren();
+  showText('rootHint', '');
+  showText('releaseBadge', '');
   $('copy4').replaceChildren();
   $('assets4').hidden = true;
   renderBriefing();
@@ -2042,6 +2051,9 @@ function bindToolAction(id, fn) {
       ok = () => requireCondition(n === workspaceGeneration, 'Session expired.');
     busy = true;
     $(id).disabled = true;
+    // Freeze archive selection while a review or export is in flight.
+    const controls = ['files4', 'folder4', 'unwrap', 'copy4'].map($);
+    for (const control of controls) control.disabled = true;
     showText('status4', 'Working…');
     try {
       const msg = await fn(ok);
@@ -2052,6 +2064,7 @@ function bindToolAction(id, fn) {
     } finally {
       busy = false;
       $(id).disabled = false;
+      for (const control of controls) control.disabled = false;
       count();
     }
   };
@@ -2194,15 +2207,163 @@ const selectedArchive = () => {
   requireCondition(x, 'Analyse a project first.');
   return x;
 };
+function releaseComparison() {
+  return workingCopies.length === 2 ? compareReleases(...workingCopies) : null;
+}
+function renderChecker() {
+  const paired = workingCopies.length === 2;
+  $('compareSettings').hidden = !paired;
+  const budget = $('budget').valueAsNumber;
+  const strict = $('strictCheck').checked;
+  const freeze = paired && $('freezeCheck').checked;
+  const growth = paired && $('growthCheck').value !== '' ? $('growthCheck').valueAsNumber : null;
+  $('copyCommand').disabled = true;
+  showText('cliCommand', '');
+  if (
+    !Number.isInteger(budget) ||
+    budget < 1 ||
+    budget > 12000 ||
+    (growth !== null && (!Number.isInteger(growth) || growth < 0 || growth > 12000))
+  ) {
+    showText('cliVerdict', 'Check limits before running.');
+    return;
+  }
+  const candidate = workingCopies.at(-1);
+  if (!candidate) return;
+  const result = assessRelease(candidate, paired ? workingCopies[0] : null, {
+    budget,
+    strict,
+    freeze,
+    growth,
+  });
+  // Never interpolate filenames or imported strings into a shell command.
+  const args = [
+    'node repocleaner.mjs candidate.zip',
+    paired ? 'baseline.zip' : '',
+    '--budget-kb ' + budget,
+    strict ? '--strict' : '',
+    freeze ? '--freeze-deps' : '',
+    growth !== null ? '--max-growth-kb ' + growth : '',
+    $('unwrap').checked ? '--unwrap' : '',
+    '--text',
+  ];
+  showText(
+    'cliVerdict',
+    (paired ? 'Second ZIP' : 'Selected project') +
+      ' · ' +
+      result.verdict +
+      ' · ' +
+      (result.findings.join(' · ') || 'Selected checks passed'),
+  );
+  showText('cliCommand', args.filter(Boolean).join(' '));
+  $('copyCommand').disabled = false;
+}
+for (const field of ['strictCheck', 'freezeCheck', 'growthCheck']) $(field).oninput = renderChecker;
+$('copyCommand').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('cliCommand').textContent);
+    showText('status4', 'Copied command with placeholder filenames.');
+  } catch {
+    showText('status4', 'Select the command and copy it manually.');
+  }
+};
+$('tryChecker').onclick = () => {
+  openTool('lab4');
+  $('sample4').click();
+};
+function refreshBudget() {
+  renderChecker();
+  const copy = selectedArchive();
+  try {
+    const summary = releaseSummary(copy, $('budget').valueAsNumber);
+    showText(
+      'releaseBadge',
+      summary.privacyFlags
+        ? 'Privacy review'
+        : summary.overBudget
+          ? 'Over limit'
+          : 'Within size limit',
+    );
+    showText(
+      'weight',
+      summary.expandedBytes.toLocaleString('en-GB') +
+        ' bytes expanded · ' +
+        summary.files +
+        ' files · ' +
+        summary.duplicateBytes +
+        ' repeated bytes',
+    );
+  } catch (e) {
+    showText('releaseBadge', 'Check limit');
+    showText('weight', e.message);
+  }
+}
+function renderRelease() {
+  const copy = selectedArchive(),
+    diff = releaseComparison();
+  refreshBudget();
+  showText(
+    'rootHint',
+    copy.unwrapped
+      ? 'Working copy excludes one outer folder. Backups and exports use this layout.'
+      : copy.root
+        ? 'One outer folder detected. Tick the option above and analyse again to use its contents.'
+        : 'Using original folder structure.',
+  );
+  showText(
+    'largest',
+    copy.largest.map(([p, n]) => n.toLocaleString('en-GB') + ' B · ' + p),
+  );
+  showText('preflight', [
+    copy.blocked.size + ' flagged files · review before sharing',
+    ...[...copy.blocked].slice(0, 30),
+    ...(copy.manifest.length
+      ? copy.manifest
+      : ['No manifest path hints. Test installation on a real device.']),
+  ]);
+  $('comparePanel').hidden = !diff;
+  $('changePath').replaceChildren();
+  showText('snippet', '');
+  showText('releaseChanges', '');
+  if (!diff) return;
+  showText('releaseChanges', [
+    diff.delta + ' bytes net change',
+    diff.added + ' added · ' + diff.removed + ' removed · ' + diff.changed.length + ' modified',
+    diff.moves.length + ' possible moves (included in additions and removals)',
+    ...diff.moves.slice(0, 35),
+    diff.invalid
+      ? 'Invalid package metadata. Dependency comparison unavailable.'
+      : diff.dependencies.length + ' dependency changes',
+    ...diff.dependencies.slice(0, 50),
+  ]);
+  for (const path of diff.changed) $('changePath').add(new Option(path, path));
+  $('showChange').hidden = !diff.changed.length;
+  $('changePath').hidden = !diff.changed.length;
+}
+$('budget').oninput = () => {
+  if (workingCopies.length) refreshBudget();
+};
+$('changePath').onchange = () => showText('snippet', '');
+$('showChange').onclick = () => {
+  if (workingCopies.length === 2)
+    showText('snippet', firstChange(...workingCopies, $('changePath').value));
+};
+bindToolAction('issueReport', () => {
+  const summary = releaseSummary(selectedArchive(), $('budget').valueAsNumber, releaseComparison());
+  downloadFile('review-counts.json', jsonBlob(summary));
+});
+
 function showWorkingCopy() {
   const { report: r, name } = selectedArchive();
+  renderRelease();
   staged = null;
   $('consent4').checked = false;
   showText('move4', '');
   showText('repair4', [
     name + ' · ' + (r.version || 'version unknown'),
-    r.title,
-    r.preview,
+    ...(selectedArchive().blocked.size
+      ? ['Preview hidden due to privacy flags.']
+      : [r.title, r.preview]),
     '',
     'Static upload filter · ' + (r.eligible ? 'passed' : 'blocked'),
     r.external + ' external or special references · verify offline behaviour',
@@ -2224,15 +2385,20 @@ async function inspectArchives(list, ok) {
   workingCopies = [];
   $('assets4').hidden = true;
   showText('analysis4', '');
+  $('changePath').replaceChildren();
+  showText('rootHint', '');
+  showText('releaseBadge', '');
   $('copy4').replaceChildren();
   requireCondition(list.length && list.length <= 2, 'Choose one or two ZIPs.');
-  const next = [];
+  const next = [],
+    unwrap = $('unwrap').checked;
   for (const blob of list) {
     const files = await unpack(blob),
-      report = await inspectProject(files);
+      copy = await reviewCopy(files, unwrap);
     ok();
-    next.push({ name: blob.name, files, report });
+    next.push({ name: blob.name, ...copy });
   }
+  requireCondition(unwrap === $('unwrap').checked, 'Folder option changed. Analyse again.');
   workingCopies = next;
   for (const [i, x] of next.entries()) $('copy4').add(new Option(x.name, i));
   showText('analysis4', [
@@ -2242,10 +2408,33 @@ async function inspectArchives(list, ok) {
   $('assets4').hidden = false;
   showWorkingCopy();
 }
+function invalidateReview() {
+  staged = null;
+  workingCopies = [];
+  $('assets4').hidden = true;
+  $('copy4').replaceChildren();
+  $('changePath').replaceChildren();
+  $('consent4').checked = false;
+  for (const id of [
+    'snippet',
+    'repair4',
+    'analysis4',
+    'move4',
+    'releaseChanges',
+    'preflight',
+    'largest',
+    'rootHint',
+    'weight',
+  ])
+    showText(id, '');
+}
+$('unwrap').onchange = invalidateReview;
 $('files4').onchange = () => {
+  invalidateReview();
   $('folder4').value = '';
 };
 $('folder4').onchange = () => {
+  invalidateReview();
   $('files4').value = '';
 };
 $('lab4').ondragover = (e) => e.preventDefault();
@@ -2319,13 +2508,22 @@ function buildReadme(x) {
     'No hosting configuration, credentials or service migration is supplied by RepoCleaner.',
   ].join('\n');
 }
-bindToolAction('docs4', () => downloadText('README.md', buildReadme(selectedArchive())));
-bindToolAction('plan4', () => downloadText('repair.txt', $('repair4').textContent));
+bindToolAction('docs4', () => {
+  requireCondition(!selectedArchive().blocked.size, 'Review private files first.');
+  downloadText('README.md', buildReadme(selectedArchive()));
+});
+bindToolAction('plan4', () => {
+  requireCondition(
+    !selectedArchive().blocked.size,
+    'Use the counts-only export for flagged projects.',
+  );
+  downloadText('repair.txt', $('repair4').textContent);
+});
 bindToolAction('handover4', () => {
   const x = selectedArchive();
   requireCondition(
     $('consent4').checked &&
-      !x.report.risks.length &&
+      !x.blocked.size &&
       !x.files.some((f) => /(^|\/)(\.git|\.env|node_modules)(\/|$)/i.test(f.name)),
     'Review sharing rights and remove sensitive or excluded files.',
   );

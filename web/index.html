@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#10151b" />
-    <title>RepoCleaner • 4.0.0</title>
+    <title>RepoCleaner • 4.1.0</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
@@ -12,7 +12,7 @@
   </head>
   <body>
     <header>
-      <b>RepoCleaner <small>4.0.0</small></b
+      <b>RepoCleaner <small>4.1.0</small></b
       ><button id="install" hidden>Install app</button><button id="vbutton">Vault</button
       ><span id="mode">Simulation</span>
     </header>
@@ -29,17 +29,30 @@
         ><button id="panic">Lock all</button>
       </div>
       <div class="line">
-        <h1>Workspace</h1>
+        <h1>Release checker</h1>
         <button id="refresh">↻ Refresh</button>
       </div>
       <div id="notice" role="status"></div>
+      <section id="cliHero">
+        <small>REPOCLEANER CLI · NODE 24</small>
+        <pre>node repocleaner.mjs candidate.zip --text</pre>
+        <div class="line">
+          <button id="tryChecker">Try two sample ZIPs</button
+          ><a
+            href="https://github.com/kyzelkreates/RepoCleaner-v4/blob/main/repocleaner.mjs"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Get the CLI ↗</a
+          >
+        </div>
+      </section>
       <div id="launch4">
         <div class="line"><small>DEVELOPER COMMAND CENTRE</small><span id="day4"></span></div>
         <h2 id="today4">Daily briefing</h2>
         <p id="brief4"></p>
         <div id="tabs4">
           <button data-tool="map4">Project map</button
-          ><button data-tool="lab4">Rescue my project</button
+          ><button data-tool="lab4">Rescue &amp; compare</button
           ><button data-tool="finance4">Costs</button
           ><button data-tool="proof4">Portfolio &amp; evidence</button
           ><button data-tool="desk4">Workspaces</button>
@@ -90,7 +103,10 @@
           <label
             >Or choose a folder<input id="folder4" type="file" webkitdirectory multiple
           /></label>
-          <button id="rescue4">Analyse files</button
+          <label
+            ><input id="unwrap" type="checkbox" /> Remove a single outer project folder on
+            analysis</label
+          ><button id="rescue4">Analyse files</button
           ><button id="sample4">Try sample versions</button>
           <pre id="analysis4"></pre>
           <div id="assets4" hidden>
@@ -99,6 +115,67 @@
               <summary>Text preview &amp; repair plan</summary>
               <pre id="repair4"></pre>
             </details>
+            <section id="releasePanel">
+              <div class="line">
+                <h3>Release review</h3>
+                <span class="tag" id="releaseBadge"></span>
+              </div>
+              <p id="rootHint"></p>
+              <label
+                >Expanded size limit (decimal KB)<input
+                  id="budget"
+                  type="number"
+                  min="1"
+                  max="12000"
+                  value="5000"
+              /></label>
+              <pre id="weight"></pre>
+              <section id="cliRules">
+                <h3>Command-line check</h3>
+                <p>
+                  With two ZIPs the first is the baseline and the second is the candidate,
+                  regardless of working copy. Use the same order when analysing files here.
+                </p>
+                <label><input type="checkbox" id="strictCheck" /> Strict static PWA checks</label>
+                <div id="compareSettings">
+                  <label><input type="checkbox" id="freezeCheck" /> Flag dependency changes</label>
+                  <label
+                    >Allowed growth in KB (optional)<input
+                      type="number"
+                      id="growthCheck"
+                      min="0"
+                      max="12000"
+                  /></label>
+                </div>
+                <pre id="cliVerdict" role="status"></pre>
+                <pre id="cliCommand"></pre>
+                <button id="copyCommand">Copy command</button>
+                <p>
+                  Replace the placeholder ZIP names with your own local paths. Folder checks require
+                  a ZIP with the same layout. Remove --text for JSON.
+                </p>
+              </section>
+              <details>
+                <summary>Largest files &amp; repeated bytes</summary>
+                <pre id="largest"></pre>
+              </details>
+              <details>
+                <summary>Install checks &amp; private files</summary>
+                <pre id="preflight"></pre>
+              </details>
+              <details id="comparePanel">
+                <summary>Changes from first to second ZIP</summary>
+                <pre id="releaseChanges"></pre>
+                <label>Compare a changed file locally<select id="changePath"></select></label>
+                <button id="showChange">Show first difference</button>
+                <pre id="snippet"></pre>
+              </details>
+              <button id="issueReport">Download counts only</button>
+              <p>
+                Excludes filenames, source, hashes and account data. Counts and byte totals can
+                still identify a build.
+              </p>
+            </section>
             <button id="plan4">Save repair plan</button><button id="docs4">Generate README</button>
             <h3>Recovery centre</h3>
             <label

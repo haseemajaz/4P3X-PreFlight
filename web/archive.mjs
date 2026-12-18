@@ -20,7 +20,7 @@ function validateZipPath(name) {
   if (
     !name ||
     name.length > 240 ||
-    /[\\:\x00-\x1f\x7f]/.test(name) ||
+    /[\\:\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(name) ||
     name.split('/').some((x) => !x || /^\.{1,2}$/.test(x) || /[. ]$/.test(x))
   )
     throw Error('Unsafe ZIP path.');
@@ -67,6 +67,7 @@ export async function unpack(blob) {
   let end = bytes.length - 22;
   const files = [],
     seen = new Set(),
+    directories = new Set(),
     ranges = [];
   while (
     end >= Math.max(0, bytes.length - 65557) &&
@@ -112,20 +113,35 @@ export async function unpack(blob) {
     if (limit > w(end + 16) || ranges.some(([a, b]) => offset < b && limit > a))
       throw Error('Overlapping ZIP entries.');
     ranges.push([offset, limit]);
-    if (name.endsWith('/')) {
-      validateZipPath(name.slice(0, -1));
-      if (size || w(offset) !== 0x04034b50) throw Error('Invalid directory.');
-      continue;
+    const directory = name.endsWith('/');
+    const path = directory ? name.slice(0, -1) : name;
+    validateZipPath(path);
+    const alias = path.normalize('NFC').toLowerCase();
+    const components = alias.split('/');
+    for (let part = 1; part < components.length; part++) {
+      const ancestor = components.slice(0, part).join('/');
+      if (seen.has(ancestor)) throw Error('ZIP file conflicts with directory.');
+      directories.add(ancestor);
     }
-    validateZipPath(name);
-    const alias = name.normalize('NFC').toLowerCase();
     if (
       seen.has(alias) ||
+      (!directory && directories.has(alias)) ||
       w(offset) !== 0x04034b50 ||
       u(offset + 8) !== method ||
       zipDecoder.decode(bytes.slice(offset + 30, offset + 30 + u(offset + 26))) !== name
     )
       throw Error('Duplicate or inconsistent ZIP entry.');
+    if (directory) {
+      if (
+        size ||
+        expected ||
+        (compressed &&
+          !(method === 8 && compressed === 2 && bytes[limit - 2] === 3 && bytes[limit - 1] === 0))
+      )
+        throw Error('Invalid directory.');
+      directories.add(alias);
+      continue;
+    }
     seen.add(alias);
     const start = offset + 30 + u(offset + 26) + u(offset + 28);
     total += size;
@@ -169,14 +185,17 @@ export async function analyseZip(files) {
   for (const f of files) {
     paths.push([f.name, await digest(f.data)]);
     if (
-      /(^|\/)(\.env.*|\.npmrc|\.git|id_rsa|credentials.*)|\.(pem|key|p12)$/i.test(f.name) ||
+      /(^|\/)(\.env.*|\.npmrc|\.git(?:\/|$)|id_rsa|credentials.*)|\.(pem|key|p12)$/i.test(f.name) ||
+      sensitive(f.name) ||
+      /(^|\/)\.ssh\/|\.(?:rc4|map|ndjson|log|sqlite|bak|pfx|kdbx|zip)$/i.test(f.name) ||
       sensitive(new TextDecoder().decode(f.data))
     )
       risks.push(f.name);
     if (
-      !/^[a-z0-9_-][a-z0-9_. /-]*\.(html?|css|js|mjs|json|webmanifest|txt|xml|png|jpe?g|ico|svg|webp|gif|woff2?|ttf|mp[34]|webm|wasm|ogg|avif)$/i.test(
-        f.name,
-      ) ||
+      (f.name !== 'LICENSE' &&
+        !/^[a-z0-9_-][a-z0-9_. /-]*\.(html?|css|js|mjs|json|webmanifest|txt|xml|png|jpe?g|ico|svg|webp|gif|woff2?|ttf|mp[34]|webm|wasm|ogg|avif)$/i.test(
+          f.name,
+        )) ||
       /(^|\/)(api|functions|node_modules|netlify|\.[^/]+)(\/|$)|(^|\/)(package(-lock)?|vercel)\.json$/i.test(
         f.name,
       )

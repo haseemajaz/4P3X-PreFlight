@@ -44,7 +44,8 @@ function resolveLocalReference(path, ref) {
       parts.pop();
     } else if (k && k !== '.') parts.push(k);
   }
-  return parts.join('/') + (ref.endsWith('/') ? '/index.html' : '');
+  if (ref.split(/[?#]/)[0].endsWith('/')) parts.push('index.html');
+  return parts.join('/');
 }
 export async function inspectProject(files) {
   const report = await analyseZip(files),
@@ -90,6 +91,7 @@ export async function inspectProject(files) {
     const re =
       /(?:\b(?:src|href)\s*=\s*|\b(?:import|from|require|register)\s*\(?\s*|url\(\s*)["']([^"'\n]{1,350})["']/gi;
     for (const m of text.matchAll(re)) {
+      if (!/\.html?$/i.test(path) && /^(src|href)/i.test(m[0])) continue;
       const ref = m[1];
       if (/^(?:[a-z]+:|\/\/|#|\?)/i.test(ref)) {
         external++;
