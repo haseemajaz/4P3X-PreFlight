@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#10151b" />
-    <title>RepoCleaner • 4.1.0</title>
+    <title>RepoCleaner • 4.2.0 Community Edition</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
@@ -12,7 +12,7 @@
   </head>
   <body>
     <header>
-      <b>RepoCleaner <small>4.1.0</small></b
+      <b>RepoCleaner <small>4.2.0</small></b
       ><button id="install" hidden>Install app</button><button id="vbutton">Vault</button
       ><span id="mode">Simulation</span>
     </header>
@@ -34,7 +34,7 @@
       </div>
       <div id="notice" role="status"></div>
       <section id="cliHero">
-        <small>REPOCLEANER CLI · NODE 24</small>
+        <small>COMMUNITY EDITION · CLI · NODE 24</small>
         <pre>node repocleaner.mjs candidate.zip --text</pre>
         <div class="line">
           <button id="tryChecker">Try two sample ZIPs</button
@@ -46,6 +46,29 @@
           >
         </div>
       </section>
+      <nav id="communityLinks" aria-label="Community links">
+        <a
+          href="https://kyzelkreates.github.io/RepoCleaner-v4/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Demo</a
+        ><a
+          href="https://github.com/kyzelkreates/RepoCleaner-v4/releases/tag/v4.2.0"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Get tools</a
+        ><a
+          href="https://github.com/kyzelkreates/RepoCleaner-v4/discussions"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Discuss</a
+        ><a
+          href="https://github.com/kyzelkreates/RepoCleaner-v4/issues/new/choose"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Feedback</a
+        >
+      </nav>
       <div id="launch4">
         <div class="line"><small>DEVELOPER COMMAND CENTRE</small><span id="day4"></span></div>
         <h2 id="today4">Daily briefing</h2>
@@ -169,6 +192,15 @@
                 <label>Compare a changed file locally<select id="changePath"></select></label>
                 <button id="showChange">Show first difference</button>
                 <pre id="snippet"></pre>
+              </details>
+              <details>
+                <summary>Share a diagnostic</summary>
+                <p>
+                  Review the candidate results below. Paths, code, hashes and exact sizes are
+                  omitted. The report stays here until you save and share it yourself.
+                </p>
+                <pre id="diagnostic"></pre>
+                <button id="saveDiagnostic">Save Markdown report</button>
               </details>
               <button id="issueReport">Download counts only</button>
               <p>

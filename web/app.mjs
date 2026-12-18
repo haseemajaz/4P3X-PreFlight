@@ -1,6 +1,7 @@
 // RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
 import {
   assessRelease,
+  formatDiagnostic,
   reviewCopy,
   compareReleases,
   firstChange,
@@ -2218,6 +2219,8 @@ function renderChecker() {
   const freeze = paired && $('freezeCheck').checked;
   const growth = paired && $('growthCheck').value !== '' ? $('growthCheck').valueAsNumber : null;
   $('copyCommand').disabled = true;
+  $('saveDiagnostic').disabled = true;
+  showText('diagnostic', '');
   showText('cliCommand', '');
   if (
     !Number.isInteger(budget) ||
@@ -2236,6 +2239,8 @@ function renderChecker() {
     freeze,
     growth,
   });
+  showText('diagnostic', formatDiagnostic(result));
+  $('saveDiagnostic').disabled = false;
   // Never interpolate filenames or imported strings into a shell command.
   const args = [
     'node repocleaner.mjs candidate.zip',
@@ -2348,8 +2353,20 @@ $('showChange').onclick = () => {
   if (workingCopies.length === 2)
     showText('snippet', firstChange(...workingCopies, $('changePath').value));
 };
+bindToolAction('saveDiagnostic', () => {
+  renderChecker();
+  requireCondition(
+    workingCopies.length && !$('saveDiagnostic').disabled,
+    'Review a candidate with valid limits first.',
+  );
+  downloadText('diagnostic.md', $('diagnostic').textContent);
+});
 bindToolAction('issueReport', () => {
-  const summary = releaseSummary(selectedArchive(), $('budget').valueAsNumber, releaseComparison());
+  const summary = releaseSummary(
+    workingCopies.at(-1),
+    $('budget').valueAsNumber,
+    releaseComparison(),
+  );
   downloadFile('review-counts.json', jsonBlob(summary));
 });
 

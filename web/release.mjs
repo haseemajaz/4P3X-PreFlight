@@ -165,7 +165,7 @@ export function releaseSummary(copy, budgetKB, comparison) {
   if (!Number.isInteger(budgetKB) || budgetKB < 1 || budgetKB > 12000)
     throw Error('Choose a budget of 1–12,000 KB.');
   return {
-    format: 'RepoCleaner 4.1',
+    format: 'RepoCleaner 4.2',
     files: copy.files.length,
     expandedBytes: copy.bytes,
     budgetKB,
@@ -210,7 +210,7 @@ export function assessRelease(current, previous, options) {
     findings.push('dependency change or unreadable declarations');
   return {
     ...report,
-    version: '4.1.0',
+    version: '4.2.0',
     verdict: findings.length ? 'REVIEW' : 'PASS',
     findings,
     policy: {
@@ -221,4 +221,30 @@ export function assessRelease(current, previous, options) {
       baselineUnwrapped: previous?.unwrapped ?? false,
     },
   };
+}
+
+// The allowlist below intentionally excludes paths, hashes, exact byte totals and user text.
+export function formatDiagnostic(report) {
+  const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? String(n) : 'unknown');
+  return [
+    '## RepoCleaner 4.2.0 · Local review',
+    'Result: ' + (report.verdict === 'PASS' ? 'PASS' : 'REVIEW'),
+    'Profile: ' + (report.policy.strict ? 'Strict PWA' : 'Standard'),
+    'Files: ' + count(report.files),
+    'Privacy flags: ' + count(report.privacyFlags),
+    'Manifest hints: ' + count(report.manifestHints),
+    'Repair hints: ' + count(report.repairHints),
+    'Over size budget: ' + (report.overBudget ? 'yes' : 'no'),
+    'Package metadata invalid: ' + (report.invalidPackage ? 'yes' : 'no'),
+    'Static filter: ' + (report.staticFilter === 'passed' ? 'passed' : 'blocked'),
+    ...(report.change
+      ? [
+          'Changed files: ' + count(report.change.modified),
+          'Dependency differences: ' + count(report.change.dependencies),
+          'Growth exceeded: ' + (report.findings.includes('growth over budget') ? 'yes' : 'no'),
+        ]
+      : []),
+    '',
+    'Review before posting. Counts can identify unusual builds. No project files are attached.',
+  ].join('\n');
 }

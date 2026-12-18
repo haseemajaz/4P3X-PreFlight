@@ -626,3 +626,19 @@ body {
   background: #93eec3;
   color: #0d231f;
 }
+
+#communityLinks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+#communityLinks a {
+  color: #a4efd7;
+  padding: 11px 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+#diagnostic {
+  white-space: pre-wrap;
+}
