@@ -1,0 +1,36 @@
+name: RepoCleaner ZIP review
+description: Check a local release ZIP against size, privacy and optional strict PWA rules
+author: Kyzel Kreates
+branding:
+  icon: package
+  color: green
+inputs:
+  candidate:
+    description: Candidate ZIP relative to the workspace
+    required: true
+  baseline:
+    description: Optional baseline ZIP relative to the workspace
+    default: ''
+  budget:
+    description: Maximum expanded decimal KB
+    default: '5000'
+  growth:
+    description: Optional maximum increase in decimal KB over baseline
+    default: ''
+  strict:
+    description: Require static PWA checks
+    default: 'false'
+  freeze:
+    description: Flag changes to dependency declarations
+    default: 'false'
+  unwrap:
+    description: Inspect one outer project directory
+    default: 'false'
+outputs:
+  verdict:
+    description: PASS, REVIEW or ERROR
+  report:
+    description: Compact JSON without file names or contents
+runs:
+  using: node24
+  main: action.cjs

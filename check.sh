@@ -1,6 +1,7 @@
 # RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
 set -eu
 python bundle.py
+python community.py
 npm test
 RC_ACCOUNTS='[{"provider":"GitHub","label":"mock","token":"synthetic","actions":["Archive"],"allowIds":["1"]}]' node --import ./tests/mock.mjs server.mjs &
 pid=$!
@@ -13,3 +14,4 @@ python tests/direct.py
 python tests/studio.py
 STUDIO_WEB=1 python tests/studio.py
 python tests/v4.py
+python tests/demo.py

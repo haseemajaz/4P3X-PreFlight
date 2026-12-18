@@ -675,7 +675,7 @@ function releaseSummary(copy, budgetKB, comparison) {
   if (!Number.isInteger(budgetKB) || budgetKB < 1 || budgetKB > 12000)
     throw Error('Choose a budget of 1–12,000 KB.');
   return {
-    format: 'RepoCleaner 4.1',
+    format: 'RepoCleaner 4.2',
     files: copy.files.length,
     expandedBytes: copy.bytes,
     budgetKB,
@@ -720,7 +720,7 @@ function assessRelease(current, previous, options) {
     findings.push('dependency change or unreadable declarations');
   return {
     ...report,
-    version: '4.1.0',
+    version: '4.2.0',
     verdict: findings.length ? 'REVIEW' : 'PASS',
     findings,
     policy: {
@@ -733,6 +733,32 @@ function assessRelease(current, previous, options) {
   };
 }
 
+// The allowlist below intentionally excludes paths, hashes, exact byte totals and user text.
+function formatDiagnostic(report) {
+  const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? String(n) : 'unknown');
+  return [
+    '## RepoCleaner 4.2.0 · Local review',
+    'Result: ' + (report.verdict === 'PASS' ? 'PASS' : 'REVIEW'),
+    'Profile: ' + (report.policy.strict ? 'Strict PWA' : 'Standard'),
+    'Files: ' + count(report.files),
+    'Privacy flags: ' + count(report.privacyFlags),
+    'Manifest hints: ' + count(report.manifestHints),
+    'Repair hints: ' + count(report.repairHints),
+    'Over size budget: ' + (report.overBudget ? 'yes' : 'no'),
+    'Package metadata invalid: ' + (report.invalidPackage ? 'yes' : 'no'),
+    'Static filter: ' + (report.staticFilter === 'passed' ? 'passed' : 'blocked'),
+    ...(report.change
+      ? [
+          'Changed files: ' + count(report.change.modified),
+          'Dependency differences: ' + count(report.change.dependencies),
+          'Growth exceeded: ' + (report.findings.includes('growth over budget') ? 'yes' : 'no'),
+        ]
+      : []),
+    '',
+    'Review before posting. Counts can identify unusual builds. No project files are attached.',
+  ].join('\n');
+}
+
 // RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
@@ -740,7 +766,7 @@ import { parseArgs } from 'node:util';
 
 
 
-const version = '4.1.0';
+const version = '4.2.0';
 const usage = 'node repocleaner.mjs candidate.zip [baseline.zip] [options]';
 const help =
   'RepoCleaner ' +
@@ -749,6 +775,7 @@ const help =
   usage +
   '\n' +
   [
+    '  --markdown             Shareable diagnostic with reduced metadata',
     '  --text                 Human-readable summary (default JSON)',
     '  --budget-kb N          Expanded KB, 1–12000 (default RC_BUDGET_KB or 5000)',
     '  --max-growth-kb N      Limit growth over baseline, 0–12000 KB',
@@ -760,7 +787,7 @@ const help =
     '',
     'Exit 0 = selected checks passed, 1 = findings, 2 = input or usage error.',
     'No extraction, network access or execution of project code.',
-    'Example: node repocleaner.mjs RepoCleaner-v4.1.0-PWA.zip --strict --text',
+    'Example: node repocleaner.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text',
   ].join('\n');
 
 function integer(value, min) {
@@ -830,6 +857,7 @@ async function main() {
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
       text: { type: 'boolean' },
+      markdown: { type: 'boolean' },
       unwrap: { type: 'boolean' },
       strict: { type: 'boolean' },
       'freeze-deps': { type: 'boolean' },
@@ -844,6 +872,7 @@ async function main() {
     console.log(values.help ? help : version);
     return;
   }
+  if (values.text && values.markdown) throw Error();
   if (positionals.length < 1 || positionals.length > 2) throw Error();
   const [candidate, baseline] = positionals;
   const budget = integer(values['budget-kb'] ?? process.env.RC_BUDGET_KB ?? '5000', 1);
@@ -857,7 +886,13 @@ async function main() {
     strict: values.strict,
     freeze: values['freeze-deps'],
   });
-  console.log(values.text ? printText(output) : JSON.stringify(output, null, 2));
+  console.log(
+    values.markdown
+      ? formatDiagnostic(output)
+      : values.text
+        ? printText(output)
+        : JSON.stringify(output, null, 2),
+  );
   process.exitCode = output.findings.length ? 1 : 0;
 }
 main().catch(() => {

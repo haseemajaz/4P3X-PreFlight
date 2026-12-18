@@ -1,10 +1,12 @@
-# RepoCleaner v4.1.0 · Verification notes
+# RepoCleaner v4.2.0 · Verification notes
 
 18 December 2026 · 4P3X AI™ · Kyzel Kreates™
 
 ## Result
 
-99 Node tests passed. Ten Chromium runs passed across the standalone file, extracted PWA, local server and synthetic provider scenarios. The direct-mode pair was also rerun with an explicit missing-admin test. Black and Prettier passed. Rebuilding twice produced matching SHA-256 values for the single-file CLI, offline HTML and PWA ZIP.
+113 Node tests passed. Chromium checks passed for the browser, vault, direct actions, studio, release review and isolated demo. The demo ran at widths of 360 and 1280 pixels.
+
+The CLI, Action entry point and extension checker agreed on all four sample verdicts. Tests covered symlinks, path traversal, invalid options, remote editor locations, Markdown field filtering and incompatible output switches. The Action ran locally. The VSIX was packaged without a desktop editor session. Neither a hosted runner nor a Marketplace listing was tested.
 
 ## Adversarial review
 
@@ -21,10 +23,10 @@
 Follow CONTRIBUTING.md for Node 24, Python and Playwright setup. Run bash check.sh from the source directory with port 4173 available. Then run the standalone CLI against the newly built PWA in the parent directory.
 
 ```sh
-node repocleaner.mjs ../RepoCleaner-v4.1.0-PWA.zip --strict --text
+node repocleaner.mjs ../RepoCleaner-v4.2.0-PWA.zip --strict --text
 ```
 
-The packaged PWA passed with 16 files, 294,973 expanded bytes and zero privacy, manifest or repair flags. Check SHA256SUMS for download integrity.
+The packaged PWA passed the strict CLI check. See SHA256SUMS for release downloads.
 
 ## Boundaries
 

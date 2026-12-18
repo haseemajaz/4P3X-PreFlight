@@ -1,3 +1,10 @@
+# 4.2.0 — Community Edition
+
+- Added a standalone demo with three broken samples and a repaired ZIP.
+- Packaged the CLI for npm, a reusable GitHub Action and a desktop VS Code extension.
+- Added limited Markdown diagnostics and corrected the counts report for the candidate in a two-build review.
+- Added issue forms in Markdown, starter tasks, a roadmap and a Discussions link.
+
 # 4.1.0 — Standalone release checker
 
 - Download one Node CLI with readable and JSON output, help, strict checks, growth budgets and dependency rules.

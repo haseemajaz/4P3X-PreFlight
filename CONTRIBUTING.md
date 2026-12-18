@@ -36,3 +36,7 @@ black --check bundle.py tests
 ```
 
 Release review rules are in web/release.mjs. The CLI in review.mjs calls the same rules. Add cases to tests/release.test.mjs and check both browser modes with tests/v4.py through check.sh. Include review.mjs in your Prettier checks.
+
+## Community builds
+
+See [the roadmap](ROADMAP.md) for starter tasks. Use synthetic examples. To build the npm archive and VSIX, put vsce 4.1.1 on PATH and run `sh package-community.sh`. Edit the demo templates and engine sources, then regenerate with `python bundle.py` and `python community.py`. Only the four synthetic ZIPs and the static demo belong in docs.

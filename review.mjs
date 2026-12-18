@@ -4,9 +4,9 @@ import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { unpack } from './web/archive.mjs';
-import { reviewCopy, assessRelease } from './web/release.mjs';
+import { reviewCopy, assessRelease, formatDiagnostic } from './web/release.mjs';
 
-const version = '4.1.0';
+const version = '4.2.0';
 const usage = 'node review.mjs candidate.zip [baseline.zip] [options]';
 const help =
   'RepoCleaner ' +
@@ -15,6 +15,7 @@ const help =
   usage +
   '\n' +
   [
+    '  --markdown             Shareable diagnostic with reduced metadata',
     '  --text                 Human-readable summary (default JSON)',
     '  --budget-kb N          Expanded KB, 1–12000 (default RC_BUDGET_KB or 5000)',
     '  --max-growth-kb N      Limit growth over baseline, 0–12000 KB',
@@ -26,7 +27,7 @@ const help =
     '',
     'Exit 0 = selected checks passed, 1 = findings, 2 = input or usage error.',
     'No extraction, network access or execution of project code.',
-    'Example: node review.mjs RepoCleaner-v4.1.0-PWA.zip --strict --text',
+    'Example: node review.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text',
   ].join('\n');
 
 function integer(value, min) {
@@ -96,6 +97,7 @@ async function main() {
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
       text: { type: 'boolean' },
+      markdown: { type: 'boolean' },
       unwrap: { type: 'boolean' },
       strict: { type: 'boolean' },
       'freeze-deps': { type: 'boolean' },
@@ -110,6 +112,7 @@ async function main() {
     console.log(values.help ? help : version);
     return;
   }
+  if (values.text && values.markdown) throw Error();
   if (positionals.length < 1 || positionals.length > 2) throw Error();
   const [candidate, baseline] = positionals;
   const budget = integer(values['budget-kb'] ?? process.env.RC_BUDGET_KB ?? '5000', 1);
@@ -123,7 +126,13 @@ async function main() {
     strict: values.strict,
     freeze: values['freeze-deps'],
   });
-  console.log(values.text ? printText(output) : JSON.stringify(output, null, 2));
+  console.log(
+    values.markdown
+      ? formatDiagnostic(output)
+      : values.text
+        ? printText(output)
+        : JSON.stringify(output, null, 2),
+  );
   process.exitCode = output.findings.length ? 1 : 0;
 }
 main().catch(() => {

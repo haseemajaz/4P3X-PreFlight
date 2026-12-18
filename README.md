@@ -1,18 +1,51 @@
-# RepoCleaner CLI · v4.1.0
+# RepoCleaner CLI · v4.2.0 Community Edition
 
 **Check a release ZIP before you ship it.** Run one file with Node.js 24. No installation, provider account, network request or extraction required. Free and MIT-licensed.
 
 [Download the standalone CLI](https://raw.githubusercontent.com/kyzelkreates/RepoCleaner-v4/main/repocleaner.mjs) · [Inspect its source](./review.mjs) · [Test report](./VERIFICATION.md) · [Contribute](./CONTRIBUTING.md)
 
+[Try the free demo](https://kyzelkreates.github.io/RepoCleaner-v4/) · [Downloads](https://github.com/kyzelkreates/RepoCleaner-v4/releases/tag/v4.2.0) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/kyzelkreates/RepoCleaner-v4/discussions)
+
+## Try a broken project
+
+The demo runs four synthetic ZIPs in your browser. Choose a missing script, a private log or a missing manifest icon. Compare with the repaired project. Download any [sample](./docs/) for the CLI. The demo has no provider login or file upload.
+
 ## First check
 
-Save **repocleaner.mjs** next to a ZIP. To try a known example, download the [RepoCleaner PWA ZIP](./RepoCleaner-v4.1.0-PWA.zip) using GitHub's download button.
+Save **repocleaner.mjs** next to a ZIP. To try a known example, download the [RepoCleaner PWA ZIP](./RepoCleaner-v4.2.0-PWA.zip) using GitHub's download button.
 
 ```sh
-node repocleaner.mjs RepoCleaner-v4.1.0-PWA.zip --strict --text
+node repocleaner.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text
 ```
 
 Expect **PASS** on the included ZIP. For your own archive, replace the filename. Remove `--text` to get machine-readable JSON. The output omits file names, contents, dependency names, hashes and local paths. Aggregate sizes can still identify a build.
+
+## Share a diagnostic
+
+Run `node repocleaner.mjs candidate.zip --strict --markdown > review.md` or preview the Markdown report in the app. Review counts and sizes before posting. Use [issue templates](https://github.com/kyzelkreates/RepoCleaner-v4/issues/new/choose) for reproducible bugs, requests and voluntary use reports. Never post credentials or real project files. See [security reporting](SECURITY.md) for sensitive findings.
+
+## Use the same checker elsewhere
+
+**npm** · Install the GitHub release tarball with Node 24. Verify downloads against [SHA256SUMS](SHA256SUMS). No registry account is needed.
+
+```sh
+npm install --global --ignore-scripts https://github.com/kyzelkreates/RepoCleaner-v4/releases/download/v4.2.0/kyzelkreates-repocleaner-4.2.0.tgz
+repocleaner candidate.zip --strict --text
+```
+
+**VS Code** · Download the [desktop extension](https://github.com/kyzelkreates/RepoCleaner-v4/releases/download/v4.2.0/RepoCleaner-v4.2.0.vsix) and follow the [VSIX guide](VSCODE.md).
+
+**GitHub Actions** · Add this step after your build creates a ZIP inside the workspace. Use minimal job permissions, avoid secrets and pin the reviewed release to its full commit SHA for production.
+
+```yaml
+- name: Check the release
+  uses: kyzelkreates/RepoCleaner-v4@v4.2.0
+  with:
+    candidate: dist/site.zip
+    strict: 'true'
+```
+
+A review or input error fails the step. See [action.yml](action.yml) for baseline, growth, freeze, unwrap and budget inputs. Review the verdict and report outputs before sharing. Your runner provider's usage limits apply.
 
 ## Compare two builds
 
@@ -25,6 +58,7 @@ node repocleaner.mjs candidate.zip baseline.zip --budget-kb 2500 --max-growth-kb
 | Option | Behaviour |
 | --- | --- |
 | --help or --version | Print usage or version separately. |
+| --markdown | Print a short diagnostic for sharing. Use instead of --text. |
 | --text | Human-readable output. JSON is the default. |
 | --budget-kb N | Limit expanded file contents to 1–12,000 decimal KB. Defaults to RC_BUDGET_KB or 5,000. |
 | --max-growth-kb N | Allow 0–12,000 KB of growth. Requires a baseline. |
@@ -46,7 +80,7 @@ Let the job propagate the exit status. **0** means the selected checks passed. *
 
 ## Prefer a browser?
 
-[Offline HTML](./RepoCleaner-v4.1.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.1.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md)
+[Offline HTML](./RepoCleaner-v4.2.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.2.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md)
 
 Open **Try two sample ZIPs**. The browser takes the baseline first, then the candidate, and builds a command with placeholder filenames in CLI order. It uses the same review rules as the standalone checker. Only the browser app offers optional provider connections.
 
@@ -126,7 +160,7 @@ Use unique labels and narrowly scoped bearer tokens. Vercel scope is an optional
 Writes are disabled unless both actions and allowIds arrays are set per account. Use string IDs. For a disposable test repository only, an example addition is "actions":["Archive"],"allowIds":["123"]. Restart to change permissions. Review web/policy.mjs for exact actions. Never expose the companion via a proxy or tunnel. Local processes can impersonate browser requests. There is no multi-user authentication. Stop with Ctrl+C. Keep audit.ndjson, exports and credentials private.
 
 
-## Release review in 4.1
+## Release review
 
 Open **Rescue & compare** and choose a baseline ZIP followed by a candidate ZIP. Verify their displayed order in the analysis summary. Select the candidate in Working copy. The size, manifest, privacy and duplicate checks follow the selected archive. The change section always compares the first archive with the second. Use the sample pair for an offline walkthrough.
 

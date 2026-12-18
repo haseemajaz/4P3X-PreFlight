@@ -1,0 +1,22 @@
+{
+  "name": "repocleaner-community",
+  "displayName": "RepoCleaner Community",
+  "description": "Review a local release ZIP without running its contents or contacting a provider.",
+  "publisher": "kyzelkreates",
+  "version": "4.2.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.101.0" },
+  "categories": ["Other"],
+  "main": "./extension.cjs",
+  "repository": { "type": "git", "url": "https://github.com/kyzelkreates/RepoCleaner-v4.git" },
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "repocleaner.review", "title": "RepoCleaner: Review ZIP" },
+      { "command": "repocleaner.strict", "title": "RepoCleaner: Check Static PWA ZIP" }
+    ]
+  }
+}
