@@ -1,6 +1,6 @@
 ---
 name: "Share a use case"
-about: "Tell us how you used RepoCleaner"
+about: "Tell us how you used 4P3X PreFlight™"
 title: ""
 labels: ""
 assignees: ""
