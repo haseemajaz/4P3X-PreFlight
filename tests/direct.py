@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os, zipfile, tempfile, threading, functools, json, urllib.parse, pathlib
 
 with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
-    zipfile.ZipFile("../RepoCleaner-v4.0.0-PWA.zip").extractall(folder)
+    zipfile.ZipFile("../RepoCleaner-v4.1.0-PWA.zip").extractall(folder)
 
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -48,8 +48,14 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
                     ]
                 elif u.path == "/user/repos":
                     data = [
-                        dict(id=2, full_name="demo/public", private=False),
+                        dict(
+                            id=2,
+                            full_name="demo/public",
+                            private=False,
+                            permissions={"admin": True},
+                        ),
                         dict(id=3, full_name="demo/private", private=True),
+                        dict(id=4, full_name="demo/unknown", private=False),
                     ]
                 else:
                     errors.append(u.path)
@@ -71,7 +77,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
 
         ctx.route("**/*", route)
         page.goto(
-            pathlib.Path("../RepoCleaner-v4.0.0-Offline.html").resolve().as_uri()
+            pathlib.Path("../RepoCleaner-v4.1.0-Offline.html").resolve().as_uri()
             if file
             else "http://127.0.0.1:" + str(http.server_port)
         )
@@ -120,7 +126,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         assert writes == []
         plan(0, "Deploy")
         if not file:
-            page.screenshot(path="../RepoCleaner-v4.0.0-Review.png")
+            page.screenshot(path="../RepoCleaner-v4.1.0-Review.png")
         go()
         expect(l("notice")).to_contain_text("Unconfirmed")
         click("refresh")
@@ -137,6 +143,9 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         add("GitHub")
         plan(1, "Delete")
         expect(l("notice")).to_contain_text("Private")
+        click("none")
+        plan(2, "Delete")
+        expect(l("notice")).to_contain_text("admin permission unconfirmed")
         click("none")
         plan(0, "Delete")
         expect(l("notice")).to_contain_text("source ZIP")
