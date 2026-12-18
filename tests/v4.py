@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         page.goto(
             "http://127.0.0.1:4173/"
             if web
-            else pathlib.Path("../RepoCleaner-v4.1.0-Offline.html").resolve().as_uri()
+            else pathlib.Path("../RepoCleaner-v4.2.0-Offline.html").resolve().as_uri()
         )
         L = lambda x: page.locator("#" + x)
         click = lambda x: L(x).click()
@@ -56,6 +56,13 @@ with sync_playwright() as pw:
         fill("budget", "0")
         expect(L("releaseBadge")).to_contain_text("Check limit")
         fill("budget", "5000")
+        L("diagnostic").locator("xpath=ancestor::details[1]").locator("summary").click()
+        diagnostic = download("saveDiagnostic").read_text()
+        assert (
+            "REVIEW" in diagnostic
+            and "Harbour" not in diagnostic
+            and "index.html" not in diagnostic
+        )
         report = download("issueReport").read_text()
         assert "Harbour" not in report and "index.html" not in report
         assert json.loads(report)["change"]["added"] == 1

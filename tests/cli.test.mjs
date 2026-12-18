@@ -27,7 +27,7 @@ function run(...args) {
 }
 test('standalone CLI in an empty project has help and version', () => {
   assert.match(run('--help').stdout, /--freeze-deps/);
-  assert.equal(run('-v').stdout.trim(), '4.1.0');
+  assert.equal(run('-v').stdout.trim(), '4.2.0');
 });
 for (const args of [
   ['--strict', '--strict', 'base.zip'],
