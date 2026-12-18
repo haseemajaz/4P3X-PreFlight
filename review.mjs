@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { unpack } from './web/archive.mjs';
 import { reviewCopy, assessRelease, formatDiagnostic } from './web/release.mjs';
 
-const version = '4.2.0';
+const version = '4.3.0';
 const usage = 'node review.mjs candidate.zip [baseline.zip] [options]';
 const help =
-  'RepoCleaner ' +
+  '4P3X PreFlight™ ' +
   version +
   ' · offline ZIP review\n\n' +
   usage +
@@ -27,7 +27,7 @@ const help =
     '',
     'Exit 0 = selected checks passed, 1 = findings, 2 = input or usage error.',
     'No extraction, network access or execution of project code.',
-    'Example: node review.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text',
+    'Example: node review.mjs 4P3X-PreFlight-v4.3.0-PWA.zip --strict --text',
   ].join('\n');
 
 function integer(value, min) {
@@ -58,7 +58,7 @@ async function readArchive(path, unwrap) {
 function printText(summary) {
   const x = summary;
   const lines = [
-    'RepoCleaner ' + version + ' · ' + x.verdict,
+    '4P3X PreFlight™ ' + version + ' · ' + x.verdict,
     x.files + ' files · ' + x.expandedBytes + ' bytes expanded · ' + x.budgetKB + ' KB limit',
     x.duplicateBytes + ' repeated bytes · ' + x.privacyFlags + ' privacy flags',
     'Static filter ' +

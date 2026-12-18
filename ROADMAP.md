@@ -1,6 +1,6 @@
 # Community roadmap
 
-RepoCleaner is free under MIT. The CLI remains the reference checker. A proposed change belongs here until it has a maintainer, tests and a release.
+4P3X PreFlight™ is free under MIT. The CLI remains the reference checker. A proposed change belongs here until it has a maintainer, tests and a release.
 
 | Priority | What would help | How we will check it |
 | --- | --- | --- |
@@ -9,4 +9,4 @@ RepoCleaner is free under MIT. The CLI remains the reference checker. A proposed
 | Explore | Easier CI annotations | The check can explain each rule without revealing a file name or source line. |
 | Explore | Additional editor support | The editor and CLI agree on all four public samples. |
 
-[Find a first issue](https://github.com/kyzelkreates/RepoCleaner-v4/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [discuss a use case](https://github.com/kyzelkreates/RepoCleaner-v4/discussions). See [contributing](CONTRIBUTING.md) before sharing examples. No paid tier, tracking pixel or account requirement for local checks.
+[Find a first issue](https://github.com/kyzelkreates/4P3X-PreFlight/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [discuss a use case](https://github.com/kyzelkreates/4P3X-PreFlight/discussions). See [contributing](CONTRIBUTING.md) before sharing examples. No paid tier, tracking pixel or account requirement for local checks.

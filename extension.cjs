@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 const fs = require('node:fs/promises');
 const { constants } = require('node:fs');
 const { reviewCopy, unpack, assessRelease, formatDiagnostic } = require('./engine.cjs');
@@ -31,11 +31,11 @@ async function inspectZip(uri, strict) {
 }
 function activate(context) {
   const vscode = require('vscode');
-  const output = vscode.window.createOutputChannel('RepoCleaner');
+  const output = vscode.window.createOutputChannel('4P3X PreFlight™');
   context.subscriptions.push(output);
   for (const [command, strict] of [
-    ['repocleaner.review', false],
-    ['repocleaner.strict', true],
+    ['4p3x-preflight.review', false],
+    ['4p3x-preflight.strict', true],
   ]) {
     context.subscriptions.push(
       vscode.commands.registerCommand(command, async () => {

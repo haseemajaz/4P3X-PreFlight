@@ -20,7 +20,7 @@ Explain the change, add tests and list the checks you ran. Include offline and n
 
 ## Source layout and formatting
 
-Use the source in web/ for changes. The top-level HTML, ZIP and repocleaner.mjs are generated downloads. Edit review.mjs and web modules, then run python bundle.py before testing. Rebuild both with python bundle.py and copy the newly generated files from the parent directory when preparing a release. Bump the service worker cache name when changing cached assets.
+Use the source in web/ for changes. The top-level HTML, ZIP and 4p3x-preflight.mjs are generated downloads. Edit review.mjs and web modules, then run python bundle.py before testing. Rebuild both with python bundle.py and copy the newly generated files from the parent directory when preparing a release. Bump the service worker cache name when changing cached assets.
 
 - app.mjs coordinates inventory, the credential vault, approval flows and workbench views.
 - policy.mjs contains provider capabilities and Guardian checks.

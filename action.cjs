@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // The action accepts workspace-relative ZIPs. No shell, network or repository writes.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -37,7 +37,7 @@ function numberOption(value) {
   return value;
 }
 function run() {
-  const args = [path.join(__dirname, 'repocleaner.mjs'), zip(input('CANDIDATE'))];
+  const args = [path.join(__dirname, '4p3x-preflight.mjs'), zip(input('CANDIDATE'))];
   if (input('BASELINE')) args.push(zip(input('BASELINE')));
   args.push('--budget-kb', numberOption(input('BUDGET', '5000')));
   if (input('GROWTH')) args.push('--max-growth-kb', numberOption(input('GROWTH')));

@@ -1,10 +1,16 @@
-# RepoCleaner CLI · v4.2.0 Community Edition
+# 4P3X PreFlight™ CLI · v4.3.0 Community Edition
 
 **Check a release ZIP before you ship it.** Run one file with Node.js 24. No installation, provider account, network request or extraction required. Free and MIT-licensed.
 
-[Download the standalone CLI](https://raw.githubusercontent.com/kyzelkreates/RepoCleaner-v4/main/repocleaner.mjs) · [Inspect its source](./review.mjs) · [Test report](./VERIFICATION.md) · [Contribute](./CONTRIBUTING.md)
+[Download the standalone CLI](https://raw.githubusercontent.com/kyzelkreates/4P3X-PreFlight/main/4p3x-preflight.mjs) · [Inspect its source](./review.mjs) · [Test report](./VERIFICATION.md) · [Contribute](./CONTRIBUTING.md)
 
-[Try the free demo](https://kyzelkreates.github.io/RepoCleaner-v4/) · [Downloads](https://github.com/kyzelkreates/RepoCleaner-v4/releases/tag/v4.2.0) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/kyzelkreates/RepoCleaner-v4/discussions)
+[Try the free demo](https://kyzelkreates.github.io/4P3X-PreFlight/) · [Downloads](https://github.com/kyzelkreates/4P3X-PreFlight/releases/tag/v4.3.0) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/kyzelkreates/4P3X-PreFlight/discussions)
+
+## Moving from RepoCleaner v4.2
+
+4P3X PreFlight™ is the new name for RepoCleaner. This is the same free project. Update workflow references to `kyzelkreates/4P3X-PreFlight@v4.3.0`, bookmarks to the demo above and CLI scripts to `4p3x-preflight`. The npm package retains the `repocleaner` alias. Remove the previous global package before installing if its alias conflicts. The standalone legacy filename remains in the repository. Use the full command to avoid unrelated preflight tools.
+
+Keep the same app origin and installation path to reuse local data. Before moving to another origin or opening a renamed offline file, export your encrypted vault and workspace from the old app and verify restoration in the new app. Keep the original until verified. The demo never requests keys. For VS Code, uninstall the old extension before installing the new VSIX and update custom command bindings.
 
 ## Try a broken project
 
@@ -12,34 +18,34 @@ The demo runs four synthetic ZIPs in your browser. Choose a missing script, a pr
 
 ## First check
 
-Save **repocleaner.mjs** next to a ZIP. To try a known example, download the [RepoCleaner PWA ZIP](./RepoCleaner-v4.2.0-PWA.zip) using GitHub's download button.
+Save **4p3x-preflight.mjs** next to a ZIP. To try a known example, download the [4P3X PreFlight™ PWA ZIP](./4P3X-PreFlight-v4.3.0-PWA.zip) using GitHub's download button.
 
 ```sh
-node repocleaner.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text
+node 4p3x-preflight.mjs 4P3X-PreFlight-v4.3.0-PWA.zip --strict --text
 ```
 
 Expect **PASS** on the included ZIP. For your own archive, replace the filename. Remove `--text` to get machine-readable JSON. The output omits file names, contents, dependency names, hashes and local paths. Aggregate sizes can still identify a build.
 
 ## Share a diagnostic
 
-Run `node repocleaner.mjs candidate.zip --strict --markdown > review.md` or preview the Markdown report in the app. Review counts and sizes before posting. Use [issue templates](https://github.com/kyzelkreates/RepoCleaner-v4/issues/new/choose) for reproducible bugs, requests and voluntary use reports. Never post credentials or real project files. See [security reporting](SECURITY.md) for sensitive findings.
+Run `node 4p3x-preflight.mjs candidate.zip --strict --markdown > review.md` or preview the Markdown report in the app. Review counts and sizes before posting. Use [issue templates](https://github.com/kyzelkreates/4P3X-PreFlight/issues/new/choose) for reproducible bugs, requests and voluntary use reports. Never post credentials or real project files. See [security reporting](SECURITY.md) for sensitive findings.
 
 ## Use the same checker elsewhere
 
 **npm** · Install the GitHub release tarball with Node 24. Verify downloads against [SHA256SUMS](SHA256SUMS). No registry account is needed.
 
 ```sh
-npm install --global --ignore-scripts https://github.com/kyzelkreates/RepoCleaner-v4/releases/download/v4.2.0/kyzelkreates-repocleaner-4.2.0.tgz
-repocleaner candidate.zip --strict --text
+npm install --global --ignore-scripts https://github.com/kyzelkreates/4P3X-PreFlight/releases/download/v4.3.0/kyzelkreates-4p3x-preflight-4.3.0.tgz
+4p3x-preflight candidate.zip --strict --text
 ```
 
-**VS Code** · Download the [desktop extension](https://github.com/kyzelkreates/RepoCleaner-v4/releases/download/v4.2.0/RepoCleaner-v4.2.0.vsix) and follow the [VSIX guide](VSCODE.md).
+**VS Code** · Download the [desktop extension](https://github.com/kyzelkreates/4P3X-PreFlight/releases/download/v4.3.0/4P3X-PreFlight-v4.3.0.vsix) and follow the [VSIX guide](VSCODE.md).
 
 **GitHub Actions** · Add this step after your build creates a ZIP inside the workspace. Use minimal job permissions, avoid secrets and pin the reviewed release to its full commit SHA for production.
 
 ```yaml
 - name: Check the release
-  uses: kyzelkreates/RepoCleaner-v4@v4.2.0
+  uses: kyzelkreates/4P3X-PreFlight@v4.3.0
   with:
     candidate: dist/site.zip
     strict: 'true'
@@ -52,7 +58,7 @@ A review or input error fails the step. See [action.yml](action.yml) for baselin
 Put the new candidate first and the earlier baseline second. This example flags growth above 50 KB, a total expanded size above 2,500 KB or changes in declared dependencies.
 
 ```sh
-node repocleaner.mjs candidate.zip baseline.zip --budget-kb 2500 --max-growth-kb 50 --freeze-deps --text
+node 4p3x-preflight.mjs candidate.zip baseline.zip --budget-kb 2500 --max-growth-kb 50 --freeze-deps --text
 ```
 
 | Option | Behaviour |
@@ -71,7 +77,7 @@ node repocleaner.mjs candidate.zip baseline.zip --budget-kb 2500 --max-growth-kb
 Run the checker from a trusted version of this project. Use a runner with Node 24. No provider tokens are needed.
 
 ```sh
-node repocleaner.mjs dist/site.zip --strict --budget-kb 3000 > review.json
+node 4p3x-preflight.mjs dist/site.zip --strict --budget-kb 3000 > review.json
 ```
 
 Let the job propagate the exit status. **0** means the selected checks passed. **1** means review is needed. **2** means an invalid input, malformed ZIP or usage error prevented the review. For 0 and 1 read JSON from stdout. Errors go to stderr. Never treat a missing report as a pass.
@@ -80,7 +86,7 @@ Let the job propagate the exit status. **0** means the selected checks passed. *
 
 ## Prefer a browser?
 
-[Offline HTML](./RepoCleaner-v4.2.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.2.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md)
+[Offline HTML](./4P3X-PreFlight-v4.3.0-Offline.html) · [Installable PWA package](./4P3X-PreFlight-v4.3.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md)
 
 Open **Try two sample ZIPs**. The browser takes the baseline first, then the candidate, and builds a command with placeholder filenames in CLI order. It uses the same review rules as the standalone checker. Only the browser app offers optional provider connections.
 
@@ -106,7 +112,7 @@ python bundle.py
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Open http://127.0.0.1:8000 in a browser. Install from the browser menu where supported, reload once online and try offline. For a hosted installation use only the contents of web/ at a dedicated trusted HTTPS origin. Do not expose your working directory or logs. The build generates repocleaner.mjs in the repository root and writes an HTML file and a PWA ZIP in the parent directory. The standalone HTML is for quick trials. Browser storage and cross-origin requests can be restricted on file URLs.
+Open http://127.0.0.1:8000 in a browser. Install from the browser menu where supported, reload once online and try offline. For a hosted installation use only the contents of web/ at a dedicated trusted HTTPS origin. Do not expose your working directory or logs. The build generates 4p3x-preflight.mjs in the repository root and writes an HTML file and a PWA ZIP in the parent directory. The standalone HTML is for quick trials. Browser storage and cross-origin requests can be restricted on file URLs.
 
 ## Capabilities and limits
 

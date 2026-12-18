@@ -1,12 +1,20 @@
-# RepoCleaner v4.2.0 · Verification notes
+# 4P3X PreFlight™ v4.3.0 · Verification notes
 
 18 December 2026 · 4P3X AI™ · Kyzel Kreates™
 
 ## Result
 
-113 Node tests passed. Chromium checks passed for the browser, vault, direct actions, studio, release review and isolated demo. The demo ran at widths of 360 and 1280 pixels.
+116 Node tests passed. Chromium checks passed for the browser, vault, direct actions, studio, release review and isolated demo. The demo ran at widths of 360 and 1280 pixels.
 
 The CLI, Action entry point and extension checker agreed on all four sample verdicts. Tests covered symlinks, path traversal, invalid options, remote editor locations, Markdown field filtering and incompatible output switches. The Action ran locally. The VSIX was packaged without a desktop editor session. Neither a hosted runner nor a Marketplace listing was tested.
+
+## Rebrand checks
+
+The installed npm package passed the strict check of the 16-file PWA using both 4p3x-preflight and repocleaner. The new package leaves the unrelated preflight command alone. The two standalone entry files are byte-identical.
+
+A Chromium upgrade exercise created a synthetic credential in RepoCleaner v4.2.0, locked it, replaced the page at the same origin and reopened the saved profile in v4.3.0. Storage on a different origin or a different local file may require encrypted export and restore. The internal storage key and RC04 file header remain unchanged.
+
+The published portfolio template had an old uppercase label during testing. It was corrected before release. The CLI, package, extension and Action are separate from other products called Preflight. This engineering review provides no trade mark clearance.
 
 ## Adversarial review
 
@@ -23,7 +31,7 @@ The CLI, Action entry point and extension checker agreed on all four sample verd
 Follow CONTRIBUTING.md for Node 24, Python and Playwright setup. Run bash check.sh from the source directory with port 4173 available. Then run the standalone CLI against the newly built PWA in the parent directory.
 
 ```sh
-node repocleaner.mjs ../RepoCleaner-v4.2.0-PWA.zip --strict --text
+node 4p3x-preflight.mjs ../4P3X-PreFlight-v4.3.0-PWA.zip --strict --text
 ```
 
 The packaged PWA passed the strict CLI check. See SHA256SUMS for release downloads.

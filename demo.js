@@ -1,4 +1,4 @@
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Public demo uses built-in fixtures only. There is no vault, provider client or file picker.
 const byId = (id) => document.getElementById(id);
 const labels = ['Missing script', 'Private sidecar', 'Broken manifest', 'Repaired'];
@@ -58,7 +58,7 @@ async function choose(index) {
         return li;
       }),
     );
-    byId('command').textContent = 'node repocleaner.mjs ' + name + ' --strict --text';
+    byId('command').textContent = 'node 4p3x-preflight.mjs ' + name + ' --strict --text';
     byId('download').disabled = byId('report').disabled = false;
   } catch {
     if (seq === request) byId('result').textContent = 'Use an up-to-date browser with Web Crypto.';

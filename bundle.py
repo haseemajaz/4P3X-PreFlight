@@ -1,4 +1,4 @@
-# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+# 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 """Build the offline file and installable PWA from a fixed list of source files."""
 import base64
 import hashlib
@@ -10,7 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 VERSION = json.loads((ROOT / "package.json").read_text())["version"]
-PREFIX = ROOT.parent / f"RepoCleaner-v{VERSION}"
+PREFIX = ROOT.parent / f"4P3X-PreFlight-v{VERSION}"
 MODULES = [
     "archive.mjs",
     "workbench.mjs",
@@ -87,9 +87,16 @@ def build_cli():
     header = "#!/usr/bin/env node\n// Generated with bundle.py from review.mjs and web modules.\n"
     notice = "/*\n" + (ROOT / "LICENSE").read_text() + "*/\n"
     modules = "\n".join(map(inline_module, ["archive.mjs", "workbench.mjs", "release.mjs"]))
-    (ROOT / "repocleaner.mjs").write_text(
-        header + notice + modules + "\n" + entry.replace("node review.mjs", "node repocleaner.mjs")
+    (ROOT / "4p3x-preflight.mjs").write_text(
+        header
+        + notice
+        + modules
+        + "\n"
+        + entry.replace("node review.mjs", "node 4p3x-preflight.mjs")
     )
+
+    # Keep the original standalone download usable for existing scripts.
+    (ROOT / "repocleaner.mjs").write_bytes((ROOT / "4p3x-preflight.mjs").read_bytes())
 
 
 if __name__ == "__main__":

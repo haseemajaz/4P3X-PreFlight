@@ -23,7 +23,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // Constrained ZIP32 reader and canonical writer for local snapshots and static sites.
 const zipEncoder = new TextEncoder(),
   zipDecoder = new TextDecoder('utf-8', { fatal: true });
@@ -237,7 +237,7 @@ async function analyseZip(files) {
   };
 }
 
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 
 const decodeText = (b) => new TextDecoder().decode(b);
 const requireValid = (ok, message) => {
@@ -408,7 +408,11 @@ async function cryptRecoveryFile(blob, password, open = false) {
   const random = (n) => crypto.getRandomValues(new Uint8Array(n));
   const salt = open ? data.slice(4, 20) : random(16),
     iv = open ? data.slice(20, 32) : random(12);
-  if (open) requireValid(decodeText(data.slice(0, 4)) === 'RC04', 'Choose a RepoCleaner 4 backup.');
+  if (open)
+    requireValid(
+      decodeText(data.slice(0, 4)) === 'RC04',
+      'Choose a 4P3X PreFlight™ or RepoCleaner v4 backup.',
+    );
   const raw = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(password),
@@ -508,7 +512,7 @@ function readOfflineInventory(payload, provider) {
   });
 }
 
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 // All input is untrusted. Only counts and fixed labels enter the shareable report.
 
 
@@ -675,7 +679,7 @@ function releaseSummary(copy, budgetKB, comparison) {
   if (!Number.isInteger(budgetKB) || budgetKB < 1 || budgetKB > 12000)
     throw Error('Choose a budget of 1–12,000 KB.');
   return {
-    format: 'RepoCleaner 4.2',
+    format: '4P3X PreFlight™ 4.3',
     files: copy.files.length,
     expandedBytes: copy.bytes,
     budgetKB,
@@ -720,7 +724,7 @@ function assessRelease(current, previous, options) {
     findings.push('dependency change or unreadable declarations');
   return {
     ...report,
-    version: '4.2.0',
+    version: '4.3.0',
     verdict: findings.length ? 'REVIEW' : 'PASS',
     findings,
     policy: {
@@ -737,7 +741,7 @@ function assessRelease(current, previous, options) {
 function formatDiagnostic(report) {
   const count = (n) => (Number.isSafeInteger(n) && n >= 0 ? String(n) : 'unknown');
   return [
-    '## RepoCleaner 4.2.0 · Local review',
+    '## 4P3X PreFlight™ 4.3.0 · Local review',
     'Result: ' + (report.verdict === 'PASS' ? 'PASS' : 'REVIEW'),
     'Profile: ' + (report.policy.strict ? 'Strict PWA' : 'Standard'),
     'Files: ' + count(report.files),
@@ -759,17 +763,17 @@ function formatDiagnostic(report) {
   ].join('\n');
 }
 
-// RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
+// 4P3X PreFlight™ · 4P3X AI™ · Kyzel Kreates™ · MIT
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
 
 
-const version = '4.2.0';
-const usage = 'node repocleaner.mjs candidate.zip [baseline.zip] [options]';
+const version = '4.3.0';
+const usage = 'node 4p3x-preflight.mjs candidate.zip [baseline.zip] [options]';
 const help =
-  'RepoCleaner ' +
+  '4P3X PreFlight™ ' +
   version +
   ' · offline ZIP review\n\n' +
   usage +
@@ -787,7 +791,7 @@ const help =
     '',
     'Exit 0 = selected checks passed, 1 = findings, 2 = input or usage error.',
     'No extraction, network access or execution of project code.',
-    'Example: node repocleaner.mjs RepoCleaner-v4.2.0-PWA.zip --strict --text',
+    'Example: node 4p3x-preflight.mjs 4P3X-PreFlight-v4.3.0-PWA.zip --strict --text',
   ].join('\n');
 
 function integer(value, min) {
@@ -818,7 +822,7 @@ async function readArchive(path, unwrap) {
 function printText(summary) {
   const x = summary;
   const lines = [
-    'RepoCleaner ' + version + ' · ' + x.verdict,
+    '4P3X PreFlight™ ' + version + ' · ' + x.verdict,
     x.files + ' files · ' + x.expandedBytes + ' bytes expanded · ' + x.budgetKB + ' KB limit',
     x.duplicateBytes + ' repeated bytes · ' + x.privacyFlags + ' privacy flags',
     'Static filter ' +

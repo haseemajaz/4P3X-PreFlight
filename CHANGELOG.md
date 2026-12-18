@@ -1,3 +1,7 @@
+# 4.3.0 — 4P3X PreFlight™ Community Edition
+
+RepoCleaner continues under a new name. The CLI, reports, demo, installable app, Action and VS Code extension use the new identity. The existing vault key, encrypted backup format, app scope and legacy CLI alias are retained. See README.md for migration steps.
+
 # 4.2.0 — Community Edition
 
 - Added a standalone demo with three broken samples and a repaired ZIP.
