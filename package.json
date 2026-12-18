@@ -1,1 +1,12 @@
-{"name":"repocleaner","license":"MIT","version":"4.0.0","type":"module","scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs"}}
+{
+  "name": "repocleaner",
+  "license": "MIT",
+  "author": "Kyzel Kreates™",
+  "description": "RepoCleaner by 4P3X AI™ and Kyzel Kreates™",
+  "version": "4.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

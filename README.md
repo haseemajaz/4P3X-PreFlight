@@ -1,5 +1,7 @@
 # RepoCleaner v4
 
+**4P3X AI™ · Created by Kyzel Kreates™**
+
 **Find the latest ready build, inspect a broken project and plan a safe clean-up.** Free, MIT-licensed and local-first. No subscription, model key, telemetry or npm runtime dependencies.
 
 [Try the offline HTML](./RepoCleaner-v4.0.0-Offline.html) · [Installable PWA package](./RepoCleaner-v4.0.0-PWA.zip) · [Safety guide](./TEST-GUIDE.md) · [Contribute](./CONTRIBUTING.md)

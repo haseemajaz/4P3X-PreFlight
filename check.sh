@@ -1,3 +1,4 @@
+# RepoCleaner · 4P3X AI™ · Kyzel Kreates™ · MIT
 set -eu
 python bundle.py
 npm test

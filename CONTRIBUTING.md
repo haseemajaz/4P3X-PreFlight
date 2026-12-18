@@ -17,3 +17,20 @@ The suite uses port 4173 and writes temporary build outputs and screenshots in t
 ## Pull requests
 
 Explain the change, add tests and list the checks you ran. Include offline and narrow screen checks where relevant. Preserve the vault format, existing routes, confirmation steps and simulation labels. A new provider needs fixed endpoints, explicit resource identity, fail-closed checks and synthetic fixtures. Never require a live credential in tests. Submit only code you can share under MIT.
+
+## Source layout and formatting
+
+Use the source in web/ for changes. The top-level HTML and ZIP are generated downloads. Rebuild both with python bundle.py and copy the newly generated files from the parent directory when preparing a release. Bump the service worker cache name when changing cached assets.
+
+- app.mjs coordinates inventory, the credential vault, approval flows and workbench views.
+- policy.mjs contains provider capabilities and Guardian checks.
+- read.mjs and direct.mjs handle provider requests and action construction.
+- archive.mjs checks ZIP structure and content. workbench.mjs contains the local analysis and recovery routines.
+- core.mjs normalises legacy inventories. pwa.mjs and sw.js handle installation and offline caching.
+
+Format JavaScript, HTML, CSS and JSON using Prettier 3.5.3. Use Black 25.1.0 for Python. Formatting tools are development-only. Run these checks from the root after installing them.
+
+```sh
+prettier --check web tests/*.mjs server.mjs providers.mjs package.json
+black --check bundle.py tests
+```
