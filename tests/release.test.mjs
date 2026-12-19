@@ -6,7 +6,13 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pack } from '../web/archive.mjs';
-import { reviewCopy, compareReleases, firstChange, releaseSummary } from '../web/release.mjs';
+import {
+  reviewCopy,
+  compareReleases,
+  firstChange,
+  releaseSummary,
+  assessRelease,
+} from '../web/release.mjs';
 const file = (name, text = 'data') => ({ name, data: new TextEncoder().encode(text) });
 const html = file('index.html', '<title>Example</title>');
 test('01 · wrapper opt-in preserves originals and refuses ambiguous or protected roots', async () => {
@@ -119,4 +125,16 @@ test('Project can inspect its own licence and ignores embedded HTML samples insi
   ]);
   assert(x.report.eligible);
   assert(!x.report.issues.join(' ').includes('sample.png'));
+});
+test('11 · dependency freezing ignores JSON key order but flags a version change', async () => {
+  const project = (dependencies) =>
+    reviewCopy([file('package.json', JSON.stringify({ dependencies }))]);
+  const baseline = await project({ alpha: '1.0.0', beta: '2.0.0' });
+  const reordered = await project({ beta: '2.0.0', alpha: '1.0.0' });
+  const changed = await project({ beta: '2.0.1', alpha: '1.0.0' });
+  const options = { budget: 5000, growth: null, freeze: true };
+  assert.deepEqual(compareReleases(baseline, reordered).dependencies, []);
+  assert.equal(assessRelease(reordered, baseline, options).verdict, 'PASS');
+  assert.deepEqual(compareReleases(baseline, changed).dependencies, ['~ dependencies / beta']);
+  assert.equal(assessRelease(changed, baseline, options).verdict, 'REVIEW');
 });
